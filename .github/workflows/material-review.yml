@@ -26,16 +26,33 @@ jobs:
           cp -R ../work/verified-open-site/assets/studio dist/assets/
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
-      - name: Render the corrected material
+      - name: Render without cast shadows
         env:
           STUDIO_TYPES: audi_r18
-          MODEL_VIEWS: front,side
-          MODEL_OUTPUT: ../work/material-review
+          MODEL_VIEWS: front
+          REVIEW_NO_SHADOWS: '1'
+          MODEL_OUTPUT: ../work/material-review/shadowless
+        run: node scripts/studio-review.mjs
+      - name: Render without normal and metallic maps
+        env:
+          STUDIO_TYPES: audi_r18
+          MODEL_VIEWS: front
+          REVIEW_NO_SHADOWS: '1'
+          REVIEW_SURFACE: flat
+          MODEL_OUTPUT: ../work/material-review/flat
+        run: node scripts/studio-review.mjs
+      - name: Inspect source UV artwork
+        env:
+          STUDIO_TYPES: audi_r18
+          MODEL_VIEWS: front
+          REVIEW_NO_SHADOWS: '1'
+          REVIEW_SURFACE: unlit
+          MODEL_OUTPUT: ../work/material-review/unlit
         run: node scripts/studio-review.mjs
       - name: Emit review frames
         run: |
           node --input-type=module - <<'JS'
           import fs from 'node:fs';
-          for(const file of fs.readdirSync('../work/material-review'))console.log('MATERIAL_REVIEW_IMAGE',file,fs.readFileSync('../work/material-review/'+file).toString('base64'));
+          for(const mode of ['shadowless','flat','unlit'])for(const file of fs.readdirSync('../work/material-review/'+mode))console.log('MATERIAL_REVIEW_IMAGE',mode+'-'+file,fs.readFileSync('../work/material-review/'+mode+'/'+file).toString('base64'));
           JS
       - run: node scripts/studio-check.mjs
