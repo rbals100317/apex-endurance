@@ -24,6 +24,7 @@ engineProfiles.gt3_mclaren={...engineProfiles.gt3_aston};engineProfiles.gt3_audi
 engineProfiles.mazda787b={...engineProfiles.gt3_lambo,redline:10000,cylinders:4,sampleTimbre:1.5,harmonics:[0,1,.86,.25,.65,.36,.18,.3]};
 engineProfiles.porsche919={...engineProfiles.hypercar,redline:9000,cylinders:4};engineProfiles.porsche919evo={...engineProfiles.porsche919,cut:.055};engineProfiles.sauberc9={...engineProfiles.wec_cadillac,turbo:.65};engineProfiles.jaguarxjr9={...engineProfiles.v12};engineProfiles.mclarenf1gtr={...engineProfiles.v12};engineProfiles.mercedesclr={...engineProfiles.gt3_amg};
 engineProfiles.audi_r8_lmp={...engineProfiles.wec_porsche,redline:8000,gears:[.26,.42,.58,.73,.88,1],turbo:.45};
+engineProfiles.ferrari458gt2={...engineProfiles.wec_porsche,redline:9000,turbo:0,gears:[.26,.43,.60,.76,.90,1]};
 engineProfiles.lambo_rsv={...engineProfiles.v12,redline:8200};
 // Every catalog car supplies the same complete profile to physics, HUD and audio.
 engineProfiles.oreca07={...engineProfiles.wec_cadillac,redline:9300,sampleTimbre:1.12};

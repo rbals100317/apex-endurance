@@ -15,6 +15,7 @@ for(const type of ['gt3_ferrari','gt3_amg','gt3_aston','wec_ferrari','wec_toyota
 
 for(const [type,design] of Object.entries(vehicleDesigns)){const c=cabins[type],wf=design.glass[2];c.dash[1]=design.glass[0]-.045;c.dash[2]=wf-.21;c.wheel[1]=c.dash[1]-.20;c.wheel[2]=wf-.44;c.eye[2]=design.roof[2]-.44;}
 cabins.audi_r8_lmp={eye:[.20,.90,.04],wheel:[.20,.62,.50],dash:[.20,.65,.72],fov:77};
+cabins.ferrari458gt2={eye:[.29,1.07,-.24],wheel:[.29,.76,.32],dash:[.29,.89,.66],fov:74};
 cabins.lambo_rsv={eye:[.28,1.04,-.20],wheel:[.28,.72,.35],dash:[.28,.84,.72],fov:74};
 function cabinFor(type){
  if(cabins[type])return cabins[type];

@@ -7,7 +7,7 @@ const {MeshoptEncoder}=await import(pathToFileURL(deps+'/meshoptimizer/meshopt_e
 await MeshoptEncoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder});
 fs.mkdirSync('dist/assets/studio',{recursive:true});
-const types=process.argv.slice(2);if(!types.length)types.push('gt3_bmw','gt3_amg','wec_porsche');
+const types=process.argv.slice(2);if(!types.length)types.push('gt3_bmw','gt3_amg','wec_porsche',...JSON.parse(fs.readFileSync('scripts/open-model-sources.json','utf8')).map(e=>e.type));
 for(const type of types)for(const lod of ['high','mid','far']){
  const file=type+'-'+lod+'.glb',doc=await io.read('../work/studio-built/'+file);
  doc.getRoot().setExtras({...doc.getRoot().getExtras(),apexEdition:6,credits:'MODEL_CREDITS.md'});

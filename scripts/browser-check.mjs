@@ -12,7 +12,7 @@ try{
  await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});await page.locator('#endStart').waitFor();await page.waitForFunction(()=>document.getElementById('endShowroom').dataset.modelState==='ready',{},{timeout:60000});
  assert.equal(await page.locator('#endGraphicsError').isVisible(),false);
  const lobby=await page.locator('#enduranceLobby').boundingBox();assert.ok(lobby.width>=1279&&lobby.height===800);
- assert.equal(await page.locator('[data-choice]').count(),31);assert.equal(await page.locator('[data-car="formula"], [data-car="indycar"], #customControls, #aetherAttack').count(),0);await shot(page,'LOBBY');
+ assert.equal(await page.locator('[data-choice]').count(),32);assert.equal(await page.locator('[data-car="formula"], [data-car="indycar"], #customControls, #aetherAttack').count(),0);await shot(page,'LOBBY');
  const selected=process.env.TEST_CAR||'audi_r8_lmp';await page.locator('[data-choice="'+selected+'"]').click();await page.waitForFunction(type=>{const c=document.getElementById('endShowroom');return c.dataset.modelType===type&&c.dataset.modelState==='ready';},selected,{timeout:60000});await page.locator('#enduranceLobby').evaluate(el=>el.scrollTop=0);await shot(page,'SELECTED_CAR');
  for(const key of await page.locator('#endCircuit option').evaluateAll(opts=>opts.map(o=>o.value))){await page.locator('#endCircuit').selectOption(key);assert.ok((await page.locator('#endTrackInfo').textContent()).includes('km'));assert.ok((await page.locator('#endTrackMap path').getAttribute('d')).length>100);}
  await page.locator('#endCount').selectOption('7');await page.locator('#endCircuit').selectOption(process.env.TEST_CIRCUIT||'fuji');await page.locator('#endDuration').selectOption('180');

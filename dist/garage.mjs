@@ -20,7 +20,7 @@ export async function renderGarage(view=selected){
   scene.add(new T.HemisphereLight(0xc8dce8,0x28353c,.72));for(const [p,c,i] of [[[3,6,4],0xffedda,3.2],[[-4,3,-3],0xb9d0e1,1.6]]){const light=new T.DirectionalLight(c,i);light.position.set(...p);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=light.shadow.camera.bottom=-5;light.shadow.camera.right=light.shadow.camera.top=5;light.shadow.bias=-.0002;scene.add(light);}
   const floor=new T.Mesh(new T.CircleGeometry(5,64),new T.MeshStandardMaterial({color:0x1d2b34,metalness:.24,roughness:.39}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;floor.receiveShadow=true;scene.add(floor,contactShadow());
   for(const type of missing){
-   const model=makeCar(type,cars[type].color,0,{preview:true,custom:(null)});scene.add(model);
+   const model=makeCar(type,cars[type].color,0,{preview:true});scene.add(model);
    if(view==='exploded'){explodeCar(model);camera.fov=40;camera.position.set(6.4,5.0,7.5);camera.lookAt(0,.9,0);}
    else if(view==='cockpit'){setCockpitView(model,true);const pose=cockpitPose(model);camera.position.copy(pose.eye);camera.fov=model.userData.cockpit.fov;camera.lookAt(pose.look);model.userData.cockpit.update({type,spec:cars[type],speed:0,steering:0,pitState:'track'},1);}
    else if(view==='side'){camera.fov=31;camera.position.set(8.5,1.65,0);camera.lookAt(0,.68,0);}

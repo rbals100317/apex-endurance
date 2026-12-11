@@ -5,7 +5,7 @@ export function recordingFamily(v){
  if(v.type==='gt3')return 'boxer';
  if(['gt3_lambo','gt3_audi'].includes(v.type))return 'v10';
  if(['gt3_amg','gt3_mustang','gt3_aston','wec_cadillac'].includes(v.type))return 'v8-cross';
- if(['gt3_mclaren','wec_porsche','wec_bmw','audi_r8_lmp','lambo_rsv'].includes(v.type))return 'v8-flat';
+ if(['gt3_mclaren','wec_porsche','wec_bmw','audi_r8_lmp','lambo_rsv','ferrari458gt2'].includes(v.type))return 'v8-flat';
  return 'v6';
 }
 export class EngineSamples{

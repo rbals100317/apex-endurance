@@ -1,4 +1,5 @@
 import * as T from './three.module.js';
+import {keepTerrainBelowRoad} from './terrain-clearance.mjs';
 import Delaunator from './vendor/delaunator.mjs';
 import {grainMap} from './surface-finish.mjs';
 
@@ -20,9 +21,10 @@ export function createAdaptiveTerrain(world,span,style,performanceMode){
  for(let s=0;s<track.pit.length;s+=step){const q=track.pit.atDistance(s);if(!q)continue;for(const off of [-track.pit.width,0,track.pit.width])add(q.p.x+q.normal.x*off,q.p.z+q.normal.z*off);}
  const triangulation=Delaunator.from(points),positions=[],colors=[],uv=[],dark=new T.Color(style.dark),light=new T.Color(style.light);
  for(const [x,z] of points){positions.push(x,world.ground(x,z),z);uv.push(x/7,z/7);const c=dark.clone().lerp(light,.50+.15*Math.sin(x*.027)*Math.cos(z*.019));colors.push(c.r,c.g,c.b);}
+ const clearance=keepTerrainBelowRoad(positions,triangulation.triangles,track);
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
  g.setIndex(new T.BufferAttribute(triangulation.triangles,1));g.computeVertexNormals();
- const grain=grainMap('grass',256);grain.colorSpace=T.SRGBColorSpace;
+ const grain=grainMap(track.circuitKey==='singapore'?'asphalt':'grass',256);grain.colorSpace=T.SRGBColorSpace;
  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,map:grain,roughness:1,bumpMap:grain,bumpScale:.025,side:T.DoubleSide}));
- mesh.name='Continuous adaptive landscape';mesh.receiveShadow=true;root.add(mesh);world.terrainStats={vertices:points.length,triangles:triangulation.triangles.length/3};return mesh;
+ mesh.name='Continuous adaptive landscape';mesh.receiveShadow=true;root.add(mesh);world.terrainStats={vertices:points.length,triangles:triangulation.triangles.length/3,clearance};return mesh;
 }

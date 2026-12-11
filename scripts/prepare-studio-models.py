@@ -29,18 +29,18 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
         # Authored interior shells must not cover the live first-person cockpit.
         # They stay intact and visible from all exterior cameras.
-        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1)}.get(source)
+        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1),'ferrari458gt2':(.64,.75,-.95,1.45)}.get(source)
         if canopy and abs(x)<canopy[0] and y>canopy[1] and canopy[2]<z<canopy[3]:return 'windscreen'
         # These two atlas-textured prototypes have opaque painted glazing.
         # Keep their canopy faces as a separate, hidden-in-cockpit assembly.
-        if source in ['audi_r18','porsche919'] and abs(x)<.50 and y>.70 and -.55<z<1.40:return 'windscreen'
+        if source in ['audi_r18','porsche919','porsche919evo'] and abs(x)<.50 and y>.70 and -.55<z<1.40:return 'windscreen'
         if 'glass' in name or 'window' in name:
             return 'windscreen' if z>-.15 else 'rearWindow'
         if any(n in name for n in ['interior','cockpit','seat','pedal','stitch','net_share']):return 'rollcage'
         if 'brake' in name or 'caliper' in name:return 'brake'+('F' if z>0 else 'R')+corner
         if 'light' in name:return ('light' if z>0 else 'lightRear')+side
         if abs(x)>.95 and y>.8 and -.3<z<.8:return 'mirror'+side
-        if z<ra+.15 and y>(.85 if source in ['lmdh','audi_r18','porsche919','porschegt1'] else 1.03):return 'rearWing'
+        if z<ra+.15 and y>(.85 if source in ['lmdh','audi_r18','porsche919','porsche919evo','porschegt1'] else 1.03):return 'rearWing'
         if y<.23:return 'diffuser' if z<ra else 'floor'+side
         if z>fa+.48 and y<.64:return 'frontBumper'
         if z<ra-.38 and y<.65:return 'rearBumper'

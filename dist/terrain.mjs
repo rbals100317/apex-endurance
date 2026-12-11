@@ -6,9 +6,10 @@ function geographicHill(track,x,z){
  return sum/total+hillNoise(x,z)*.28;
 }
 export function terrainHeight(track,x,z,q=track.surfaceAt(x,z)){
- if(track.features?.layoutVersion===8){const edge=Math.max(0,q.dist-(q.width??track.width)/2-12);if(edge===0)return q.p.y-.65;const t=Math.min(1,edge/160),blend=t*t*(3-2*t);return q.p.y*(1-blend)+geographicHill(track,x,z)*blend-.65;}
- const width=q.pit?track.pit.width:(q.width??track.width),blend=Math.exp(-Math.max(0,q.dist-width/2-12)/100),outer=Math.max(0,track.minH-15)+(track.environment==='desert'?hillNoise(x,z)*.6:hillNoise(x,z)-8);
- return q.p.y*blend+outer*(1-blend)-.65;
+ const width=q.pit?track.pit.width:(q.width??track.width),edge=Math.max(0,q.dist-width/2-12);
+ if(edge===0)return q.p.y-.65;
+ const t=Math.min(1,edge/180),blend=t*t*(3-2*t);
+ return q.p.y*(1-blend)+geographicHill(track,x,z)*blend-.65;
 }
 export function contactHeight(track,x,z,q){return q.dist<(q.pit?track.pit.width:(q.width??track.width))/2+5?q.p.y:terrainHeight(track,x,z,q);}
 

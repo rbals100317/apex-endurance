@@ -96,7 +96,7 @@ for entry in entries:
         if (type_id=='gt4_cayman' and any(n in chain for n in ['Box011','Box012'])) or (type_id=='mazda787b' and obj.name=='Object_62'):
             bpy.data.objects.remove(obj,do_unlink=True);continue
         # The 919 source contains its presentation cyclorama, not a car component.
-        if type_id=='porsche919' and obj.parent and obj.parent.name=='Plane_118':
+        if type_id in ['porsche919','porsche919evo'] and obj.parent and obj.parent.name=='Plane_118':
             bpy.data.objects.remove(obj,do_unlink=True);continue
         if any(w in label.lower().split() for w in ['driver','helmet','seat']):
             bpy.data.objects.remove(obj,do_unlink=True);continue
@@ -122,7 +122,7 @@ for entry in entries:
     for obj in meshes:
         obj.data.transform(Matrix.Translation(offset));obj.data.update()
     style_model(type_id,meshes)
-    if type_id in ['audi_r8_lmp','lambo_rsv']:
+    if type_id in ['audi_r8_lmp','lambo_rsv','ferrari458gt2']:
         for mat in bpy.data.materials:
             if not mat.use_nodes:continue
             for node in mat.node_tree.nodes:
@@ -135,7 +135,7 @@ for entry in entries:
                     mat.name='R8_silver_paint'
 
     # Reduce the 4-million-triangle 919 before assembly splitting. Small trim stays intact.
-    if type_id=='porsche919':
+    if type_id in ['porsche919','porsche919evo']:
         total=sum(len(o.data.polygons) for o in meshes)
         ratio=min(1,190000/total)
         for obj in meshes:
@@ -149,7 +149,7 @@ for entry in entries:
       'Wheel_AV_G':'WHEEL_LF','Wheel_AV_D':'WHEEL_RF','Wheel_AR_G':'WHEEL_LR','Wheel_AR_D':'WHEEL_RR'}
     gt1_candidates=[]
     cached={}
-    if type_id in ['porschegt1','gt4_cayman','mazda787b','audi_r8_lmp','lambo_rsv']:
+    if type_id in ['porschegt1','gt4_cayman','mazda787b','audi_r8_lmp','lambo_rsv','ferrari458gt2']:
         for obj in meshes:
             comps=components(obj.data);cached[obj.name]=comps
             for ids,a,b in comps:
@@ -170,11 +170,11 @@ for entry in entries:
         for word,key in known.items():
             if word in words:bucket=key;break
         labels=[bucket]*len(obj.data.polygons)
-        if type_id=='porsche919' and any(w in label for w in ['Tyre','Wheel Front','Wheel Back']):
+        if type_id in ['porsche919','porsche919evo'] and any(w in label for w in ['Tyre','Wheel Front','Wheel Back']):
             for p in obj.data.polygons:
                 c=sum((obj.data.vertices[i].co for i in p.vertices),Vector())/len(p.vertices)
                 labels[p.index]='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
-        if type_id in ['porschegt1','gt4_cayman','mazda787b','audi_r8_lmp','lambo_rsv']:
+        if type_id in ['porschegt1','gt4_cayman','mazda787b','audi_r8_lmp','lambo_rsv','ferrari458gt2']:
             for ids,a,b in cached[obj.name]:
                 c=(a+b)/2;d=b-a
                 key=min(piv,key=lambda k:(piv[k]-c).length)

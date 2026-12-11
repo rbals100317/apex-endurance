@@ -2,10 +2,12 @@ import {Showroom} from './renewal-showroom.mjs';
 import {preloadStudioCars,studioCatalog} from './studio-assets.mjs';
 import {catalog,classes} from './endurance-catalog.mjs';
 import {vehicleSpecs} from './vehicle-types.mjs';
-import {preset} from './track.mjs';
+import {preset,buildTrack} from './track.mjs';
 import {expandedCircuits} from './circuits-v8.mjs';
 const $=id=>document.getElementById(id);
 const circuits=[...Object.entries(expandedCircuits).map(([key,c])=>[key,c.name,c.description]),['monza','MONZA · 몬차','이탈리아 · 스피드의 신전'],['yas','YAS MARINA · 야스마리나','아부다비 · 사막의 밤'],['nordschleife','NORDSCHLEIFE · 노르트슐라이페','독일 · 녹색 지옥'],['silverstone','SILVERSTONE · 실버스톤','영국 · 고속 복합 코너'],['singapore','SINGAPORE · 싱가포르','싱가포르 · 도심 야간 서킷']];
+const circuitLengths=new Map();
+function circuitLength(key){if(!circuitLengths.has(key))circuitLengths.set(key,expandedCircuits[key]?.referenceLength??buildTrack(preset(key)).length);return circuitLengths.get(key);}
 function circuitMap(key){const p=preset(key).points,x=p.map(p=>p.x),z=p.map(p=>p.z),mx=Math.min(...x),mz=Math.min(...z),scale=170/Math.max(Math.max(...x)-mx,Math.max(...z)-mz);return `<svg viewBox="-10 -10 190 190" aria-hidden="true"><path d="${p.map((q,i)=>(i?'L':'M')+((q.x-mx)*scale).toFixed(1)+','+((q.z-mz)*scale).toFixed(1)).join(' ')} Z"/></svg>`;}
 export function initLaunchpad(api){
  let selected='wec_porsche',filter='all',circuit='spa',active=true,showroom;
@@ -26,7 +28,7 @@ export function initLaunchpad(api){
  function update(){const spec=vehicleSpecs[selected],c=catalog[selected],cls=classes[c.cls];$('endCarName').textContent=spec.name;$('endBadge').textContent=cls.name+' / '+cls.detail;$('endBadge').style.color=cls.color;$('endCarEngine').textContent=c.engine||'Endurance race powertrain';$('endTop').textContent=Math.round(spec.max*3.6)+' km/h';$('endHandling').textContent=Math.round(spec.grip*3.2);$('endYear').textContent=c.year;$('endCarStory').textContent=c.desc||spec.name+' · 클래스의 성격에 맞춰 연료와 타이어, 트래픽을 관리하며 결승선에 도달하세요.';$('endCatalogCount').textContent=Object.keys(catalog).length+' MACHINES / '+Object.keys(classes).length+' CLASSES';
   $('endCars').innerHTML=Object.entries(catalog).filter(([key,c])=>filter==='all'||filter==='studio'&&studioCatalog[key]||c.cls===filter).map(([key,c])=>`<button class="end-car-card ${key===selected?'selected':''}" data-choice="${key}" aria-pressed="${key===selected}" style="--class-color:${classes[c.cls].color};--paint:#${(vehicleSpecs[key].color).toString(16).padStart(6,'0')}"><span>${classes[c.cls].name}<small>${c.year}</small></span>${studioCatalog[key]?`<img class="end-car-preview" src="./assets/studio/${key}-front.jpg" alt="" loading="lazy">`:`<svg viewBox="0 0 230 64" aria-hidden="true"><path d="M17 41 24 28 60 25 83 10 133 10 157 26 198 30 211 41 210 50 18 50Z"/><path class="glass" d="m72 25 17-12h39l20 13Z"/><path class="wing" d="M178 18h40v5h-40zm10 4h5v12h-5"/><circle cx="53" cy="47" r="13"/><circle cx="174" cy="47" r="13"/><circle class="hub" cx="53" cy="47" r="6"/><circle class="hub" cx="174" cy="47" r="6"/></svg>`}<strong>${vehicleSpecs[key].name}</strong><small>${c.engine||'Racing powertrain'}</small></button>`).join('');
   for(const b of $('endCars').querySelectorAll('[data-choice]'))b.onclick=()=>{selected=b.dataset.choice;api.selectCar(selected);update();};
-  const cd=circuits.find(c=>c[0]===circuit);$('endCircuit').value=circuit;$('endTrackMap').innerHTML=circuitMap(circuit);$('endTrackTitle').textContent=cd[1];$('endTrackInfo').textContent=cd[2]+(expandedCircuits[circuit]?' · '+(expandedCircuits[circuit].referenceLength/1000).toFixed(3)+' km':'');showroom?.setCar(selected);}
+  const cd=circuits.find(c=>c[0]===circuit);$('endCircuit').value=circuit;$('endTrackMap').innerHTML=circuitMap(circuit);$('endTrackTitle').textContent=cd[1];$('endTrackInfo').textContent=cd[2]+(' · '+(circuitLength(circuit)/1000).toFixed(3)+' km');showroom?.setCar(selected);}
  function hide(){active=false;root.hidden=true;document.body.classList.remove('home-mode','endurance-home');}
  function show(){api.editor();active=true;root.hidden=false;document.body.classList.add('home-mode','endurance-home');update();showroom?.resize();}
  $('endCircuit').onchange=e=>{circuit=e.target.value;api.selectCircuit(circuit);update();};

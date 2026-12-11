@@ -5,6 +5,7 @@ import {photoProfiles} from './photo-profiles.mjs';
 const mazda='https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/';
 const porsche='https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-top-5-series-technical-check-16834.html';
 export const referenceProfiles={
+ ferrari458gt2:{size:[4.72,2.02,1.29,2.65],track:[1.66,1.65],radii:[.324,.34],offset:.03,roof:[.54,.14,-.62,.86,1.02,-1.14],nose:.43,deck:.76,shoulder:.78,lamp:'ferrari',style:'gt',wing:[2.01,.40,1.19],source:'https://www.24h-lemans.com/en/news/gt-in-ilmc-2-8-ferrari-458-italia-3001'},
  audi_r8_lmp:{size:[4.65,2.00,1.08,2.68],track:[1.61,1.61],radii:[.323,.336],offset:.06,roof:[.34,.12,-.64,.60,.72,-1.12],nose:.33,deck:.65,shoulder:.67,lamp:'audi',style:'lmp',wing:[1.98,.42,1.00],source:'https://www.audi.com/de/medieninformationen/gamescom-audi-tradition-zeigt-le-mans-siegerauto-16759'},
  lambo_rsv:{size:[4.80,2.03,1.36,2.684],track:[1.56,1.55],radii:[.298,.314],offset:-.053,roof:[.49,.22,-.64,.78,.96,-1.30],nose:.44,deck:.76,shoulder:.79,lamp:'huracan',style:'gt',wing:[1.94,.40,1.28],source:'https://www.24h-lemans.com/en/news/lamborghini-for-137-laps-more-1077'},
  mazda787b:{size:[4.782,1.994,1.003,2.662],track:[1.534,1.504],radii:[.320,.355],offset:.12,roof:[.39,.18,-.62,.68,.81,-.96],nose:0.36,deck:.64,shoulder:.70,lamp:'quad',style:'groupc',wing:[1.84,.39,.96],scoop:false,source:mazda},

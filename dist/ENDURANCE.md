@@ -1,12 +1,13 @@
-# APEX Endurance — Edition 01
+# APEX Endurance — Edition 9
 
 APEX Circuit Studio를 기반으로 만든 3D 멀티클래스 내구 레이스 팬 게임입니다. 원본의 서킷 생성, 차량 모델, 운전 물리, AI, 충돌·파손, 피트, 엔진 사운드를 재사용하고 내구 레이스 시스템과 독립 로비를 추가했습니다.
 
-## 클래스와 차량 — 8개 클래스 / 31대
+## 클래스와 차량 — 9개 클래스 / 32대
 
 - **HYPERCAR:** Ferrari 499P, Toyota GR010 HYBRID, Porsche 963, Cadillac V-Series.R, BMW M Hybrid V8
 - **LMP2:** Oreca 07 Gibson
 - **GT3:** Porsche 911 GT3 R, Ferrari 296 GT3, Mercedes-AMG GT3, Aston Martin Vantage GT3, McLaren 720S GT3 Evo, BMW M4 GT3 EVO, Lamborghini Huracan GT3 EVO2, Audi R8 LMS GT3, Ford Mustang GT3
+- **GTE / GT2:** Ferrari 458 Italia GT2
 - **GT4:** Porsche 718 Cayman GT4 RS, Mercedes-AMG GT4
 - **GROUP C:** Mazda 787B, Porsche 962 C, Sauber-Mercedes C9, Jaguar XJR-9, Nissan R92CP
 - **GT1 / LMGTP:** Mercedes-Benz CLR, Toyota GT-One TS020, Porsche 911 GT1-98, McLaren F1 GTR Longtail, Lamborghini Murciélago R-SV GT1
@@ -41,7 +42,7 @@ GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다
 
 ## 모델과 출처
 
-현대 차량은 APEX Circuit Studio의 기존 프로시저럴 모델을 사용합니다. 역사적 차량은 공통 섀시를 바탕으로 차체·캐노피·롱테일·리어윙·휠 커버·리버리를 새로 구성했습니다. CAD 또는 실측 복제 모델이 아닙니다. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
+32대 중 14대는 출처와 라이선스를 확인한 외부 제작 모델을 사용하고, 나머지 18대는 사진 참조 모델을 사용합니다. 919 Evo는 2017년형 919 외형을 바탕으로 공력 부품을 수정한 게임용 모델입니다. 자세한 출처와 각색 범위는 [모델 크레딧](MODEL_CREDITS.md)을 참고하세요. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
 
 - 원본: https://github.com/rbals100317/apex-circuit-studio
 - Mazda 787B: https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/
@@ -62,4 +63,8 @@ Curved heritage bodywork, supported aero hardware and three distance LODs. Engin
 
 ## Edition 9
 
-31대 중 12대에 외부 제작 3D 모델을 사용합니다. 나머지 19대는 사진 참조 모델입니다. F1·인디카·포뮬러 E·AETHER·커스텀 제작기의 이전 코드와 숨겨진 선택 화면을 제거했습니다. 919 Evo는 그대로 유지합니다.
+32대 중 14대에 외부 제작 3D 모델을 사용합니다. 나머지 18대는 사진 참조 모델입니다. F1·인디카·포뮬러 E·AETHER·커스텀 제작기의 이전 코드와 숨겨진 선택 화면을 제거했습니다. 919 Evo는 그대로 유지합니다.
+
+Audi R8 LMP, Lamborghini Murciélago R-SV GT1, Ferrari 458 Italia GT2를 추가하고 919 Evo의 외형을 교체했습니다. 기본 타이어 그립은 이전 배포본보다 15% 높였으며 비·마모·잔디의 영향은 유지합니다.
+
+14개 서킷의 지형과 시설물 배치를 검토했습니다. 후지의 피트 차로를 침범하던 표지 구조물 기둥을 옮겼고, 건물·나무·조명·관람석·광고판은 전체 크기를 고려해 본선과 피트 차로 밖에 배치합니다. 지형 삼각형도 차로 아래로 제한합니다. 노르트슐라이페의 도로 주변 고도를 부드럽게 연결하고 숲을 촘촘하게 만들었으며, 싱가포르에는 도심 지면과 창문·옥상 세부 표현을 추가했습니다. 모든 서킷의 길이도 선택 화면에 표시합니다.

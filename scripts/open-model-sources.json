@@ -105,5 +105,29 @@
     "bytes": 2738420,
     "rotationZ": 0,
     "targetLength": 4.8
+  },
+  {
+    "type": "ferrari458gt2",
+    "uid": "f174ce7aa0d143b08e80a32be73540a9",
+    "name": "Ferrari 458 Italia GT2",
+    "license": "by-sa",
+    "author": "Steven B",
+    "authorUrl": "https://sketchfab.com/stevenb",
+    "path": "glbs/000-103/f174ce7aa0d143b08e80a32be73540a9.glb",
+    "sha256": "003aff9893e8d47c4f5cc427bca1fe02e9f18601593bb0a9447ad85109f511b6",
+    "bytes": 3046400,
+    "rotationZ": 0,
+    "targetLength": 4.72
+  },
+  {
+    "type": "porsche919evo",
+    "uid": "b4ca76b4b83e4d84b1e1a994e79140f3",
+    "name": "Porsche 919 Hybrid \u2014 Evo-inspired game adaptation",
+    "license": "by",
+    "author": "mudkipz321",
+    "authorUrl": "https://sketchfab.com/mudkipz321",
+    "path": "glbs/000-061/b4ca76b4b83e4d84b1e1a994e79140f3.glb",
+    "sha256": "990c5dd15ca15a8bd5ceac14094ef962171f9ad3f052430938be75035cb6fb24",
+    "bytes": 127228580
   }
 ]

@@ -13,7 +13,7 @@ export function buildCabin(fixed,c,type,m){
  cylinderBetween(fixed,carbon,[sx,c.wheel[1],c.wheel[2]+.05],[sx,.59,.83],.025);
  for(let k=0;k<4;k++)tube(fixed,k===0?red:carbon,[[sx-.2,.39,-.6],[sx-.22,.39,.25],[sx-.28,.56,.63]],.007,.5);
  if(!closed){
-  for(const s of [-1,1]){part(fixed,loft([[-.62,.04,.70,.15],[-.18,.045,.77,.13],[.35,.04,.77,.10],[.65,.03,.70,.08]],18),carbon,[s*.285,0,0]);for(let k=0;k<4;k++)part(fixed,new T.TorusGeometry(.014,.003,4,12),metal,[s*.254,.78,-.38+k*.23],[1,1,1],[0,Math.PI/2,0]);}
+  for(const s of [-1,1]){part(fixed,loft([[-.62,.04,.65,.06],[-.18,.045,.70,.06],[.35,.04,.70,.05],[.65,.03,.65,.04]],18),carbon,[sx+s*.36,0,0]);for(let k=0;k<4;k++)part(fixed,new T.TorusGeometry(.014,.003,4,12),metal,[sx+s*.33,.73,-.38+k*.23],[1,1,1],[0,Math.PI/2,0]);}
   return;
  }
  // Sculpted dashboard, instrument binnacle and tall angled switch console.

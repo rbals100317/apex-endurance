@@ -6,6 +6,8 @@ import {createCockpit} from './cockpit.mjs';
 import {referenceDimensions} from './reference-data.mjs';
 
 export const studioCatalog=Object.freeze({
+ ferrari458gt2:{name:'Ferrari 458 Italia GT2',author:'Steven B',license:'CC BY-SA 4.0 (adaptation)'},
+ porsche919evo:{name:'Porsche 919 Hybrid Evo · adapted aero',author:'mudkipz321 / APEX adaptation',license:'CC BY 4.0'},
  audi_r8_lmp:{name:'Audi R8 LMP',author:'andrew1234645',license:'CC BY 4.0'},
  lambo_rsv:{name:'Lamborghini Murciélago R-SV GT1',author:'All-Wide',license:'CC BY 4.0'},
  gt3_bmw:{name:'BMW M4 GT3 EVO',author:'Ddiaz Design',license:'CC BY-NC-SA 4.0'},

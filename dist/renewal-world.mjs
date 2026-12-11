@@ -2,6 +2,8 @@ import * as T from './three.module.js';
 import {terrainHeight,hillNoise} from './terrain.mjs';
 import {landscapeStyle} from './circuit-environment-v8.mjs';
 import {createAdaptiveTerrain} from './terrain-mesh-v8.mjs';
+import {barrierOffset} from './guardrails.mjs';
+import {registerClearScenery} from './map-clearance.mjs';
 
 const palettes={
  golden:{top:0x6d91ba,horizon:0xf1d2ae,sun:0xffd4a4,ground:0x546b46,strength:3.3,ambient:.85,elevation:.23},
@@ -42,14 +44,19 @@ export function createLandscape(world,span){
  const {track,data,root}=world,desert=data.environment==='desert',random=rng(8210),performanceMode=world.settings.quality==='performance',style=landscapeStyle(track);
  world.ground=(x,z)=>terrainHeight(track,x,z);createAdaptiveTerrain(world,span,style,performanceMode);
  // Layered alpha-cutout foliage, shared instance geometry; no sphere-shaped trees.
- const count=Math.round((performanceMode?620:1400)*style.trees),leaf=new T.MeshStandardMaterial({map:leafTexture(),alphaTest:.48,side:T.DoubleSide,roughness:1,color:0x42633b});
+ const count=Math.round(Math.min(performanceMode?2800:6000,(performanceMode?.22:.48)*track.length+400)*style.trees),leaf=new T.MeshStandardMaterial({map:leafTexture(),alphaTest:.48,side:T.DoubleSide,roughness:1,color:0x42633b});
  const leaves=new T.InstancedMesh(new T.PlaneGeometry(1,1),leaf,count*9),trunks=new T.InstancedMesh(new T.CylinderGeometry(.12,.24,1,6),new T.MeshStandardMaterial({color:0x675447,roughness:1}),count),dummy=new T.Object3D();let used=0;
  for(let i=0;i<count*12&&used<count;i++){
-  const x=world.center.x+(random()-.5)*span,z=world.center.z+(random()-.5)*span,q=track.surfaceAt(x,z);if(q.dist<track.width/2+32||q.dist>750)continue;
-  const y=world.ground(x,z),h=(desert?4:6)+random()*7,width=h*.47;dummy.position.set(x,y+h*.36,z);dummy.scale.set(1,h*.72,1);dummy.rotation.set(0,0,0);dummy.updateMatrix();trunks.setMatrixAt(used,dummy.matrix);
+  let x,z;
+  if(i%5!==0){const distance=random()*track.length,q=track.at(distance),side=random()<.5?-1:1,offset=barrierOffset(track,distance,side)+28+random()**1.5*160;x=q.p.x+q.normal.x*side*offset;z=q.p.z+q.normal.z*side*offset;}
+  else{x=world.center.x+(random()-.5)*span;z=world.center.z+(random()-.5)*span;}
+  const q=track.surfaceAt(x,z);if(q.dist>750)continue;
+  const h=(desert?4:7)+random()*8,width=h*.53;
+  if(!registerClearScenery(world,x,z,width*.7,6))continue;
+  const y=world.ground(x,z);dummy.position.set(x,y+h*.36,z);dummy.scale.set(1,h*.72,1);dummy.rotation.set(0,0,0);dummy.updateMatrix();trunks.setMatrixAt(used,dummy.matrix);
   for(let j=0;j<9;j++){const tier=Math.floor(j/3),a=(j%3)/3*Math.PI;dummy.position.set(x+Math.sin(j*2.4)*width*.12,y+h*(.53+tier*.17),z+Math.cos(j*2.4)*width*.12);dummy.rotation.set(.10,a+random()*.2,0);dummy.scale.set(width*(1-tier*.18),h*.51,1);dummy.updateMatrix();leaves.setMatrixAt(used*9+j,dummy.matrix);leaves.setColorAt(used*9+j,new T.Color().setHSL(desert?.22:.28+random()*.04,.18+random()*.12,.35+random()*.13));}used++;
  }
- trunks.count=used;leaves.count=used*9;leaves.castShadow=!performanceMode;leaves.receiveShadow=true;trunks.castShadow=true;root.add(trunks,leaves);
+ world.treeCount=used;trunks.name='Roadside tree trunks';leaves.name='Roadside tree canopies';trunks.count=used;leaves.count=used*9;leaves.castShadow=!performanceMode;leaves.receiveShadow=true;trunks.castShadow=true;root.add(trunks,leaves);
  const mountains=new T.PlaneGeometry(span*3.5,span*3.5,112,112);mountains.rotateX(-Math.PI/2);const m=mountains.attributes.position,mc=[];const strength=style.mountains;
  for(let i=0;i<m.count;i++){const x=m.getX(i),z=m.getZ(i),r=Math.hypot(x,z),fade=T.MathUtils.smoothstep(r,span*.55,span*.95),a=Math.atan2(z,x),h=fade*(200+110*Math.sin(a*7)**2+hillNoise(x*.45,z*.45)*6)*strength; m.setXYZ(i,x+world.center.x,Math.max(0,track.minH-12)-25+h,z+world.center.z);const c=new T.Color(desert?0xa28d72:0x66736c).lerp(new T.Color(0xdce1db),Math.max(0,(h-260)/180));mc.push(c.r,c.g,c.b);}
  mountains.setAttribute('color',new T.Float32BufferAttribute(mc,3));mountains.computeVertexNormals();root.add(new T.Mesh(mountains,new T.MeshStandardMaterial({vertexColors:true,roughness:1})));
