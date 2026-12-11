@@ -36,9 +36,6 @@ export function makeStudioCar(type,id,{preview=false,lowSpec=false}={}){
  const lod=new T.LOD(),parts={},levels=[],wheels=[],animatedWheels=[],deformables=[],hidden=[],materialCache=new Map();
  const paint=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.27,metalness:.12}),brake=new T.MeshStandardMaterial({color:0xaa0808,emissive:0xff1608});
  const cloneMaterial=source=>{if(materialCache.has(source))return materialCache.get(source);const m=source.clone();
-  // The R18 source uses single-surface body panels with mixed winding.
-  // Render both sides so the original fenders and tire sidewalls remain complete.
-  if(type==='audi_r18')m.side=T.DoubleSide;
   m.envMapIntensity=.72;if(m.map){m.map.colorSpace=T.SRGBColorSpace;m.map.anisotropy=4;}
   if(/paint|livery/i.test(m.name)){m.roughness=Math.max(.22,Math.min(.38,m.roughness));m.metalness=Math.min(.3,m.metalness);}
   if(m.transparent){m.depthWrite=false;m.side=T.DoubleSide;}
@@ -62,6 +59,8 @@ export function makeStudioCar(type,id,{preview=false,lowSpec=false}={}){
    // Float arrays keep the existing local-damage normal updater independent of glTF quantization.
    for(const attribute of ['position','normal']){const a=geometry.attributes[attribute];if(a){const data=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){data[i*3]=a.getX(i);data[i*3+1]=a.getY(i);data[i*3+2]=a.getZ(i);}geometry.setAttribute(attribute,new T.BufferAttribute(data,3));}}
    geometry.applyMatrix4(o.matrixWorld);
+   // Rebuild stale source normals after the R18's world-space mesh bake.
+   if(type==='audi_r18')geometry.computeVertexNormals();
    if(hub){const position=p[key].position;geometry.translate(-position.x,-position.y,-position.z);}
    // The credited 963 reduction leaves the painted skin intersecting its carbon backing.
    // Give that outer skin a 3 mm clearance; retain the original UVs and hard edges.
