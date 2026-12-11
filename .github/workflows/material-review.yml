@@ -1,0 +1,41 @@
+name: Review vehicle material surfaces
+on:
+  push:
+    branches: [codex/studio-material-review]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          run-id: 48740200333
+          github-token: ${{ github.token }}
+          path: ../work/verified-open-site
+      - name: Reuse the verified geometry
+        run: |
+          mkdir -p dist/assets
+          cp -R ../work/verified-open-site/assets/studio dist/assets/
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Render the corrected material
+        env:
+          STUDIO_TYPES: audi_r18
+          MODEL_VIEWS: front,side
+          MODEL_OUTPUT: ../work/material-review
+        run: node scripts/studio-review.mjs
+      - name: Emit review frames
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          for(const file of fs.readdirSync('../work/material-review'))console.log('MATERIAL_REVIEW_IMAGE',file,fs.readFileSync('../work/material-review/'+file).toString('base64'));
+          JS
+      - run: node scripts/studio-check.mjs
