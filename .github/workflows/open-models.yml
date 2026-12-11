@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - name: Locate and download licensed vehicle sources
-        run: node scripts/research-open-sources.mjs
+        run: node scripts/research-open-selected.mjs
       - name: Inspect original source structure
         run: python scripts/research-open-gt1.py
       - name: Render source geometry
