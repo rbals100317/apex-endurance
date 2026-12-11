@@ -21,10 +21,8 @@ export function cabinIdentity(g,c,type,m){
   if(face==='audi')part(g,new T.TorusGeometry(.043,.008,6,24),metal,[x,y,c.dash[2]-.23],[1,1,1],[0,Math.PI,0]);
   else for(let k=0;k<4;k++)box(g,suede,[x,y-.020+k*.013,c.dash[2]-.24],[face==='mustang'?.16:.12,.005,.016]);
  }
- // Quick-release hub, stitched safety-webbing pads, pedal/master cylinder linkage.
+ // Pedal/master cylinder linkage.
  for(const side of [-1,1]){
-  box(g,carbon,[c.eye[0]+side*.11,.80,c.eye[2]-.36],[.052,.16,.018],[.12,0,0]);
-  for(let k=0;k<5;k++)box(g,metal,[c.eye[0]+side*.11,.74+k*.023,c.eye[2]-.346],[.033,.0015,.001]);
   tube(g,metal,[[c.eye[0]+side*.08,.34,.90],[c.eye[0]+side*.08,.29,1.08],[c.eye[0]+side*.08,.31,1.16]],.008,.5);
  }
  // Narrow dashboard seams follow each cockpit's moulding rather than floating labels.

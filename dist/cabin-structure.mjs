@@ -7,12 +7,7 @@ function duct(g,carbon,metal,p,r=.055){part(g,new T.CylinderGeometry(r,r,.22,20,
 export function buildCabin(fixed,c,type,m){
  const {carbon,suede,metal}=m,gt=isGT3(type),closed=!isSingleSeater(type),sx=c.eye[0];
  box(fixed,carbon,[0,.33,-.02],[closed?1.43:.6,.10,1.76]);
- const seat=new T.Group();fixed.add(seat);seat.position.z=c.eye[2]+.22;
- // Bucket shell follows the cushion: tall shoulder wings, head restraints and thigh bolsters.
- part(seat,loft([[-.85,.23,.75,.38],[-.71,.25,.70,.34],[-.50,.28,.46,.14],[-.12,.22,.43,.09]],28),carbon,[sx,0,0]);
- oval(seat,suede,[sx,.49,-.38],[.22,.10,.36]);oval(seat,suede,[sx,.77,-.69],[.20,.33,.07],[.12,0,0]);
- for(const s of [-1,1]){oval(seat,suede,[sx+s*.225,.70,-.49],[.065,.22,.29]);oval(seat,carbon,[sx+s*.135,c.eye[1]-.10,-.68],[.050,.095,.17]);tube(seat,belt,[[sx+s*.10,1.04,-.67],[sx+s*.10,.79,-.58],[sx+s*.07,.55,-.32]],.023);tube(seat,belt,[[sx+s*.24,.51,-.43],[sx+s*.06,.55,-.32]],.025);}
- part(seat,new T.CylinderGeometry(.033,.033,.012,16),metal,[sx,.56,-.32]);
+ // Empty driver bay: no bucket shell, cushions, head restraints or harness.
  // Ribbed footwell, pedal plate, column and cable loom remain beneath the sight line.
  for(const x of [sx-.08,sx+.08]){box(fixed,metal,[x,.40,.93],[.10,.15,.025],[-.25,0,0]);for(let i=0;i<4;i++)box(fixed,suede,[x,.35+i*.032,.912],[.07,.008,.006]);}
  cylinderBetween(fixed,carbon,[sx,c.wheel[1],c.wheel[2]+.05],[sx,.59,.83],.025);

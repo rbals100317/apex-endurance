@@ -69,7 +69,9 @@ export function makeStudioCar(type,id,{preview=false,lowSpec=false}={}){
   g.userData.parts=p;levels.push(g);lod.addLevel(g,level===0?0:sourceIndex===2?150:48);
   hidden.push(p.windscreen,p.rearWindow,p.roof);
  }
- const cockpit=id===0?createCockpit(type):null;if(cockpit){levels[0].add(cockpit.root);hidden.push(...(cockpit.hidden||[]));}
+ // Authored assets already contain their cabin. The supplemental live dashboard
+ // belongs only to the first-person camera, never the showroom or chase view.
+ const cockpit=id===0?createCockpit(type):null;if(cockpit){levels[0].add(cockpit.root);cockpit.root.visible=false;hidden.push(...(cockpit.hidden||[]));}
  const dimensions={...referenceDimensions(type)};
  if(wheels.length){dimensions.front=wheels.find(w=>w.userData.front).position.z;dimensions.rear=wheels.find(w=>!w.userData.front).position.z;}
  lod.name=studioCatalog[type].name;lod.userData={type,studioEdition:6,modelEdition:2,referenceEdition:3,photoEdition:5,dimensions,paint,trim:paint,brake,baseColor:paint.color.clone(),parts,wheels,animatedWheels,deformables,damageRevision:-1,high:levels[0],mid:levels[1],far:levels.at(-1),lowSpec,cockpit,hideInCockpit:hidden,cockpitActive:false,assetCredit:studioCatalog[type]};

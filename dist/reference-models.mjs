@@ -60,7 +60,7 @@ export function finishReferenceModel(model,type,c){
   if(near){tube(p.windscreen,m.carbon,[[.08,base+.016,bf+.014],[.22,H-.12,rf+.13]],.006,detail*.5);
    box(p.rollcage,m.carbon,[0,.26,(bf+br)/2],[(rw+.14)*2,.06,bf-br]);
    box(p.rollcage,m.dark,[0,base-.10,bf-.16],[(rw+.14)*2,.13,.23]);
-   if(!u.cockpit){const sx=type==='mclarenf1gtr'?0:a.style==='gt'?.28:.16;box(p.rollcage,m.dark,[sx,.49,(rf+rr)/2-.10],[.32,.46,.22],[.12,0,0]);oval(p.rollcage,m.white,[sx,H-.16,(rf+rr)/2+.02],[.105,.125,.115]);}
+   // No seated mannequin or bucket seat in the reference body.
   }
   if(a.scoop){part(p.roof,loft([[rr-.15,.095,H-.045,.046],[rf-.25,.125,H+.016,.037],[rf-.05,.11,H+.015,.032]],steps,div),paint);oval(p.roof,m.dark,[0,H+.016,rf-.035],[.09,.023,.009]);}
   if(a.fin)grid(p.engineCover,paint,24,2,(u,v)=>{const z=lerp(-L+.20,rr-.04,u);return[0,lerp(S.top(0,z)-.01,H-.01,v),z];});
