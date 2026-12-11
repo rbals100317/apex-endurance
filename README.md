@@ -9,7 +9,9 @@ Multiclass endurance racing built on APEX Circuit Studio: 29 cars across 8 class
 - Hypercar, LMP2, GT3, GT4, Group C, GT1 / LMGTP, LMP1 and Unlimited grids.
 - Fuel, tyre wear, driver fatigue and driver changes during pit service.
 - Progressive engine overheating, coolant/oil leaks, brake fade and recoverable pit repairs.
-- Curved heritage bodywork, attached aero hardware and distance-based model detail.
+- Fifteen rebuilt reference-based vehicle shells: independent proportions, wheelbase/track, lamp housings, canopy and aero.
+- Published Mazda/Nissan/ORECA/919 dimensions, curved panel returns, original livery geometry and reduced distant detail.
+- [Model references and approximation notes](MODEL_REFERENCES.md).
 - Compact race HUD with optional vehicle status, pit strategy and standings/map.
 - Manual driving and AI handover, timed race results and day-night cycles.
 - Up to 40 cars with Performance, High and Ultra graphics settings.
@@ -32,7 +34,7 @@ npm run check
 npm test
 ```
 
-Pushes to `main` run module checks and 21 endurance tests and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
+Pushes to `main` run module checks and 23 endurance tests and vehicle render checks and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
 
 ## Controls
 

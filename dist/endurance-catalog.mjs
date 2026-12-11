@@ -2,7 +2,7 @@ export const classes={hypercar:{name:'HYPERCAR',color:'#ff5948',detail:'WEC · L
 // Performance values below are authored game balance, not homologation data.
 export const additions={
  oreca07:{name:'Oreca 07 Gibson',cls:'lmp2',year:'2017',base:'hypercar',color:0x2688cc,accent:0xffffff,top:327,accel:15.8,grip:19,tank:75,burn:1,engine:'4.2L V8',shape:'prototype',number:38,desc:'가벼운 섀시와 자연흡기 V8. 연료를 아끼며 트래픽을 빠져나가는 균형형 프로토타입.'},
- gt4_cayman:{name:'Porsche 718 Cayman GT4 RS',cls:'gt4',year:'2022',base:'gt3',color:0x318bcc,accent:0xefeeee,top:278,accel:11,grip:13,tank:85,burn:.8,engine:'4.0L flat-six',shape:'gt',number:4,desc:'차분한 출력과 안정적인 코너링. 내구 레이스에 처음 도전하기 좋은 GT4.'},
+ gt4_cayman:{name:'Porsche 718 Cayman GT4 RS Clubsport',cls:'gt4',year:'2022',base:'gt3',color:0x318bcc,accent:0xefeeee,top:278,accel:11,grip:13,tank:85,burn:.8,engine:'4.0L flat-six',shape:'gt',number:4,desc:'차분한 출력과 안정적인 코너링. 내구 레이스에 처음 도전하기 좋은 GT4.'},
  gt4_amg:{name:'Mercedes-AMG GT4',cls:'gt4',year:'2018',base:'gt3_amg',color:0xd9dce1,accent:0x37d5b1,top:282,accel:11.3,grip:12.8,tank:90,burn:.86,engine:'4.0L twin-turbo V8',shape:'gt',number:16,desc:'긴 보닛과 넓은 차체. 고속 안정성과 여유로운 연료 탱크가 장점.'},
  mazda787b:{name:'Mazda 787B',cls:'groupc',year:'1991',base:'hypercar',color:0xf56720,accent:0x16834f,top:348,accel:17.6,grip:17.8,tank:100,burn:1.15,engine:'R26B · 4-rotor',shape:'groupc',number:55,length:4.78,desc:'네 개의 로터, 주황과 초록의 차체. 1991년 르망 우승을 남긴 그룹 C의 전설.'},
  porsche962:{name:'Porsche 962 C',cls:'groupc',year:'1987',base:'hypercar',color:0xe9e5d9,accent:0x154992,top:356,accel:17.3,grip:17.2,tank:100,burn:1.12,engine:'Twin-turbo flat-six',shape:'groupc',number:17,length:4.9,desc:'길게 뻗은 롱테일과 낮은 캐노피. 직선에서 속도를 쌓는 클래식 내구 머신.'},

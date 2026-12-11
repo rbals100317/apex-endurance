@@ -7,7 +7,7 @@ export function finishEnduranceModel(model,type){
  const surface=(node,x,z)=>{const ray=new T.Raycaster(new T.Vector3(x,3,z),new T.Vector3(0,-1,0));const hit=ray.intersectObject(node,true).find(h=>h.object.material===model.userData.paint);return hit?.point.y;};
  const u=model.userData,d=u.dimensions,c=additions[type],historic=c&&['groupc','clr'].includes(c.shape);
  const carbon=new T.MeshStandardMaterial({name:'E2 satin aero',color:0x11191e,roughness:.54,metalness:.28}),alloy=new T.MeshStandardMaterial({name:'E2 hardware',color:0x9ba3aa,roughness:.29,metalness:.9}),dark=new T.MeshStandardMaterial({color:0x05090b,roughness:.9}),red=new T.MeshStandardMaterial({color:0xea3938,roughness:.5});
- for(const {object:level} of model.levels){
+ for(const {object:level} of (u.referenceEdition===3?[]:model.levels)){
   const detail=level.userData.modelDetail;if(detail<.5)continue;
   const p=level.userData.parts,L=historic?(c.length||4.9)/2:d.length/2,full=detail===1,groups=[];
   const group=key=>{if(!p[key])return null;const g=new T.Group();g.name='E2 '+key+' detail';g.userData.partKey=key;p[key].add(g);groups.push(g);return g;};
