@@ -31,8 +31,8 @@ jobs:
           node scripts/fetch-open-sources.mjs
           curl --fail --location --retry 3 https://download.blender.org/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz -o /tmp/apex-blender.tar.xz
           tar -xJf /tmp/apex-blender.tar.xz -C /tmp
-          /tmp/blender-4.5.9-linux-x64/blender --background --factory-startup --python scripts/prepare-open-sources.py -- ../work/open-models ../work/models-source
-          /tmp/blender-4.5.9-linux-x64/blender --background --factory-startup --python scripts/prepare-studio-models.py -- ../work/models-source ../work/studio-built
+          /tmp/blender-4.5.9-linux-x64/blender --background --factory-startup --python-exit-code 1 --python scripts/prepare-open-sources.py -- ../work/open-models ../work/models-source
+          /tmp/blender-4.5.9-linux-x64/blender --background --factory-startup --python-exit-code 1 --python scripts/prepare-studio-models.py -- ../work/models-source ../work/studio-built
           node scripts/pack-studio-models.mjs gt3_bmw gt3_amg wec_porsche gt3 gt3_audi audi_r18 porschegt1 porsche919
           node scripts/studio-assets-manifest.mjs
           mkdir -p model-sources

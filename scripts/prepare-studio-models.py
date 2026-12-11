@@ -13,6 +13,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
     if len(args)>2 and type_id not in args[2:]:continue
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     bpy.ops.import_scene.gltf(filepath=os.path.join(src,source+'-decoded.glb'))
+    bpy.ops.object.select_all(action='DESELECT')
     root=bpy.data.objects.get('CAR')
     # Keep exact wheel pivots and steering-wheel axes from the credited rig.
     wheels={n:list(bpy.data.objects[n].matrix_world.translation) for n in ['WHEEL_LF','WHEEL_RF','WHEEL_LR','WHEEL_RR']}

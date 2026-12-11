@@ -9,6 +9,7 @@ os.makedirs(out,exist_ok=True)
 entries=json.load(open(os.path.join(os.path.dirname(__file__),'open-model-sources.json')))
 wheel_names=['WHEEL_LF','WHEEL_RF','WHEEL_LR','WHEEL_RR']
 def bounds(objects):
+    bpy.context.view_layer.update()
     pts=[o.matrix_world@Vector(v) for o in objects for v in o.bound_box]
     return Vector([min(v[i] for v in pts) for i in range(3)]),Vector([max(v[i] for v in pts) for i in range(3)])
 def components(mesh):
@@ -16,6 +17,11 @@ def components(mesh):
     def find(a):
         while parent[a]!=a:parent[a]=parent[parent[a]];a=parent[a]
         return a
+    welded={}
+    for v in mesh.vertices:
+        key=tuple(round(c,5) for c in v.co)
+        if key in welded:parent[v.index]=find(welded[key])
+        else:welded[key]=v.index
     for p in mesh.polygons:
         a=find(p.vertices[0])
         for v in p.vertices[1:]:
@@ -98,14 +104,16 @@ for entry in entries:
             comps=components(obj.data);cached[obj.name]=comps
             for ids,a,b in comps:
                 d=b-a;c=(a+b)/2
-                if .18<d.x<.52 and .52<d.y<.84 and .52<d.z<.84 and abs(c.x)>.6 and c.z<.55:
+                if .02<d.x<.55 and .52<d.y<.84 and .52<d.z<.84 and abs(c.x)>.6 and c.z<.55:
                     gt1_candidates.append((len(ids),c,d))
         print('GT1_WHEEL_CANDIDATES',json.dumps([(n,list(c),list(d)) for n,c,d in gt1_candidates]),flush=True)
         piv={}
         for n,c,d in sorted(gt1_candidates,reverse=True,key=lambda v:v[0]):
             key='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
             if key not in piv:piv[key]=c
-        if len(piv)!=4:raise RuntimeError('GT1 wheel components require review: '+str(piv))
+        if len(piv)!=4:
+            print('GT1_COMPONENTS',json.dumps([{'mesh':obj.name,'faces':len(ids),'center':list((a+b)/2),'size':list(b-a)} for obj in meshes for ids,a,b in cached[obj.name] if len(ids)>40]),flush=True)
+            raise RuntimeError('GT1 wheel components require review: '+str(piv))
     for obj in meshes:
         label=obj['sourceLabel'];bucket='BODY'
         words=label.split()
