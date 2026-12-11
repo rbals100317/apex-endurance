@@ -1,8 +1,8 @@
-name: Deploy APEX Endurance
+name: Verify and deploy APEX Endurance
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/endurance-e2]
   workflow_dispatch:
 
 permissions:
@@ -11,15 +11,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: apex-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  verify:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,6 +25,19 @@ jobs:
           node-version: '22'
       - run: npm run check
       - run: npm test
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks
+        run: node scripts/browser-check.mjs
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

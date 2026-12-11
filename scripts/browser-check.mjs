@@ -1,0 +1,28 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});
+const errors=[];let browser;
+async function shot(page,name){console.log('SCREENSHOT_'+name+'='+(await page.screenshot({type:'jpeg',quality:55})).toString('base64'));}
+try{
+ for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
+ browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const page=await browser.newPage({viewport:{width:1280,height:800}});page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});await page.locator('#endStart').waitFor();
+ assert.equal(await page.locator('#endGraphicsError').isVisible(),false);
+ const lobby=await page.locator('#enduranceLobby').boundingBox();assert.ok(lobby.width>=1279&&lobby.height===800);
+ await shot(page,'EVO');
+ await page.locator('[data-choice="mazda787b"]').click();await page.locator('#enduranceLobby').evaluate(el=>el.scrollTop=0);await page.waitForTimeout(700);await shot(page,'MAZDA');
+ await page.locator('#endCount').selectOption('7');await page.locator('#endCircuit').selectOption('monza');await page.locator('#endDuration').selectOption('180');
+ await page.locator('#endStart').click();await page.locator('#enduranceLobby').waitFor({state:'hidden',timeout:60000});await page.locator('#startLights').waitFor({state:'hidden',timeout:120000});
+ assert.equal(await page.locator('#vehicleInspector').isVisible(),false);assert.equal(await page.locator('#leaderboard').isVisible(),false);assert.equal(await page.locator('#endStatus').isVisible(),false);
+ await page.locator('#endPilot').click();assert.equal(await page.locator('#endPilot').getAttribute('aria-pressed'),'true');
+ await page.waitForTimeout(1200);await shot(page,'RACE');
+ await page.locator('#endStatusBtn').click();await page.locator('#endStatus').waitFor();await page.locator('#endPace').selectOption('eco');assert.ok((await page.locator('#statusEngine').textContent()).includes('°C'));
+ await page.locator('#endStrategyBtn').click();assert.equal(await page.locator('#endStatus').isVisible(),false);assert.equal(await page.locator('#endStrategy').isVisible(),true);
+ await page.locator('#endWork').selectOption('repair');await page.locator('#endPitFuel').selectOption('70');await page.locator('#endPitRequest').click();assert.equal(await page.locator('#endStrategy').isVisible(),false);
+ await page.locator('#endStatusBtn').click();await page.keyboard.press('Escape');assert.equal(await page.locator('#endStatus').isVisible(),false);assert.equal(await page.locator('#pauseOverlay').isVisible(),false);
+ await page.keyboard.press('Escape');await page.locator('#pauseOverlay').waitFor();await page.locator('#resumeBtn').click();
+ await page.setViewportSize({width:390,height:844});await page.locator('#endStatusBtn').click();const drawer=await page.locator('#endStatus').boundingBox();assert.ok(drawer.x>=0&&drawer.x+drawer.width<=390);assert.ok(drawer.y+drawer.height<=844);
+ await shot(page,'MOBILE');assert.deepEqual(errors,[]);console.log('BROWSER_PASS: lobby, WebGL models, race, AI, drawers, pit settings, Escape, mobile; no runtime errors');
+}catch(e){console.error('BROWSER_FAIL',e);console.error('PAGE_ERRORS',errors);process.exitCode=1;}finally{await browser?.close();server.kill();}
