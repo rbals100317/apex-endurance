@@ -82,11 +82,11 @@ jobs:
           MODEL_OUTPUT: ../work/cockpit-review
         run: node scripts/studio-review.mjs
       - name: Emit cockpit review frames
-        if: github.ref != 'refs/heads/main'
         run: |
           node --input-type=module - <<'JS'
           import fs from 'node:fs';
-          for(const file of fs.readdirSync('../work/cockpit-review'))console.log('COCKPIT_REVIEW_IMAGE',file,fs.readFileSync('../work/cockpit-review/'+file).toString('base64'));
+          const files=process.env.GITHUB_REF==='refs/heads/main'?['ferrari458gt2-cockpit.jpg']:fs.readdirSync('../work/cockpit-review');
+          for(const file of files)console.log('COCKPIT_REVIEW_IMAGE',file,fs.readFileSync('../work/cockpit-review/'+file).toString('base64'));
           JS
       - name: Verify authored car integration
         run: node scripts/studio-check.mjs
@@ -103,6 +103,13 @@ jobs:
           JS
       - name: Browser checks
         run: node scripts/browser-check.mjs
+      # Upload in the verification job so deploy can be retried without creating
+      # duplicate artifacts, and Pages has time to index the completed upload.
+      # https://github.com/actions/deploy-pages/issues/451
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
       - uses: actions/upload-artifact@v4
         with:
           name: verified-site
@@ -127,14 +134,11 @@ jobs:
           name: verified-site
           path: dist
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
       - name: Verify published files
         run: node scripts/verify-live.mjs

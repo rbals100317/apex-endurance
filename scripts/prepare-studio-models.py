@@ -2,7 +2,7 @@
 Run: blender -b --factory-startup --python scripts/prepare-studio-models.py -- source-dir output-dir
 The input assets keep their individual Creative Commons licences; see MODEL_CREDITS.md.
 """
-import bpy, sys, os, json, math
+import bpy, bmesh, sys, os, json, math
 from mathutils import Vector
 
 args=sys.argv[sys.argv.index('--')+1:]
@@ -29,7 +29,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
         # Authored interior shells must not cover the live first-person cockpit.
         # They stay intact and visible from all exterior cameras.
-        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1),'ferrari458gt2':(.64,.75,-.95,1.45)}.get(source)
+        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1),'ferrari458gt2':(.88,.75,-.95,1.45)}.get(source)
         if canopy and abs(x)<canopy[0] and y>canopy[1] and canopy[2]<z<canopy[3]:return 'windscreen'
         # These two atlas-textured prototypes have opaque painted glazing.
         # Keep their canopy faces as a separate, hidden-in-cockpit assembly.
@@ -62,6 +62,23 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         bpy.context.view_layer.objects.active=obj;obj.select_set(True)
         bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
         obj.select_set(False)
+        if source=='ferrari458gt2':
+            # The 458's windshield is painted on a continuous body shell. Split
+            # crossing faces at the cabin boundary before hiding the canopy;
+            # assigning whole triangles by their centers leaves pointed shards
+            # around the dashboard and A-pillars in the first-person camera.
+            bm=bmesh.new();bm.from_mesh(obj.data)
+            planes=[(0,-.88),(0,.88),(2,.75),(1,.95),(1,-1.45)]
+            for axis,value in planes:
+                point=[0.,0.,0.];normal=[0.,0.,0.]
+                point[axis]=value;normal[axis]=1.
+                bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=1e-7,plane_co=point,plane_no=normal,clear_inner=False,clear_outer=False)
+            bm.normal_update();bm.to_mesh(obj.data);bm.free();obj.data.update()
+            for poly in obj.data.polygons:
+                for axis,value in planes:
+                    distances=[obj.data.vertices[v].co[axis]-value for v in poly.vertices]
+                    if min(distances)<-1e-5 and max(distances)>1e-5:
+                        raise RuntimeError('458 cockpit boundary still crosses a face')
         mesh=obj.data;old=list(mesh.materials);slots={};assigned=[]
         for poly in mesh.polygons:
             co=poly.center;x,y,z=co.x,co.z,-co.y
