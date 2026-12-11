@@ -21,3 +21,18 @@ test('thermal integration is stable across frame rates',()=>{const a=race(),b=ra
 test('all 29 models have finite geometry and deformation, with cheaper distant LOD',()=>{for(const type of Object.keys(catalog)){const m=makeCar(type,vehicleSpecs[type].color,1);assert.equal(m.userData.modelEdition,2,type);assert.equal(m.userData.wheels.length,4,type);const counts=[];for(const {object:level} of m.levels){let triangles=0;level.traverse(o=>{if(!o.geometry)return;const p=o.geometry.attributes.position;for(const n of p.array)assert.ok(Number.isFinite(n),type);for(const n of o.geometry.attributes.normal?.array||[])assert.ok(Number.isFinite(n),type+' normal');triangles+=(o.geometry.index?.count||p.count)/3;});counts.push(triangles);}assert.ok(counts[0]>counts.at(-1)*1.2,type+' LOD reduction');assert.ok(counts[0]<250000,type+' geometry budget');const s=race({car:type});s.player.damage.front=.4;s.player.damageRevision++;applyVehicleDamage(m,s.player);for(const d of m.userData.deformables)for(const n of d.mesh.geometry.attributes.position.array)assert.ok(Number.isFinite(n),type+' deformation');}});
 
 test('all catalog cars have complete profiles shared by sound, instruments and drivetrain',()=>{for(const type of Object.keys(catalog)){const profile=engineProfiles[type];assert.ok(profile,type);assert.ok(Number.isFinite(profile.idle)&&profile.redline>profile.idle,type);assert.ok(profile.gears.length>0&&profile.gears.every(n=>n>0),type);const s=race({car:type});s.player.speed=30;s.player.throttle=.8;stepPowertrain(s.player,.05);assert.ok(Number.isFinite(s.player.rpm),type);}});
+
+test('reference rebuilt models use their own proportions and aligned wheel pivots',async()=>{
+ const {referenceProfiles}=await import('../dist/reference-data.mjs');
+ for(const [type,a] of Object.entries(referenceProfiles)){
+  const m=makeCar(type,vehicleSpecs[type].color,1),u=m.userData;
+  assert.equal(u.type,type);assert.equal(u.referenceEdition,3);assert.equal(u.dimensions.length,a.size[0]);
+  assert.ok(Math.abs(u.dimensions.front-u.dimensions.rear-a.size[3])<1e-8,type);
+  for(const {object:g} of m.levels)for(const w of Object.values(g.userData.parts).filter(w=>w.userData.spin)){
+   const axle=w.userData.front?0:1;assert.ok(Math.abs(Math.abs(w.position.x)*2-a.track[axle])<1e-8,type+' track');
+   assert.equal(w.position.z,w.userData.front?u.dimensions.front:u.dimensions.rear,type+' axle');
+   assert.equal(w.userData.baseZ,w.position.z);
+  }
+  assert.ok(u.deformables.length>=10,type+' damage ownership');
+ }
+});

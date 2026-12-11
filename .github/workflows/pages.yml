@@ -30,6 +30,8 @@ jobs:
       - run: npm test
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
+      - name: Render reference model gallery
+        run: node scripts/model-gallery.mjs
       - name: Browser checks
         run: node scripts/browser-check.mjs
   deploy:
