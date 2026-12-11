@@ -90,7 +90,10 @@ for entry in entries:
             bpy.data.objects.remove(obj,do_unlink=True);continue
         obj['sourceLabel']=label
         mw=obj.matrix_world.copy();obj.parent=None;obj.matrix_world=Matrix.Identity(4)
-        obj.data=obj.data.copy();obj.data.transform(mw);obj.data.update()
+        obj.data=obj.data.copy();obj.data.transform(mw)
+        if mw.determinant()<0:
+            obj.data.flip_normals();print('OPEN_REVERSED_WINDING',type_id,obj.name,flush=True)
+        obj.data.update()
         meshes.append(obj)
     for obj in list(bpy.context.scene.objects):
         if obj.type!='MESH':bpy.data.objects.remove(obj,do_unlink=True)

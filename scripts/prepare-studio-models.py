@@ -26,6 +26,9 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         return 'BODY'
     def part_for(x,y,z,name):
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
+        # These two atlas-textured prototypes have opaque painted glazing.
+        # Keep their canopy faces as a separate, hidden-in-cockpit assembly.
+        if source in ['audi_r18','porsche919'] and abs(x)<.50 and y>.70 and -.55<z<1.40:return 'windscreen'
         if 'glass' in name or 'window' in name:
             return 'windscreen' if z>-.15 else 'rearWindow'
         if any(n in name for n in ['interior','cockpit','seat','pedal','stitch','net_share']):return 'rollcage'

@@ -58,6 +58,19 @@ jobs:
           import fs from 'node:fs';
           for(const e of JSON.parse(fs.readFileSync('scripts/open-model-sources.json','utf8'))){const file=e.type+'-front.jpg';console.log('GAME_REVIEW_IMAGE',file,fs.readFileSync('dist/assets/studio/'+file).toString('base64'));}
           JS
+      - name: Review imported cockpit sightlines
+        env:
+          STUDIO_TYPES: gt3,gt3_audi,audi_r18,porschegt1,porsche919
+          MODEL_VIEWS: cockpit
+          MODEL_OUTPUT: ../work/cockpit-review
+        run: node scripts/studio-review.mjs
+      - name: Emit cockpit review frames
+        if: github.ref != 'refs/heads/main'
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          for(const file of fs.readdirSync('../work/cockpit-review'))console.log('COCKPIT_REVIEW_IMAGE',file,fs.readFileSync('../work/cockpit-review/'+file).toString('base64'));
+          JS
       - name: Verify authored car integration
         run: node scripts/studio-check.mjs
       - name: Browser checks
