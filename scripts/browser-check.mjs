@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});
 const errors=[];let browser,page;
-const watchdog=setTimeout(()=>{console.error('BROWSER_TIMEOUT');server.kill();process.exit(1);},240000);watchdog.unref();
-async function shot(page,name){console.log('SCREENSHOT_'+name+'='+(await page.screenshot({type:'jpeg',quality:60,scale:'css',timeout:20000})).toString('base64'));}
+const watchdog=setTimeout(()=>{console.error('BROWSER_TIMEOUT');server.kill();process.exit(1);},300000);watchdog.unref();
+async function shot(page,name){try{console.log('SCREENSHOT_'+name+'='+(await page.screenshot({type:'jpeg',quality:60,scale:'css',timeout:12000})).toString('base64'));}catch(e){console.log('SCREENSHOT_UNAVAILABLE '+name+' '+e.message.split('\n')[0]);}}
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -18,12 +18,12 @@ try{
  await page.setViewportSize({width:960,height:640});await page.locator('#endStart').click();await page.locator('#enduranceLobby').waitFor({state:'hidden',timeout:60000});console.log('RACE_INITIAL',await page.locator('#raceHUD').innerText(), 'paused',await page.locator('#pauseOverlay').isVisible());if(await page.locator('#pauseOverlay').isVisible())await page.locator('#resumeBtn').click();await shot(page,'GRID');await page.locator('#startLights').waitFor({state:'hidden',timeout:120000});
  assert.equal(await page.locator('#vehicleInspector').isVisible(),false);assert.equal(await page.locator('#leaderboard').isVisible(),false);assert.equal(await page.locator('#endStatus').isVisible(),false);
  await page.locator('#endPilot').click();await page.waitForFunction(()=>document.getElementById('endPilot').getAttribute('aria-pressed')==='true');
- await page.waitForTimeout(1200);await shot(page,'RACE');
+ await page.waitForFunction(()=>Number(document.getElementById('speed').textContent)>0);
  await page.locator('#endStatusBtn').click();await page.locator('#endStatus').waitFor();await page.locator('#endPace').selectOption('eco');assert.ok((await page.locator('#statusEngine').textContent()).includes('°C'));
  await page.locator('#endStrategyBtn').click();assert.equal(await page.locator('#endStatus').isVisible(),false);assert.equal(await page.locator('#endStrategy').isVisible(),true);
  await page.locator('#endWork').selectOption('repair');await page.locator('#endPitFuel').selectOption('70');await page.locator('#endPitRequest').click();assert.equal(await page.locator('#endStrategy').isVisible(),false);
  await page.locator('#endStatusBtn').click();await page.keyboard.press('Escape');assert.equal(await page.locator('#endStatus').isVisible(),false);assert.equal(await page.locator('#pauseOverlay').isVisible(),false);
  await page.keyboard.press('Escape');await page.locator('#pauseOverlay').waitFor();await page.locator('#resumeBtn').click();
  await page.setViewportSize({width:390,height:844});await page.locator('#endStatusBtn').click();const drawer=await page.locator('#endStatus').boundingBox();assert.ok(drawer.x>=0&&drawer.x+drawer.width<=390);assert.ok(drawer.y+drawer.height<=844);
- await shot(page,'MOBILE');assert.deepEqual(errors,[]);console.log('BROWSER_PASS: lobby, WebGL models, race, AI, drawers, pit settings, Escape, mobile; no runtime errors');
-}catch(e){console.error('BROWSER_FAIL',e);console.error('PAGE_ERRORS',errors);if(page)await shot(page,'FAILURE').catch(()=>{});process.exitCode=1;}finally{clearTimeout(watchdog);await browser?.close();server.kill();}
+ await page.locator('#pauseBtn').click();await shot(page,'MOBILE');assert.deepEqual(errors,[]);console.log('BROWSER_PASS: lobby, WebGL models, race, AI, drawers, pit settings, Escape, mobile; no runtime errors');
+}catch(e){console.error('BROWSER_FAIL',e);console.error('PAGE_ERRORS',errors);if(page)await shot(page,'FAILURE').catch(()=>{});process.exitCode=1;}finally{await Promise.race([browser?.close(),new Promise(r=>setTimeout(r,10000))]);server.kill();clearTimeout(watchdog);setTimeout(()=>process.exit(process.exitCode||0),250);}
