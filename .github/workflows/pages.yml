@@ -16,14 +16,23 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore identical model build
+        uses: actions/cache/restore@v4
+        id: model-cache
+        with:
+          path: |
+            dist/assets/studio
+            model-sources
+          key: studio-v9-${{ runner.os }}-${{ hashFiles('scripts/open-model-sources.json', 'scripts/prepare-open-sources.py', 'scripts/style_additional_models.py', 'scripts/prepare-studio-models.py', 'scripts/fetch-studio-sources.mjs', 'scripts/decode-models.mjs', 'scripts/pack-studio-models.mjs', 'scripts/studio-assets-manifest.mjs', 'dist/MODEL_CREDITS.md') }}
       - name: Build licensed studio models with Blender
+        if: steps.model-cache.outputs.cache-hit != 'true'
         run: |
           npm install --prefix ../work/model-tools --no-save --package-lock=false three@0.170.0 meshoptimizer@1.3.0 @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1
           node scripts/fetch-studio-sources.mjs
@@ -38,6 +47,14 @@ jobs:
           mkdir -p model-sources
           cp ../work/studio-built/*.blend model-sources/
           cp dist/MODEL_CREDITS.md model-sources/
+      - name: Preserve completed model build
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dist/assets/studio
+            model-sources
+          key: ${{ steps.model-cache.outputs.cache-primary-key }}
       - run: npm run check
       - run: npm test
       - run: npm install --no-save --package-lock=false playwright
@@ -99,7 +116,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
