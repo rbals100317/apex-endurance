@@ -1,0 +1,45 @@
+name: Review circuit expansion
+on:
+  push:
+    branches: [codex/circuits-models-v8]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          run-id: 48743594507
+          github-token: ${{ github.token }}
+          path: /tmp/previous-site
+      - name: Reuse published car geometry
+        run: |
+          mkdir -p dist/assets/studio
+          cp /tmp/previous-site/assets/studio/* dist/assets/studio/
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - run: npm test
+      - name: Render circuit views
+        run: node scripts/circuit-review.mjs
+      - name: Emit review frames
+        if: always()
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          const p='../work/circuit-review';
+          if(fs.existsSync(p))for(const file of fs.readdirSync(p))console.log('CIRCUIT_REVIEW_IMAGE',file,fs.readFileSync(p+'/'+file).toString('base64'));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: circuit-review
+          path: ../work/circuit-review

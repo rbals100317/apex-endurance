@@ -8,7 +8,7 @@ const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});
 let browser;const timeout=setTimeout(()=>{server.kill();process.exit(1);},180000);timeout.unref();
 try {
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
- browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const page=await browser.newPage({viewport:{width:1050,height:all?2260:1130},deviceScaleFactor:1});page.setDefaultTimeout(120000);
  await page.goto('http://127.0.0.1:4173/three.module.js');
  await page.setContent('<style>*{box-sizing:border-box}body{margin:0;background:#17232c;color:#edf4f7;font:13px Arial}#grid{display:grid;grid-template-columns:repeat(3,350px)}figure{margin:0;height:226px;border:1px solid #384951}canvas{display:block;width:348px;height:202px}figcaption{padding:4px 12px}</style><div id="grid"></div>');

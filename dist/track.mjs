@@ -2,6 +2,7 @@ import {vehicleSpecs} from './vehicle-types.mjs';
 import {characteristics,profileValue} from './circuit-characteristics.mjs';
 import {realPresets} from './real-circuits.mjs';
 import {extraCircuits} from './new-circuits.mjs';
+import {expandedCircuits} from './circuits-v8.mjs';
 import {SampleIndex} from './sample-index.mjs';
 import * as THREE from './three.module.js';
 import {createPit} from './pit.mjs';
@@ -10,6 +11,7 @@ export const mod=(v,n)=>((v%n)+n)%n;
 export const presets={
  ...realPresets,
  ...extraCircuits,
+ ...expandedCircuits,
  alpine:{name:'Alpine Valley',environment:'alpine',points:[[-420,180,12],[-420,-80,18],[-310,-230,38],[-100,-230,55],[20,-130,72],[170,-190,92],[320,-230,70],[420,-90,48],[330,20,30],[150,15,24],[130,160,18],[300,230,12],[70,290,8],[-200,260,8]]},
  speed:{name:'Velocity Ring',environment:'desert',points:[[-440,180,8],[-480,0,8],[-400,-200,10],[-180,-230,10],[160,-230,12],[400,-180,15],[470,0,15],[400,190,10],[150,230,8],[-180,230,8]]},
  coastal:{name:'Coastal Park',environment:'coast',points:[[-420,200,12],[-450,-60,14],[-340,-220,24],[-100,-230,30],[170,-230,40],[410,-180,48],[430,-50,30],[220,-40,20],[40,-10,12],[20,100,10],[210,150,12],[280,240,14],[-50,260,10]]}

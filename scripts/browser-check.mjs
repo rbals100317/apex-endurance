@@ -7,7 +7,7 @@ const watchdog=setTimeout(()=>{console.error('BROWSER_TIMEOUT');server.kill();pr
 async function shot(page,name){try{console.log('SCREENSHOT_'+name+'='+(await page.screenshot({type:'jpeg',quality:60,scale:'css',timeout:12000})).toString('base64'));}catch(e){console.log('SCREENSHOT_UNAVAILABLE '+name+' '+e.message.split('\n')[0]);}}
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
- browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:.5});page.setDefaultTimeout(20000);page.on('pageerror',e=>{if(errors.length<10)errors.push(e.stack||String(e));});
  await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});await page.locator('#endStart').waitFor();await page.waitForFunction(()=>document.getElementById('endShowroom').dataset.modelState==='ready',{},{timeout:60000});
  assert.equal(await page.locator('#endGraphicsError').isVisible(),false);

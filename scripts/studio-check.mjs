@@ -5,7 +5,7 @@ const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let
 const watchdog=setTimeout(()=>{server.kill();process.exit(1);},600000);watchdog.unref();
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
- browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4173/three.module.js');
  const checks=await page.evaluate(async()=>{
   const T=await import('/three.module.js'),{preloadStudioCars,studioCatalog}=await import('/studio-assets.mjs'),{makeCar,applyVehicleDamage,updateTyreVisuals}=await import('/vehicles.mjs'),{EnduranceSim}=await import('/endurance-sim.mjs'),{preset,buildTrack}=await import('/track.mjs');

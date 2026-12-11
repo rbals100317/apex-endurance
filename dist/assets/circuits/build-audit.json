@@ -1,0 +1,65 @@
+[
+  {
+    "key": "spa",
+    "points": 637,
+    "sourcePlanLength": 6986.1,
+    "targetLength": 7004,
+    "elevationRange": 105.8
+  },
+  {
+    "key": "redbull",
+    "points": 393,
+    "sourcePlanLength": 4307.3,
+    "targetLength": 4318,
+    "elevationRange": 62.6
+  },
+  {
+    "key": "lemans",
+    "points": 1239,
+    "sourcePlanLength": 13626.0,
+    "targetLength": 13626,
+    "elevationRange": 37.7
+  },
+  {
+    "key": "fuji",
+    "points": 415,
+    "sourcePlanLength": 4568.5,
+    "targetLength": 4563,
+    "elevationRange": 37.4
+  },
+  {
+    "key": "laguna",
+    "points": 327,
+    "sourcePlanLength": 3604.9,
+    "targetLength": 3602,
+    "elevationRange": 54.8
+  },
+  {
+    "key": "bathurst",
+    "points": 565,
+    "sourcePlanLength": 6203.7,
+    "targetLength": 6213,
+    "elevationRange": 177.3
+  },
+  {
+    "key": "imola",
+    "points": 446,
+    "sourcePlanLength": 4903.5,
+    "targetLength": 4909,
+    "elevationRange": 32.6
+  },
+  {
+    "key": "portimao",
+    "points": 423,
+    "sourcePlanLength": 4656.8,
+    "targetLength": 4653,
+    "elevationRange": 31.8
+  },
+  {
+    "key": "roadamerica",
+    "points": 592,
+    "sourcePlanLength": 6500.7,
+    "targetLength": 6515,
+    "elevationRange": 53.3
+  }
+]

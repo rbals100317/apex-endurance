@@ -4,7 +4,7 @@ const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let
 const timeout=setTimeout(()=>{server.kill();process.exit(1);},600000);timeout.unref();
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
- browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const page=await browser.newPage({viewport:{width:1200,height:720}});
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const page=await browser.newPage({viewport:{width:1200,height:720}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4173/three.module.js');
  await page.setContent('<style>body{margin:0;background:#15191d}canvas{display:block}</style>');
  for(const type of (process.env.STUDIO_TYPES?process.env.STUDIO_TYPES.split(','):await page.evaluate(async()=>Object.keys((await import('/studio-assets.mjs')).studioCatalog))))for(const view of (process.env.MODEL_VIEWS||'front,rear,side').split(',')){
