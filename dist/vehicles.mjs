@@ -1,3 +1,4 @@
+import {makeStudioCar} from './studio-assets.mjs';
 import {finishMounts} from './attachment-finish-r3.mjs';
 import {additions} from './endurance-catalog.mjs';
 import {photoProfiles} from './photo-profiles.mjs';
@@ -65,6 +66,7 @@ function formula(g,p,m,detail,hidden){const {paint,trim,brake}=m;
  for(let i=-3;i<=3;i++)box(p.diffuser,carbon,[i*.16,.23,-2.1],[.014,.19,.57],[.16,0,0]);
 }
 export function makeCar(type,color,id=0,{preview=false,lowSpec=false,custom=null,heritageBase=false}={}){
+ if(!heritageBase){const studio=makeStudioCar(type,id,{preview,lowSpec});if(studio)return studio;}
  if(additions[type]){const profile=additions[type],model=makeCar(profile.base,profile.color,id,{preview,lowSpec,custom,heritageBase:true});finishHeritage(model,type,profile);finishEnduranceModel(model,type);if(lowSpec)simplifyCarMaterials(model);return model;}
  if(!dimensions[type])throw Error('Unsupported vehicle class: '+type);finishMaterials();const photoBody=heritageBase||!!photoProfiles[type];
  const lod=new T.LOD(),d=dimensions[type],paint=paintFinish(type,type==='custom_gt'&&custom?parseInt(normalizeCustom(custom).paint.slice(1),16):id===0?vehicleSpecs[type].color:color),trim=new T.MeshStandardMaterial({color:id===0?(type==='formula'?0x55bbae:0xb9c7cf):color,metalness:.5,roughness:.29}),brake=new T.MeshStandardMaterial({color:0x650a09,emissive:0xff1e08,emissiveIntensity:.35,toneMapped:false}),parts={},levels=[],wheels=[],hideInCockpit=[],attackLamp=type==='aether'?new T.MeshStandardMaterial({name:'AETHER attack DRL',color:0x1a130a,emissive:0xffa52e,emissiveIntensity:0,toneMapped:false}):null;

@@ -1,0 +1,72 @@
+import * as T from './three.module.js';
+import {GLTFLoader} from './vendor/GLTFLoader.mjs';
+import {MeshoptDecoder} from './vendor/meshopt_decoder.mjs';
+import {partsFor} from './vehicle-parts.mjs';
+import {createCockpit} from './cockpit.mjs';
+import {referenceDimensions} from './reference-data.mjs';
+
+export const studioCatalog=Object.freeze({
+ gt3_bmw:{name:'BMW M4 GT3 EVO',author:'Ddiaz Design',license:'CC BY-NC-SA 4.0'},
+ gt3_amg:{name:'Mercedes-AMG GT3',author:'Vecarz / VTX / toddeppe',license:'CC BY-NC-SA 4.0'},
+ wec_porsche:{name:'Porsche 963',author:'kilianhoffmann13',license:'CC BY 4.0'}
+});
+const loaded=new Map(),pending=new Map(),failures=new Map();
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+export function studioStatus(type){return loaded.has(type)?'ready':pending.has(type)?'loading':failures.has(type)?'failed':'unloaded';}
+export async function loadStudioCar(type){
+ if(!studioCatalog[type])return null;if(loaded.has(type))return loaded.get(type);if(pending.has(type))return pending.get(type);
+ const request=Promise.all(['high','mid','far'].map(async lod=>{
+  const {scene}=await loader.loadAsync(new URL('./assets/studio/'+type+'-'+lod+'.glb',import.meta.url).href);
+  scene.updateMatrixWorld(true);return scene;
+ })).then(levels=>{loaded.set(type,levels);failures.delete(type);return levels;}).catch(error=>{failures.set(type,error);throw error;}).finally(()=>pending.delete(type));
+ pending.set(type,request);return request;
+}
+export async function preloadStudioCars(types=Object.keys(studioCatalog)){
+ const results=await Promise.allSettled([...new Set(types)].filter(t=>studioCatalog[t]).map(loadStudioCar));
+ if(results.some(r=>r.status==='rejected'))throw Error('차량 모델을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.');
+}
+
+export function makeStudioCar(type,id,{preview=false,lowSpec=false}={}){
+ const templates=loaded.get(type);if(!templates)return null;
+ const lod=new T.LOD(),parts={},levels=[],wheels=[],animatedWheels=[],deformables=[],hidden=[],materialCache=new Map();
+ const paint=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.27,metalness:.12}),brake=new T.MeshStandardMaterial({color:0xaa0808,emissive:0xff1608});
+ const cloneMaterial=source=>{if(materialCache.has(source))return materialCache.get(source);const m=source.clone();
+  m.envMapIntensity=.72;if(m.map){m.map.colorSpace=T.SRGBColorSpace;m.map.anisotropy=4;}
+  if(/paint|livery/i.test(m.name)){m.roughness=Math.max(.22,Math.min(.38,m.roughness));m.metalness=Math.min(.3,m.metalness);}
+  if(m.transparent){m.depthWrite=false;m.side=T.DoubleSide;}
+  materialCache.set(source,m);return m;};
+ const chosen=preview?[0]:lowSpec?[1,2]:[0,1,2];
+ for(const [level,sourceIndex] of chosen.entries()){
+  const g=new T.Group(),p={},source=templates[sourceIndex];g.userData.modelDetail=[1,.5,.2][sourceIndex];
+  for(const def of partsFor(type)){const group=new T.Group();group.name=def.name;group.userData.partKey=def.key;p[def.key]=group;(parts[def.key]??=[]).push(group);}
+  for(const def of partsFor(type)){const parent=p[def.parent]||g;parent.add(p[def.key]);}
+  const pivots={};source.traverse(o=>{if(/^WHEEL_[LR][FR]$/.test(o.name))pivots[o.name]=o;});
+  for(const [name,pivot] of Object.entries(pivots)){
+   const key=name.at(-1)+name.at(-2),w=p['wheel'+key],position=new T.Vector3().setFromMatrixPosition(pivot.matrixWorld),spin=new T.Group();
+   w.position.copy(position);w.add(spin);w.userData={partKey:'wheel'+key,spin,front:key[0]==='F',baseX:position.x,baseZ:position.z,restY:position.y,radiusScale:1,tyreKey:key};
+   animatedWheels.push(w);if(level===0)wheels.push(w);
+  }
+  source.traverse(o=>{if(!o.isMesh)return;let ancestor=o,hub=null;while(ancestor){if(pivots[ancestor.name]){hub=ancestor.name;break;}ancestor=ancestor.parent;}
+   let key=hub?'wheel'+hub.at(-1)+hub.at(-2):o.userData.apexPart;
+   if(!key){let a=o;while(a&&!a.userData.apexPart)a=a.parent;key=a?.userData.apexPart;}
+   if(key==='steer')key='rollcage';if(!p[key])key='rollcage';
+   const geometry=o.geometry.clone();
+   // Float arrays keep the existing local-damage normal updater independent of glTF quantization.
+   for(const attribute of ['position','normal']){const a=geometry.attributes[attribute];if(a){const data=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){data[i*3]=a.getX(i);data[i*3+1]=a.getY(i);data[i*3+2]=a.getZ(i);}geometry.setAttribute(attribute,new T.BufferAttribute(data,3));}}
+   geometry.applyMatrix4(o.matrixWorld);
+   if(hub){const position=p[key].position;geometry.translate(-position.x,-position.y,-position.z);}
+   const materials=Array.isArray(o.material)?o.material.map(cloneMaterial):cloneMaterial(o.material),mesh=new T.Mesh(geometry,materials);mesh.name=o.name;mesh.castShadow=!o.material.transparent;mesh.receiveShadow=true;
+   (hub?p[key].userData.spin:p[key]).add(mesh);
+   if(!hub&&!['rollcage','windscreen','rearWindow','roof'].includes(key))deformables.push({mesh,partKey:key,base:new Float32Array(geometry.attributes.position.array),baseNormal:geometry.attributes.normal.clone()});
+  });
+  // Brake parts are children of wheel hubs in the damage graph, but do not spin.
+  for(const key of ['FL','FR','RL','RR']){const b=p['brake'+key],w=p['wheel'+key];if(b&&w)b.position.copy(w.position).multiplyScalar(-1);}
+  g.userData.parts=p;levels.push(g);lod.addLevel(g,level===0?0:sourceIndex===2?150:48);
+  hidden.push(p.windscreen,p.rearWindow,p.roof);
+ }
+ const cockpit=id===0?createCockpit(type):null;if(cockpit){levels[0].add(cockpit.root);hidden.push(...(cockpit.hidden||[]));}
+ const dimensions={...referenceDimensions(type)};
+ if(wheels.length){dimensions.front=wheels.find(w=>w.userData.front).position.z;dimensions.rear=wheels.find(w=>!w.userData.front).position.z;}
+ lod.name=studioCatalog[type].name;lod.userData={type,studioEdition:6,modelEdition:2,referenceEdition:3,photoEdition:5,dimensions,paint,trim:paint,brake,baseColor:paint.color.clone(),parts,wheels,animatedWheels,deformables,damageRevision:-1,high:levels[0],mid:levels[1],far:levels.at(-1),lowSpec,cockpit,hideInCockpit:hidden,cockpitActive:false,assetCredit:studioCatalog[type]};
+ return lod;
+}

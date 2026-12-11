@@ -1,3 +1,5 @@
 .openai/
 node_modules/
+dist/assets/studio/*.glb
+dist/assets/studio/manifest.json
 *.log

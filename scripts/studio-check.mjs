@@ -1,0 +1,24 @@
+import {chromium} from 'playwright';import assert from 'node:assert/strict';import {spawn} from 'node:child_process';
+const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;const errors=[];
+const watchdog=setTimeout(()=>{server.kill();process.exit(1);},240000);watchdog.unref();
+try{
+ for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
+ browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4173/three.module.js');
+ const checks=await page.evaluate(async()=>{
+  const T=await import('/three.module.js'),{preloadStudioCars,studioCatalog}=await import('/studio-assets.mjs'),{makeCar,applyVehicleDamage,updateTyreVisuals}=await import('/vehicles.mjs'),{EnduranceSim}=await import('/endurance-sim.mjs'),{preset,buildTrack}=await import('/track.mjs');
+  await preloadStudioCars();const results=[];
+  for(const type of Object.keys(studioCatalog)){
+   const car=makeCar(type,0xffffff,0),other=makeCar(type,0xffffff,1),size=new T.Box3().setFromObject(car).getSize(new T.Vector3());
+   const triangles=car.levels.map(({object})=>{let count=0;object.traverse(o=>{if(o.isMesh)count+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});return count;});
+   const sim=new EnduranceSim(buildTrack(preset('speed')),{car:type,count:0,difficulty:.9,duration:720,weather:'clear',compound:'medium',wearRate:1,steering:'easy',seed:42});
+   const first=car.userData.deformables[0],second=other.userData.deformables[0],untouched=Array.from(second.mesh.geometry.attributes.position.array);
+   sim.player.damage.front=.55;sim.player.damageRevision++;sim.player.detached.hood=true;applyVehicleDamage(car,sim.player);updateTyreVisuals(car,sim.player);
+   let finite=true;car.traverse(o=>{if(o.geometry)for(const v of o.geometry.attributes.position.array)if(!Number.isFinite(v))finite=false;});
+   const independent=untouched.every((v,i)=>v===second.mesh.geometry.attributes.position.array[i]);
+   results.push({type,edition:car.userData.studioEdition,size:size.toArray(),triangles,wheels:car.userData.wheels.length,spin:car.userData.animatedWheels.every(w=>w.userData.spin.children.length>0),finite,independent,detached:car.userData.parts.hood.every(p=>!p.visible),cockpit:!!car.userData.cockpit});
+  }return results;
+ });
+ for(const c of checks){assert.equal(c.edition,6);assert.equal(c.wheels,4);assert.ok(c.spin&&c.finite&&c.independent&&c.detached&&c.cockpit,c.type);assert.ok(c.size[2]>4.4&&c.size[2]<5.7,c.type+' scale');assert.ok(c.size[1]>1&&c.size[1]<1.7,c.type+' height');assert.ok(c.triangles[0]<250000&&c.triangles[0]>c.triangles[1]*1.5&&c.triangles[1]>c.triangles[2]*1.5,c.type+' LOD budgets');}
+ console.log('STUDIO_MODEL_CHECKS',JSON.stringify(checks));assert.deepEqual(errors,[]);console.log('STUDIO_CHECK_PASS');
+}finally{await browser?.close();server.kill();clearTimeout(watchdog);}

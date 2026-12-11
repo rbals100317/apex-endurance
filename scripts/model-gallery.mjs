@@ -18,7 +18,7 @@ try {
   const canvas=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setSize(696,404);renderer.setClearColor(0x17232c);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
   document.getElementById('grid').replaceChildren();const report=[];
   for(const [type] of Object.entries(all?catalog:additions)){
-   const c=vehicleSpecs[type];
+   const c=vehicleSpecs[type];await (await import('/studio-assets.mjs')).loadStudioCar(type);
    const scene=new T.Scene(),car=makeCar(type,c.color,1,{preview:true});
    scene.add(car,new T.HemisphereLight(0xdcecff,0x52626e,2.2));
    for(const [pos,power] of [[[3,6,4],3.1],[[-5,3,-3],1.7]]){const light=new T.DirectionalLight(0xffffff,power);light.position.set(...pos);scene.add(light);}

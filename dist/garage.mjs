@@ -3,15 +3,17 @@ import {readCustom} from './custom-car.mjs';
 import {PhotographicRenderer} from './photographic-renderer.mjs';
 import * as T from './three.module.js';
 import {makeCar} from './vehicles.mjs';
+import {preloadStudioCars} from './studio-assets.mjs';
 import {setCockpitView,cockpitPose} from './cockpit.mjs';
 import {cars} from './track.mjs';
 import {studioEnvironment,contactShadow} from './render-finish.mjs';
 const cache=new Map();let selected='front',webGLUnavailable=false;
 // Only build visible category cars. Preview meshes omit unused driving LODs.
-export function renderGarage(view=selected){
+export async function renderGarage(view=selected){
  if(!['front','rear','side','top','cockpit','exploded'].includes(view))view=selected;selected=view;
  const types=[...document.querySelectorAll('[data-car]')].filter(c=>!c.hidden).map(c=>c.dataset.car),missing=types.filter(type=>!cache.has(view+':'+type));
  show(types);if(!missing.length)return;if(webGLUnavailable){fallbackPreviews(types);return;}
+ await preloadStudioCars(types).catch(error=>console.warn(error));
  let renderer,environment,finish;
  try{
   renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(720,440);renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
