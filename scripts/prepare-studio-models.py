@@ -74,7 +74,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
     groups={}
     for obj in list(bpy.context.scene.objects):
         if obj.type!='MESH' or owner(obj)!='BODY':continue
-        key=obj.data.materials[0].get('apexPart','rollcage')
+        key=obj.data.materials[obj.data.polygons[0].material_index].get('apexPart','rollcage')
         obj['apexPart']=key;groups.setdefault(key,[]).append(obj)
     for key,objects in groups.items():
         bpy.ops.object.select_all(action='DESELECT')

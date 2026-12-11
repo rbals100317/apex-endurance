@@ -54,7 +54,10 @@ def split_by_labels(obj,labels):
     bpy.ops.object.select_all(action='DESELECT');obj.select_set(True);bpy.context.view_layer.objects.active=obj
     bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.separate(type='MATERIAL');bpy.ops.object.mode_set(mode='OBJECT')
     result=list(bpy.context.selected_objects)
-    for o in result:o['assembly']=o.data.materials[0]['openAssembly']
+    for o in result:
+        used={o.data.materials[p.material_index]['openAssembly'] for p in o.data.polygons}
+        if len(used)!=1:raise RuntimeError('Mixed wheel assembly after material separation')
+        o['assembly']=next(iter(used))
     return result
 
 for entry in entries:
@@ -122,7 +125,7 @@ for entry in entries:
         labels=[bucket]*len(obj.data.polygons)
         if type_id=='porsche919' and any(w in label for w in ['Tyre','Wheel Front','Wheel Back']):
             for p in obj.data.polygons:
-                c=p.center
+                c=sum((obj.data.vertices[i].co for i in p.vertices),Vector())/len(p.vertices)
                 labels[p.index]='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
         if type_id=='porschegt1':
             for ids,a,b in cached[obj.name]:
@@ -138,6 +141,8 @@ for entry in entries:
         objects=[o for o in all_parts if o['assembly']==name]
         if not objects:raise RuntimeError('Missing actual wheel mesh: '+type_id+' '+name)
         a,b=bounds(objects);pivot=(a+b)/2
+        print('OPEN_WHEEL',json.dumps({'type':type_id,'wheel':name,'center':list(pivot),'size':list(b-a),'objects':[o.name for o in objects]}),flush=True)
+        if abs(pivot.x)<.6 or (b-a).x>.7:raise RuntimeError('Wheel assembly spans both sides: '+type_id+' '+name)
         group=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(group);group.parent=rig;group.location=pivot
         for obj in objects:obj.parent=group;obj.matrix_parent_inverse=Matrix.Translation(-pivot)
         wheels[name]=list(pivot)

@@ -46,8 +46,6 @@ jobs:
         env:
           MODEL_ALL: '1'
         run: node scripts/model-gallery.mjs
-      - name: Verify authored car integration
-        run: node scripts/studio-check.mjs
       - name: Render authored car previews
         env:
           MODEL_OUTPUT: dist/assets/studio
@@ -60,6 +58,8 @@ jobs:
           import fs from 'node:fs';
           for(const e of JSON.parse(fs.readFileSync('scripts/open-model-sources.json','utf8'))){const file=e.type+'-front.jpg';console.log('GAME_REVIEW_IMAGE',file,fs.readFileSync('dist/assets/studio/'+file).toString('base64'));}
           JS
+      - name: Verify authored car integration
+        run: node scripts/studio-check.mjs
       - name: Browser checks
         run: node scripts/browser-check.mjs
       - uses: actions/upload-artifact@v4

@@ -18,8 +18,14 @@ cabins.formula_e={eye:[0,singleSeaterFit.formula_e.eye,-.12],wheel:[0,.76,.43],d
 for(const type of ['gt3_ferrari','gt3_amg','gt3_aston','wec_ferrari','wec_toyota','wec_cadillac','wec_porsche','wec_bmw','gt3_mclaren','gt3_audi','gt3_mustang','custom_gt']){const c=bodyConfig(type),gt=isGT3(type),x=gt?.31:.18;cabins[type]={eye:[x,c.top-(gt?.195:.075),-.22],wheel:[x,c.top-.54,.31],dash:[x,c.top-.34,.70],fov:gt?73:75};}
 cabins.aether={eye:[0,.925,-.23],wheel:[0,.71,.39],dash:[0,.67,.64],fov:79};
 for(const [type,design] of Object.entries(vehicleDesigns)){const c=cabins[type],wf=design.glass[2];c.dash[1]=design.glass[0]-.045;c.dash[2]=wf-.21;c.wheel[1]=c.dash[1]-.20;c.wheel[2]=wf-.44;c.eye[2]=design.roof[2]-.44;}
+function cabinFor(type){
+ if(cabins[type])return cabins[type];
+ const body=bodyConfig(type),gt=isGT3(type),x=gt?.31:.18;
+ if(!body)throw Error('No cockpit body profile: '+type);
+ return cabins[type]={eye:[x,body.top-(gt?.195:.075),-.22],wheel:[x,body.top-.54,.31],dash:[x,body.top-.34,.70],fov:gt?73:75};
+}
 export function createCockpit(type){
- const c=cabins[type],root=new T.Group(),fixed=new T.Group(),steering=new T.Group();root.name=type+' physical cockpit';root.add(fixed,steering);const closed=!isSingleSeater(type);
+ const c=cabinFor(type),root=new T.Group(),fixed=new T.Group(),steering=new T.Group();root.name=type+' physical cockpit';root.add(fixed,steering);const closed=!isSingleSeater(type);
  if(type==='aether')aetherCabin(fixed,c,{carbon,suede,metal});else {buildCabin(fixed,c,type,{carbon,suede,metal});cabinIdentity(fixed,c,type,{carbon,suede,metal});}
  steering.position.set(...c.wheel);steering.rotation.order='YXZ';steering.rotation.x=-.15;
  if(type==='aether')aetherWheel(steering,{carbon,suede,metal});else wheelFace(steering,type,{carbon,suede,metal});
