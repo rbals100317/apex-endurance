@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const base='https://rbals100317.github.io/apex-endurance/';
-const files=['index.html','endurance-health.mjs','endurance-ui-e2.mjs','endurance-interface-e2.css','reference-data.mjs','reference-models.mjs','heritage-body-e2.mjs'];
+const files=['index.html','endurance-health.mjs','endurance-ui-e2.mjs','endurance-interface-e2.css','reference-data.mjs','reference-models.mjs','reference-surfaces.mjs','heritage-body-e2.mjs','driver-roster.mjs','race.mjs'];
 let last;
 for(let attempt=0;attempt<20;attempt++){
  try{

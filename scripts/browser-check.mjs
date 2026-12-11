@@ -19,6 +19,8 @@ try{
  assert.equal(await page.locator('#vehicleInspector').isVisible(),false);assert.equal(await page.locator('#leaderboard').isVisible(),false);assert.equal(await page.locator('#endStatus').isVisible(),false);
  await page.locator('#endPilot').click();await page.waitForFunction(()=>document.getElementById('endPilot').getAttribute('aria-pressed')==='true');
  await page.waitForFunction(()=>Number(document.getElementById('speed').textContent)>0);
+ await page.locator('#endStatusBtn').click();await page.locator('#endMap').click();await page.locator('#leaderboard').waitFor();
+ assert.ok((await page.locator('#leaderboard .driver').allTextContents()).includes('유우리'));await page.locator('#endMap').click();await page.locator('#endStatusBtn').click();
  await page.locator('#endStatusBtn').click();await page.locator('#endStatus').waitFor();await page.locator('#endPace').selectOption('eco');assert.ok((await page.locator('#statusEngine').textContent()).includes('°C'));
  await page.locator('#endStrategyBtn').click();assert.equal(await page.locator('#endStatus').isVisible(),false);assert.equal(await page.locator('#endStrategy').isVisible(),true);
  await page.locator('#endWork').selectOption('repair');await page.locator('#endPitFuel').selectOption('70');await page.locator('#endPitRequest').click();assert.equal(await page.locator('#endStrategy').isVisible(),false);

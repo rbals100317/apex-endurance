@@ -32,7 +32,9 @@ function fascia(p,c,d,m,detail,type){
   const lens=(a)=>{const outline=roundedOutline(pts(a),k==='lambo'?.06:.16),center=outline.reduce((v,p)=>v.map((q,k)=>q+p[k]/outline.length),[0,0,0]);l.userData.lensOutline=outline;recess(l,outline,[0,0,-.045],m,detail);const o=panel(l,black,outline.map(p=>p.map((q,k)=>center[k]+(q-center[k])*.955+(k===2?.004:0))));tube(l,carbon,[...outline,outline[0]],.005,detail);if(detail===1){const lens=panel(l,m.glass,outline.map(p=>[p[0],p[1],p[2]+.009]));lens.castShadow=false;}return o;};
   const led=(a,r=.011)=>tube(l,lamp,pts(a),r,detail);
   if(k==='porsche'){
-   const assembly=new T.Group();l.add(assembly);assembly.position.set(s*.75,.80,L-.23);assembly.rotation.x=-.42;
+   const assembly=new T.Group();l.add(assembly);
+   const fit=upperBodyPoint(type,d,s*.75,L-.33),dx=new T.Vector3(...upperBodyPoint(type,d,s*.75+.01,L-.33)).sub(new T.Vector3(...upperBodyPoint(type,d,s*.75-.01,L-.33))),dz=new T.Vector3(...upperBodyPoint(type,d,s*.75,L-.32)).sub(new T.Vector3(...upperBodyPoint(type,d,s*.75,L-.34))),normal=dz.cross(dx).normalize();
+   if(normal.y<0)normal.negate();assembly.position.set(...fit).addScaledVector(normal,.012);assembly.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),normal);
    oval(assembly,carbon,[0,0,0],[.187,.215,.052]);oval(assembly,black,[0,0,.025],[.166,.191,.032]);
    part(assembly,new T.TorusGeometry(.154,.009,6,detail===1?48:20),lamp,[0,0,.052],[1,1.14,1]);
    for(const x of [-.058,.058])for(const y of [-.064,.064]){oval(assembly,alloy,[x,y,.045],[.038,.038,.018]);oval(assembly,lamp,[x,y,.060],[.024,.024,.012]);}

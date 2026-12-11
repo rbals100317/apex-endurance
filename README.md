@@ -10,6 +10,8 @@ Multiclass endurance racing built on APEX Circuit Studio: 29 cars across 8 class
 - Fuel, tyre wear, driver fatigue and driver changes during pit service.
 - Progressive engine overheating, coolant/oil leaks, brake fade and recoverable pit repairs.
 - Fifteen rebuilt reference-based vehicle shells: independent proportions, wheelbase/track, lamp housings, canopy and aero.
+- Motorworks-inspired rounded shoulders, integrated window frames, recessed ducts and clear lamp covers.
+- 39 distinct J-pop singer names for AI competitors, shared by standings and results.
 - Published Mazda/Nissan/ORECA/919 dimensions, curved panel returns, original livery geometry and reduced distant detail.
 - [Model references and approximation notes](MODEL_REFERENCES.md).
 - Compact race HUD with optional vehicle status, pit strategy and standings/map.
@@ -34,7 +36,7 @@ npm run check
 npm test
 ```
 
-Pushes to `main` run module checks and 23 endurance tests and vehicle render checks and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
+Pushes to `main` run module checks, 25 endurance tests, vehicle render checks and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
 
 ## Controls
 

@@ -2,7 +2,7 @@ name: Verify and deploy APEX Endurance
 
 on:
   push:
-    branches: [main, codex/endurance-e2, codex/reference-models]
+    branches: [main, codex/endurance-e2, codex/reference-models, codex/motorworks-e4]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,8 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - name: Render reference model gallery
+        env:
+          MODEL_ALL: '1'
         run: node scripts/model-gallery.mjs
       - name: Browser checks
         run: node scripts/browser-check.mjs

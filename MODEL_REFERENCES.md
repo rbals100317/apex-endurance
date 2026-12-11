@@ -1,4 +1,16 @@
-# Vehicle model references — E3
+# Vehicle model references — E4
+
+## Motorworks surface review
+
+This revision uses the user's [APEX Motorworks](https://github.com/rbals100317/apex-motorworks/tree/34023f204075d87da413b0a897fe0d9a0e36a736/src) as the design and construction reference. In particular, `vehicle-layout.js`, `bodywork.js`, `surface-kit.js`, `greenhouse.js` and `exterior-fascia.js` informed the shared panel boundaries, rounded shoulders, recessed side glazing, aperture walls and curved bumper construction. Endurance retains its own vehicle dimensions, damage groups and distance LODs.
+
+- Replaces flat side strips with a curved cross-section and continuous wheel-arch returns.
+- Connects roof, glass, window surrounds and shoulder infill along shared boundaries.
+- Gives side and bumper intakes real openings, recessed walls and backing surfaces.
+- Adds clear lamp covers, corrects mirror/wing attachments and joins the fin to the deck.
+- Preserves the 15 individual car profiles below; the existing 14 modern shells are also covered by geometry and optional full-catalog render checks.
+
+## Real-car reference profiles
 
 The 15 additions now have individually authored body shells, rather than a donor car with appended trim. Geometry is shared only at the surface-kernel level: each variant defines its own dimensions, axle spacing, roof stations, nose, deck, lamp assembly, wing and side treatment.
 
@@ -29,4 +41,4 @@ These are original procedural game meshes informed by the following source mater
 - Race checks cover WebGL startup, driving AI, pit service, compact panels, keyboard dismissal and mobile layout.
 - Deployment verification compares the published reference modules with the release commit.
 
-The existing 14 modern Hypercar/GT3 shells are retained in E3; this revision targets the 15 additions that previously reused their bodywork.
+The existing 14 modern Hypercar/GT3 shells are retained; the surface rebuild targets the 15 additions that previously reused their bodywork.

@@ -10,6 +10,22 @@ import {makeCar,applyVehicleDamage,updateTyreVisuals} from '../dist/vehicles.mjs
 const track=buildTrack(preset('speed'));
 const race=(options={})=>new EnduranceSim(track,{car:'porsche919evo',count:0,difficulty:.9,gridClass:'legends',duration:720,weather:'clear',lighting:'day',compound:'medium',wearRate:1,steering:'easy',setup:'balance',seed:42,...options});
 const thermal=(s,seconds,dt=.25)=>{for(let i=0;i<Math.round(seconds/dt);i++){s.time+=dt;stepHealth(s,s.player,dt);}};
+
+test('full grid uses 39 distinct J-pop names without renaming the player',async()=>{
+ const {jpopDrivers}=await import('../dist/driver-roster.mjs'),s=race({count:39});
+ assert.equal(s.vehicles[0].name,'YOU');assert.equal(jpopDrivers.length,39);
+ const names=s.vehicles.slice(1).map(v=>v.name);assert.equal(new Set(names).size,39);assert.deepEqual(names,[...jpopDrivers]);
+});
+
+test('Motorworks-style skin edges meet and wheel arches stay continuous',async()=>{
+ const {shellShape}=await import('../dist/reference-surfaces.mjs'),{referenceProfiles,referenceDimensions}=await import('../dist/reference-data.mjs');
+ for(const [type,a] of Object.entries(referenceProfiles)){const d=referenceDimensions(type),S=shellShape(a,d);let previous;
+  for(let i=0;i<=1500;i++){const z=-S.L+2*S.L*i/1500,w=S.width(z)*S.edge,edge=S.sidePoint(z,1,1),bottom=S.opening(z);
+   assert.ok(Math.abs(edge[0]-w)<1e-8,type+' shoulder x');assert.ok(Math.abs(edge[1]-S.top(w,z))<1e-8,type+' shoulder y');assert.ok(Math.abs(edge[2]-S.surfaceZ(w,z))<1e-8,type+' shoulder z');
+   assert.ok(edge[1]>=bottom+.025,type+' wheel clearance');if(previous!==undefined)assert.ok(Math.abs(bottom-previous)<.035,type+' smooth arch return');previous=bottom;
+  }
+ }
+});
 test('healthy balanced endurance running remains reliable',()=>{const s=race(),v=s.player;v.throttle=1;v.speed=60;thermal(s,1800);assert.ok(v.health.engineTemp<110);assert.equal(v.health.terminal,null);assert.equal(v.damage.engine,0);assert.equal(v.health.enginePower,1);});
 test('damaged cooling warns and reduces power before a terminal failure',()=>{const s=race(),v=s.player;s.pace='push';v.throttle=1;v.speed=45;v.components.radiatorLeft=.8;v.components.radiatorRight=.8;thermal(s,40);assert.ok(v.health.engineTemp>125);assert.equal(v.health.terminal,null);assert.ok(v.health.enginePower<1);assert.equal(vehicleAlert(s,v).level,'critical');assert.ok(s.events.some(e=>e.kind==='healthWarning'));thermal(s,100);assert.equal(v.health.terminal,'overheating');s.stopIfDestroyed(v);assert.equal(v.retired,true);assert.equal(v.retireReason,'overheating');});
 test('lifting cools the engine without healing collision damage',()=>{const s=race(),v=s.player;v.health.engineTemp=127;v.health.heatExposure=8;v.damage.front=.2;s.pace='eco';v.speed=55;v.throttle=.2;thermal(s,90);assert.ok(v.health.engineTemp<100);assert.equal(v.health.heatExposure,0);assert.equal(v.health.terminal,null);assert.equal(v.damage.front,.2);});
