@@ -11,6 +11,14 @@ const forms={
  toyotagtone:{nose:.43,cabin:1.08,roofZ:-.25,tail:.69,width:1.01,lamp:'stack'},
  porschegt1:{nose:.53,cabin:1.13,roofZ:-.02,tail:.68,width:1.01,lamp:'oval'}
 };
+function ribbon(node,paint,material,from,to,width,detail){
+ node.updateWorldMatrix(true,true);const positions=[],indices=[],N=detail===1?22:10,ray=new T.Raycaster();
+ for(let i=0;i<=N;i++){const t=i/N,x=T.MathUtils.lerp(from[0],to[0],t),z=T.MathUtils.lerp(from[1],to[1],t);
+  for(const side of [-1,1]){ray.set(new T.Vector3(x+side*width/2,3,z),new T.Vector3(0,-1,0));const hit=ray.intersectObject(node,true).find(h=>h.object.material===paint);if(!hit)return;positions.push(x+side*width/2,hit.point.y+.004,z);}
+  if(i<N){const a=i*2;indices.push(a,a+2,a+1,a+1,a+2,a+3);}
+ }
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();node.add(new T.Mesh(geo,material));
+}
 export function finishHeritage(model,type,c){
  const u=model.userData;u.paint.color.setHex(c.color);u.baseColor.setHex(c.color);u.trim.color.setHex(c.accent);model.name=c.name;
  const accent=new T.MeshStandardMaterial({name:'Heritage livery',color:c.accent,roughness:.29,metalness:.38}),carbon=new T.MeshStandardMaterial({name:'Heritage carbon',color:0x141b20,roughness:.55,metalness:.24}),dark=new T.MeshStandardMaterial({color:0x05090d,roughness:.93}),glass=new T.MeshPhysicalMaterial({name:'Curved glazing',color:0x203743,roughness:.1,metalness:.2,transparent:true,opacity:.82,depthWrite:false,side:T.DoubleSide}),lens=new T.MeshStandardMaterial({color:0xffffe9,emissive:0xe1f2ff,emissiveIntensity:.85,roughness:.15}),red=new T.MeshStandardMaterial({color:0xd92023,emissive:0xff190d,emissiveIntensity:1.2});
@@ -32,11 +40,13 @@ export function finishHeritage(model,type,c){
     const window=p['door'+key],x=side*.47;
     curvedGlass(window,glass,[x,.69,rz+.59],[x,.71,rz-.86],[side*.36,H-.06,rz-.53],[side*.35,H-.08,rz+.14],0);
     tube(window,carbon,[[x,.69,rz+.59],[side*.35,H-.08,rz+.14],[side*.36,H-.06,rz-.53],[x,.71,rz-.86]],.016,detail);
-    const lamp=p['light'+key],lx=side*.76;oval(lamp,dark,[lx,a.nose+.08,L-.12],[.22,.12,.12]);
-    if(a.lamp==='round'||a.lamp==='quad')for(const dx of [-.078,.078])oval(lamp,lens,[lx+dx,a.nose+.09,L-.005],[.057,.055,.017]);
-    else if(a.lamp==='oval')oval(lamp,lens,[lx,a.nose+.09,L-.025],[.13,.07,.024],[0,0,side*.24]);
-    else if(a.lamp==='stack')for(const dy of [0,.08])oval(lamp,lens,[lx,a.nose+.07+dy,L-.03],[.095,.032,.015]);
-    else box(lamp,lens,[lx,a.nose+.09,L-.015],[.28,.034,.018]);
+    const lamp=p['light'+key],lx=side*.76;
+    part(lamp,loft([[L-.66,.18,a.nose-.03,.12],[L-.28,.205,a.nose-.02,.12],[L,.20,a.nose-.015,.095]],steps,divisions),u.paint,[lx,0,0]);
+    oval(lamp,dark,[lx,a.nose+.004,L+.008],[.179,.074,.012]);
+    if(a.lamp==='round'||a.lamp==='quad')for(const dx of [-.078,.078])oval(lamp,lens,[lx+dx,a.nose+.005,L+.021],[.055,.048,.012]);
+    else if(a.lamp==='oval')oval(lamp,lens,[lx,a.nose+.005,L+.021],[.13,.055,.012],[0,0,side*.16]);
+    else if(a.lamp==='stack')for(const dy of [-.035,.035])oval(lamp,lens,[lx,a.nose+dy,L+.021],[.105,.022,.012]);
+    else box(lamp,lens,[lx,a.nose+.005,L+.021],[.28,.034,.012]);
     box(p['lightRear'+key]||p.rearBumper,red,[side*.78,a.tail-.01,-L-.006],[.24,.05,.025]);
     const mirror=p['mirror'+key];tube(mirror,carbon,[[side*.52,.76,rz+.38],[side*.73,.91,rz+.34]],.019,detail);oval(mirror,u.paint,[side*.78,.91,rz+.34],[.13,.055,.075]);box(mirror,glass,[side*.78,.91,rz+.268],[.18,.046,.008]);
     const wy=type==='nissanr92cp'?1.22:1.12;
@@ -51,8 +61,8 @@ export function finishHeritage(model,type,c){
    wing(p.frontWing,carbon,{span:W*2+.03,chord:.32,y:.235,z:L-.065,angle:.012,detail});wing(p.rearWing,carbon,{span:W*2,chord:.47,y:type==='nissanr92cp'?1.22:1.12,z:-L+.12,angle:.06,detail});
    grille(p.frontBumper,dark,[0,.35,L-.006],[type==='toyotagtone'?.38:.72,.10,.04],detail);
    if(type==='jaguarxjr9')for(const side of [-1,1])part(p[side>0?'fenderRL':'fenderRR'],loft([[d.rear-.50,.015,.45,.25],[d.rear,.023,.48,.29],[d.rear+.50,.015,.45,.25]],20,3),u.paint,[side*(W+.006),0,0]);
-   if(type==='mazda787b')for(const side of [-1,1]){part(p.engineCover,loft([[-L+.1,.22,a.tail+.107,.008],[-1.4,.29,a.tail+.13,.008],[-.9,.16,.68,.008]],20,3),accent,[side*.43,0,0]);tube(p.hood,accent,[[side*.38,a.nose+.08,L-.16],[side*.32,a.nose+.08,1.45],[side*.23,.58,.89]],.047,detail);}
-   else tube(p.hood,accent,[[0,a.nose-.01,L-.02],[0,a.nose+.05,1.6],[0,.58,.85]],type==='nissanr92cp'?.11:.045,detail);
+   if(type==='mazda787b')for(const side of [-1,1]){ribbon(p.hood,u.paint,accent,[side*.24,.85],[side*.38,L-.06],.16,detail);ribbon(p.engineCover,u.paint,accent,[side*.36,-L+.10],[side*.38,-1.05],.34,detail);}
+   else ribbon(p.hood,u.paint,accent,[0,.85],[0,L-.06],type==='nissanr92cp'?.23:.10,detail);
    if(near)for(let n=-3;n<=3;n++)box(p.diffuser,carbon,[n*.2,.25,-L+.21],[.015,.17,.65],[.12,0,0]);
   }
   if(c.shape==='evo'){for(const side of [-1,1]){tube(p.rearWing,carbon,[[side*.48,.68,-2.0],[side*.55,1.10,-2.35]],.026,detail);box(p[side>0?'floorLeft':'floorRight'],carbon,[side*.99,.215,-.2],[.075,.07,3.5]);}wing(p.rearWing,carbon,{span:2.18,chord:.57,y:1.12,z:-2.34,angle:.11,detail});wing(p.frontWing,carbon,{span:2.05,chord:.47,y:.22,z:2.30,angle:.025,detail});tube(p.engineCover,accent,[[0,1.14,-.60],[0,1.20,-1.10],[0,.90,-1.90]],.022,detail);}

@@ -4,18 +4,18 @@ import {spawn} from 'node:child_process';
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});
 const errors=[];let browser,page;
 const watchdog=setTimeout(()=>{console.error('BROWSER_TIMEOUT');server.kill();process.exit(1);},240000);watchdog.unref();
-async function shot(page,name){console.log('SCREENSHOT_'+name+'='+(await page.screenshot({type:'jpeg',quality:55,timeout:20000})).toString('base64'));}
+async function shot(page,name){console.log('SCREENSHOT_'+name+'='+(await page.screenshot({type:'jpeg',quality:60,scale:'css',timeout:20000})).toString('base64'));}
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- page=await browser.newPage({viewport:{width:1280,height:800}});page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(String(e)));
+ page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:.5});page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(String(e)));
  await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});await page.locator('#endStart').waitFor();
  assert.equal(await page.locator('#endGraphicsError').isVisible(),false);
  const lobby=await page.locator('#enduranceLobby').boundingBox();assert.ok(lobby.width>=1279&&lobby.height===800);
  await shot(page,'EVO');
  await page.locator('[data-choice="mazda787b"]').click();await page.locator('#enduranceLobby').evaluate(el=>el.scrollTop=0);await page.waitForTimeout(700);await shot(page,'MAZDA');
  await page.locator('#endCount').selectOption('7');await page.locator('#endCircuit').selectOption('monza');await page.locator('#endDuration').selectOption('180');
- await page.locator('#endStart').click();await page.locator('#enduranceLobby').waitFor({state:'hidden',timeout:60000});await page.locator('#startLights').waitFor({state:'hidden',timeout:120000});
+ await page.setViewportSize({width:960,height:640});await page.locator('#endStart').click();await page.locator('#enduranceLobby').waitFor({state:'hidden',timeout:60000});console.log('RACE_INITIAL',await page.locator('#raceHUD').innerText(), 'paused',await page.locator('#pauseOverlay').isVisible());if(await page.locator('#pauseOverlay').isVisible())await page.locator('#resumeBtn').click();await shot(page,'GRID');await page.locator('#startLights').waitFor({state:'hidden',timeout:120000});
  assert.equal(await page.locator('#vehicleInspector').isVisible(),false);assert.equal(await page.locator('#leaderboard').isVisible(),false);assert.equal(await page.locator('#endStatus').isVisible(),false);
  await page.locator('#endPilot').click();await page.waitForFunction(()=>document.getElementById('endPilot').getAttribute('aria-pressed')==='true');
  await page.waitForTimeout(1200);await shot(page,'RACE');
