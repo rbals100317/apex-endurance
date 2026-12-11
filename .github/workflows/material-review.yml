@@ -26,23 +26,22 @@ jobs:
           cp -R ../work/verified-open-site/assets/studio dist/assets/
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
-      - name: Render rebuilt source normals
+      - name: Inspect source material channels
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          const b=fs.readFileSync('dist/assets/studio/audi_r18-high.glb');const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());console.log('SOURCE_MATERIALS',JSON.stringify(j.materials.slice(0,4)));
+          JS
+      - name: Render calibrated R18 materials
         env:
           STUDIO_TYPES: audi_r18
-          MODEL_VIEWS: front
-          MODEL_OUTPUT: ../work/material-review/recomputed
-        run: node scripts/studio-review.mjs
-      - name: Render rebuilt normals without tangent maps
-        env:
-          STUDIO_TYPES: audi_r18
-          MODEL_VIEWS: front
-          REVIEW_SURFACE: flat
-          MODEL_OUTPUT: ../work/material-review/recomputed-flat
+          MODEL_VIEWS: front,side,cockpit
+          MODEL_OUTPUT: ../work/material-review/calibrated
         run: node scripts/studio-review.mjs
       - name: Emit review frames
         run: |
           node --input-type=module - <<'JS'
           import fs from 'node:fs';
-          for(const mode of ['recomputed','recomputed-flat'])for(const file of fs.readdirSync('../work/material-review/'+mode))console.log('MATERIAL_REVIEW_IMAGE',mode+'-'+file,fs.readFileSync('../work/material-review/'+mode+'/'+file).toString('base64'));
+          for(const mode of ['calibrated'])for(const file of fs.readdirSync('../work/material-review/'+mode))console.log('MATERIAL_REVIEW_IMAGE',mode+'-'+file,fs.readFileSync('../work/material-review/'+mode+'/'+file).toString('base64'));
           JS
       - run: node scripts/studio-check.mjs
