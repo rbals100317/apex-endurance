@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {spawn} from 'node:child_process';
-const openTypes=JSON.parse(fs.readFileSync('scripts/open-model-sources.json','utf8')).map(e=>e.type);
+const openTypes=['gt3_bmw','gt3_amg','wec_porsche',...JSON.parse(fs.readFileSync('scripts/open-model-sources.json','utf8')).map(e=>e.type)];
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;const errors=[];
 const watchdog=setTimeout(()=>{server.kill();process.exit(1);},600000);watchdog.unref();
 try{

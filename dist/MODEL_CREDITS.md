@@ -27,7 +27,7 @@ normalized to 4.45 m and repainted with original white/carbon/orange game artwor
 it represents the Clubsport in gameplay but is not an exact homologation model.
 The 787B source is the author's stylized body, normalized to 4.782 m and given
 original orange/green diamond artwork inspired by the historic car. This is not
-an exact sponsor-livery reproduction. Both have separate actual wheel assemblies,
+an exact sponsor-livery reproduction. The AMG, 963 and 787B canopy/interior shells are also separated so they are hidden only in the first-person view, leaving the supplemental live dashboard visible. Both new cars have separate actual wheel assemblies,
 three LODs and damage parts. Source seat props are removed. These derivatives and
 the new paint remain CC BY 4.0. Preparation is in `scripts/style_additional_models.py`.
 Visual references: [Porsche Clubsport](https://newsroom.porsche.com/en/2021/products/porsche-718-cayman-gt4-rs-clubsport-la-auto-show-26461.html)

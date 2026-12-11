@@ -60,7 +60,7 @@ jobs:
           JS
       - name: Review imported cockpit sightlines
         env:
-          STUDIO_TYPES: gt3,gt3_audi,audi_r18,porschegt1,porsche919,gt4_cayman,mazda787b
+          STUDIO_TYPES: gt3_bmw,gt3_amg,wec_porsche,gt3,gt3_audi,audi_r18,porschegt1,porsche919,gt4_cayman,mazda787b
           MODEL_VIEWS: cockpit
           MODEL_OUTPUT: ../work/cockpit-review
         run: node scripts/studio-review.mjs

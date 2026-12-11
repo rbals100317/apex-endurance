@@ -26,6 +26,10 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         return 'BODY'
     def part_for(x,y,z,name):
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
+        # Authored interior shells must not cover the live first-person cockpit.
+        # They stay intact and visible from all exterior cameras.
+        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4)}.get(source)
+        if canopy and abs(x)<canopy[0] and y>canopy[1] and canopy[2]<z<canopy[3]:return 'windscreen'
         # These two atlas-textured prototypes have opaque painted glazing.
         # Keep their canopy faces as a separate, hidden-in-cockpit assembly.
         if source in ['audi_r18','porsche919'] and abs(x)<.50 and y>.70 and -.55<z<1.40:return 'windscreen'

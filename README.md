@@ -7,9 +7,12 @@ Multiclass endurance racing built on APEX Circuit Studio: 29 cars across 8 class
 ## Features
 
 - Hypercar, LMP2, GT3, GT4, Group C, GT1 / LMGTP, LMP1 and Unlimited grids.
+- 14 selectable circuits, including Fuji, Laguna Seca, Bathurst, Imola, Portimão and Road America. [Layout data and credits](dist/CIRCUITS.md).
+- Geographic layouts, estimated elevation, continuous terrain, gravel beds, corner signage, grandstands and paddocks.
+- Shared base tyre grip raised by 8%; wet tyres, wear, off-road grip and vehicle class differences still apply.
 - Fuel, tyre wear, driver fatigue and driver changes during pit service.
 - Progressive engine overheating, coolant/oil leaks, brake fade and recoverable pit repairs.
-- All 29 vehicle shells rebuilt from the supplied 1,015-photo collection: individual silhouettes, glazing, head/tail lamps, grilles and aero.
+- 29-car catalogue: 10 licensed authored 3D meshes, with the other 19 retaining the photo-reference shells. [Exact model credits and adaptation limits](dist/MODEL_CREDITS.md).
 - Motorworks-inspired rounded shoulders, integrated window frames, recessed ducts and clear lamp covers.
 - 39 distinct J-pop singer names for AI competitors, shared by standings and results.
 - Published Mazda/Nissan/ORECA/919 dimensions, curved panel returns, original livery geometry and reduced distant detail.
@@ -21,7 +24,7 @@ Multiclass endurance racing built on APEX Circuit Studio: 29 cars across 8 class
 
 ## Run locally
 
-Node.js 22 or later is recommended. No dependency installation is needed.
+Node.js 22 or later is recommended. The application itself has no install step. For the authored models, download the verified-site artifact from a successful Actions build and copy its assets/studio directory into dist/assets/studio, or follow the Blender model build in .github/workflows/pages.yml. Without those files the showroom reports a model load failure.
 
 ```sh
 npm run serve
@@ -36,7 +39,7 @@ npm run check
 npm test
 ```
 
-Pushes to `main` run module checks, 25 endurance tests, vehicle render checks and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
+Pushes to `main` run module checks, 28 endurance/circuit tests, vehicle render checks and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
 
 ## Controls
 

@@ -79,6 +79,9 @@ for entry in entries:
     type_id=entry['type']
     if len(args)>2 and type_id not in args[2:]:continue
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+    # Imports otherwise rename materials against orphaned prior-car datablocks.
+    # That silently defeats the reviewed source material / glazing identities.
+    bpy.data.orphans_purge(do_recursive=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(src,type_id+'.glb'))
     bpy.context.view_layer.update()
     meshes=[]

@@ -54,5 +54,6 @@ def style_model(type_id,objects):
                 p=obj.data.vertices[loop.vertex_index].co
                 uv.data[loop.index].uv=((p.x+1.3)/2.6,(p.y+2.8)/5.6)
     # Keep linked paint materials recognizable to the runtime lighting setup.
+    if not painted:raise RuntimeError('Reviewed paint material missing: '+type_id)
     for mat in list(bpy.data.materials):
         if mat.get('apexStyled'):mat.name=type_id+'_paint_livery'
