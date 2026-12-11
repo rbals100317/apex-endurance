@@ -5,7 +5,7 @@ import {additions,enduranceGrid} from './endurance-catalog.mjs';
 export const gt3Types=['gt3','gt3_lambo','gt3_bmw'];
 export const isGT3=type=>gt3Types.includes(type);
 export const gt3Models={
- gt3:{name:'Porsche 911 GT3 R',short:'PORSCHE 911',engine:'리어 엔진 · 플랫 6',body:'곡선 루프 · 원형 4점 램프 · 스완넥 윙',top:1.44,roofW:.52,frontRoof:.16,rearRoof:-.71,glassBase:.87,engineZ:-1.75,color:0xdce1de},
+ gt3:{name:'Porsche 911 GT3 R',short:'PORSCHE 911',engine:'리어 엔진 · 플랫 6',body:'991.2 곡선 루프 · 원형 램프 · GT 리어 윙',top:1.44,roofW:.52,frontRoof:.16,rearRoof:-.71,glassBase:.87,engineZ:-1.75,color:0xdce1de},
  gt3_lambo:{name:'Lamborghini Huracán GT3 EVO2',short:'HURACÁN EVO2',engine:'미드십 · 자연흡기 V10',body:'낮은 쐐기형 차체 · Y 램프 · 루프 흡기',top:1.18,roofW:.48,frontRoof:.30,rearRoof:-.63,glassBase:.77,engineZ:-1.10,color:0x8fcf3f},
  gt3_bmw:{name:'BMW M4 GT3 EVO',short:'BMW M4 EVO',engine:'프런트 엔진 · 직렬 6 터보',body:'긴 보닛 · 키드니 그릴 · 넓은 리어 숄더',top:1.37,roofW:.55,frontRoof:-.06,rearRoof:-.92,glassBase:.91,engineZ:1.12,color:0xe2e6ed}
 };

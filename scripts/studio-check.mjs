@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {spawn} from 'node:child_process';
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;const errors=[];
-const watchdog=setTimeout(()=>{server.kill();process.exit(1);},240000);watchdog.unref();
+const watchdog=setTimeout(()=>{server.kill();process.exit(1);},600000);watchdog.unref();
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});

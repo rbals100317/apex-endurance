@@ -1,13 +1,13 @@
 import fs from 'node:fs';import {chromium} from 'playwright';import {spawn} from 'node:child_process';import assert from 'node:assert/strict';
 const output=process.env.MODEL_OUTPUT||'../work/studio-review';fs.mkdirSync(output,{recursive:true});
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;
-const timeout=setTimeout(()=>{server.kill();process.exit(1);},240000);timeout.unref();
+const timeout=setTimeout(()=>{server.kill();process.exit(1);},600000);timeout.unref();
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const page=await browser.newPage({viewport:{width:1200,height:720}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4173/three.module.js');
  await page.setContent('<style>body{margin:0;background:#15191d}canvas{display:block}</style>');
- for(const type of (process.env.STUDIO_TYPES||'gt3_bmw,gt3_amg,wec_porsche').split(','))for(const view of (process.env.MODEL_VIEWS||'front,rear,side').split(',')){
+ for(const type of (process.env.STUDIO_TYPES?process.env.STUDIO_TYPES.split(','):await page.evaluate(async()=>Object.keys((await import('/studio-assets.mjs')).studioCatalog))))for(const view of (process.env.MODEL_VIEWS||'front,rear,side').split(',')){
   const result=await page.evaluate(async({type,view,noShadows})=>{
    const T=await import('/three.module.js'),{loadStudioCar,makeStudioCar}=await import('/studio-assets.mjs'),{studioEnvironment,contactShadow}=await import('/render-finish.mjs');
    await loadStudioCar(type);const car=makeStudioCar(type,0,{preview:true}),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(1200,720);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;

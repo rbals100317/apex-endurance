@@ -9,7 +9,7 @@ args=sys.argv[sys.argv.index('--')+1:]
 src,out=args[:2]
 os.makedirs(out,exist_ok=True)
 report={}
-for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche')]:
+for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche')]+[(e['type'],e['type']) for e in json.load(open(os.path.join(os.path.dirname(__file__),'open-model-sources.json')))]:
     if len(args)>2 and type_id not in args[2:]:continue
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     bpy.ops.import_scene.gltf(filepath=os.path.join(src,source+'-decoded.glb'))
@@ -31,7 +31,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         if 'brake' in name or 'caliper' in name:return 'brake'+('F' if z>0 else 'R')+corner
         if 'light' in name:return ('light' if z>0 else 'lightRear')+side
         if abs(x)>.95 and y>.8 and -.3<z<.8:return 'mirror'+side
-        if z<ra+.15 and y>(1.03 if source!='lmdh' else .85):return 'rearWing'
+        if z<ra+.15 and y>(.85 if source in ['lmdh','audi_r18','porsche919','porschegt1'] else 1.03):return 'rearWing'
         if y<.23:return 'diffuser' if z<ra else 'floor'+side
         if z>fa+.48 and y<.64:return 'frontBumper'
         if z<ra-.38 and y<.65:return 'rearBumper'
@@ -61,7 +61,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
             pair=(key,mat.name if mat else 'unpainted')
             if pair not in slots:
                 copy=mat.copy() if mat else bpy.data.materials.new('unpainted')
-                copy.name='APEX_'+key+'__'+pair[1];copy['apexPart']=key
+                copy.name='APEX_'+key+'__'+pair[1];copy['apexPart']=key;copy['apexSourceMaterial']=pair[1]
                 slots[pair]=(len(slots),copy)
             assigned.append(slots[pair][0])
         mesh.materials.clear()
@@ -83,7 +83,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         # Merge duplicate material slots after joining, preserving polygons' assignment.
         mats=[];mapping={};lookup={}
         for i,m in enumerate(obj.data.materials):
-            original=m.name.split('__',1)[-1].rsplit('.',1)[0] if m else 'none'
+            original=m.get('apexSourceMaterial',m.name) if m else 'none'
             if original not in lookup:lookup[original]=len(mats);mats.append(m)
             mapping[i]=lookup[original]
         indices=[mapping[p.material_index] for p in obj.data.polygons]

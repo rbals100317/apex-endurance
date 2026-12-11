@@ -8,6 +8,11 @@ import {referenceDimensions} from './reference-data.mjs';
 export const studioCatalog=Object.freeze({
  gt3_bmw:{name:'BMW M4 GT3 EVO',author:'Ddiaz Design',license:'CC BY-NC-SA 4.0'},
  gt3_amg:{name:'Mercedes-AMG GT3',author:'Vecarz / VTX / toddeppe',license:'CC BY-NC-SA 4.0'},
+ gt3:{name:"Porsche 911 GT3 R (2019)",author:"mrDiG",license:'CC BY 4.0'},
+ gt3_audi:{name:"Audi R8 LMS GT3 (2019)",author:"mrDiG",license:'CC BY 4.0'},
+ audi_r18:{name:"Audi R18 e-tron quattro (2012)",author:"Godheim",license:'CC BY 4.0'},
+ porschegt1:{name:"Porsche 911 GT1-98",author:"VoxelWolves",license:'CC BY 4.0'},
+ porsche919:{name:"Porsche 919 Hybrid (2017)",author:"mudkipz321",license:'CC BY 4.0'},
  wec_porsche:{name:'Porsche 963',author:'kilianhoffmann13',license:'CC BY 4.0'}
 });
 const loaded=new Map(),pending=new Map(),failures=new Map();

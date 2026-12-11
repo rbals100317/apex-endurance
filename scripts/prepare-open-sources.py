@@ -1,0 +1,144 @@
+"""Normalize individually licensed Objaverse meshes and preserve their actual wheel geometry.
+Blender 4.5: -- source-directory canonical-output-directory
+The source hashes and individual CC BY notices are recorded in open-model-sources.json.
+"""
+import bpy,sys,os,json,math
+from mathutils import Matrix,Vector
+src,out=sys.argv[sys.argv.index('--')+1:][:2]
+os.makedirs(out,exist_ok=True)
+entries=json.load(open(os.path.join(os.path.dirname(__file__),'open-model-sources.json')))
+wheel_names=['WHEEL_LF','WHEEL_RF','WHEEL_LR','WHEEL_RR']
+def bounds(objects):
+    pts=[o.matrix_world@Vector(v) for o in objects for v in o.bound_box]
+    return Vector([min(v[i] for v in pts) for i in range(3)]),Vector([max(v[i] for v in pts) for i in range(3)])
+def components(mesh):
+    parent=list(range(len(mesh.vertices)))
+    def find(a):
+        while parent[a]!=a:parent[a]=parent[parent[a]];a=parent[a]
+        return a
+    for p in mesh.polygons:
+        a=find(p.vertices[0])
+        for v in p.vertices[1:]:
+            b=find(v)
+            if a!=b:parent[b]=a
+    comp={}
+    for p in mesh.polygons:comp.setdefault(find(p.vertices[0]),[]).append(p.index)
+    result=[]
+    for ids in comp.values():
+        verts={v for i in ids for v in mesh.polygons[i].vertices}
+        lo=Vector([min(mesh.vertices[v].co[i] for v in verts) for i in range(3)])
+        hi=Vector([max(mesh.vertices[v].co[i] for v in verts) for i in range(3)])
+        result.append((ids,lo,hi))
+    return result
+def split_by_labels(obj,labels):
+    if len(set(labels))==1:
+        obj['assembly']=labels[0];return [obj]
+    mesh=obj.data;old=list(mesh.materials);slots={};indices=[]
+    for p,label in zip(mesh.polygons,labels):
+        m=old[p.material_index] if p.material_index<len(old) else None
+        key=(label,m.name if m else 'empty')
+        if key not in slots:
+            copy=m.copy() if m else bpy.data.materials.new('empty')
+            copy['openAssembly']=label;copy.name=label+'__'+key[1]
+            slots[key]=(len(slots),copy)
+        indices.append(slots[key][0])
+    mesh.materials.clear()
+    for i,m in slots.values():mesh.materials.append(m)
+    for p,i in zip(mesh.polygons,indices):p.material_index=i
+    bpy.ops.object.select_all(action='DESELECT');obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.separate(type='MATERIAL');bpy.ops.object.mode_set(mode='OBJECT')
+    result=list(bpy.context.selected_objects)
+    for o in result:o['assembly']=o.data.materials[0]['openAssembly']
+    return result
+
+for entry in entries:
+    type_id=entry['type']
+    bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(src,type_id+'.glb'))
+    bpy.context.view_layer.update()
+    meshes=[]
+    for obj in list(bpy.context.scene.objects):
+        if obj.type!='MESH':continue
+        chain=[];p=obj
+        while p:chain.append(p.name);p=p.parent
+        label=' '.join(chain)
+        # The 919 source contains its presentation cyclorama, not a car component.
+        if type_id=='porsche919' and obj.parent and obj.parent.name=='Plane_118':
+            bpy.data.objects.remove(obj,do_unlink=True);continue
+        if any(w in label.lower().split() for w in ['driver','helmet','seat']):
+            bpy.data.objects.remove(obj,do_unlink=True);continue
+        obj['sourceLabel']=label
+        mw=obj.matrix_world.copy();obj.parent=None;obj.matrix_world=Matrix.Identity(4)
+        obj.data=obj.data.copy();obj.data.transform(mw);obj.data.update()
+        meshes.append(obj)
+    for obj in list(bpy.context.scene.objects):
+        if obj.type!='MESH':bpy.data.objects.remove(obj,do_unlink=True)
+    lo,hi=bounds(meshes)
+    # All five reviewed assets face Blender -Y. Keep original metric proportions.
+    offset=Vector((-(lo.x+hi.x)/2,-(lo.y+hi.y)/2,-lo.z))
+    for obj in meshes:
+        obj.data.transform(Matrix.Translation(offset));obj.data.update()
+    # Reduce the 4-million-triangle 919 before assembly splitting. Small trim stays intact.
+    if type_id=='porsche919':
+        total=sum(len(o.data.polygons) for o in meshes)
+        ratio=min(1,190000/total)
+        for obj in meshes:
+            if len(obj.data.polygons)>500:
+                bpy.context.view_layer.objects.active=obj
+                mod=obj.modifiers.new('Source surface reduction','DECIMATE');mod.ratio=ratio;mod.use_collapse_triangulate=True
+                bpy.ops.object.modifier_apply(modifier=mod.name)
+    rig=bpy.data.objects.new('CAR',None);bpy.context.collection.objects.link(rig)
+    all_parts=[]
+    known={'FL':'WHEEL_LF','FR':'WHEEL_RF','RL':'WHEEL_LR','RR':'WHEEL_RR',
+      'Wheel_AV_G':'WHEEL_LF','Wheel_AV_D':'WHEEL_RF','Wheel_AR_G':'WHEEL_LR','Wheel_AR_D':'WHEEL_RR'}
+    gt1_candidates=[]
+    cached={}
+    if type_id=='porschegt1':
+        for obj in meshes:
+            comps=components(obj.data);cached[obj.name]=comps
+            for ids,a,b in comps:
+                d=b-a;c=(a+b)/2
+                if .18<d.x<.52 and .52<d.y<.84 and .52<d.z<.84 and abs(c.x)>.6 and c.z<.55:
+                    gt1_candidates.append((len(ids),c,d))
+        print('GT1_WHEEL_CANDIDATES',json.dumps([(n,list(c),list(d)) for n,c,d in gt1_candidates]),flush=True)
+        piv={}
+        for n,c,d in sorted(gt1_candidates,reverse=True,key=lambda v:v[0]):
+            key='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
+            if key not in piv:piv[key]=c
+        if len(piv)!=4:raise RuntimeError('GT1 wheel components require review: '+str(piv))
+    for obj in meshes:
+        label=obj['sourceLabel'];bucket='BODY'
+        words=label.split()
+        for word,key in known.items():
+            if word in words:bucket=key;break
+        labels=[bucket]*len(obj.data.polygons)
+        if type_id=='porsche919' and any(w in label for w in ['Tyre','Wheel Front','Wheel Back']):
+            for p in obj.data.polygons:
+                c=p.center
+                labels[p.index]='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
+        if type_id=='porschegt1':
+            for ids,a,b in cached[obj.name]:
+                c=(a+b)/2;d=b-a
+                key=min(piv,key=lambda k:(piv[k]-c).length)
+                q=piv[key]
+                # Select complete connected tire/rim islands, never cut wheel arches.
+                if d.x<.54 and d.y<.84 and d.z<.84 and abs(c.x-q.x)<.27 and abs(c.y-q.y)<.20 and abs(c.z-q.z)<.20:
+                    for i in ids:labels[i]=key
+        all_parts.extend(split_by_labels(obj,labels))
+    wheels={}
+    for name in wheel_names:
+        objects=[o for o in all_parts if o['assembly']==name]
+        if not objects:raise RuntimeError('Missing actual wheel mesh: '+type_id+' '+name)
+        a,b=bounds(objects);pivot=(a+b)/2
+        group=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(group);group.parent=rig;group.location=pivot
+        for obj in objects:obj.parent=group;obj.matrix_parent_inverse=Matrix.Translation(-pivot)
+        wheels[name]=list(pivot)
+    for obj in all_parts:
+        if obj['assembly']=='BODY':obj.parent=rig
+    for img in bpy.data.images:
+        if max(img.size)>2048:
+            r=2048/max(img.size);img.scale(max(1,round(img.size[0]*r)),max(1,round(img.size[1]*r)))
+    bpy.context.view_layer.update()
+    lo,hi=bounds(all_parts)
+    print('OPEN_CANONICAL',json.dumps({'type':type_id,'size':list(hi-lo),'wheels':wheels,'meshes':len(all_parts)}),flush=True)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(out,type_id+'-decoded.glb'),export_format='GLB',export_extras=True,export_yup=True,export_animations=False,export_cameras=False,export_lights=False)

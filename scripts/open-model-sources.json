@@ -1,0 +1,57 @@
+[
+  {
+    "type": "gt3",
+    "uid": "bd46472ba1244653810e4e03f219af1a",
+    "name": "Porsche - 911 GT3 R 2019",
+    "license": "by",
+    "author": "mrDiG",
+    "authorUrl": "https://sketchfab.com/mrDiG",
+    "path": "glbs/000-019/bd46472ba1244653810e4e03f219af1a.glb",
+    "sha256": "72d77936b26542537e4f79a340cdd2428d628c813922161d32770e2b4055393e",
+    "bytes": 6817704
+  },
+  {
+    "type": "gt3_audi",
+    "uid": "80d3f346956b43cebcab72d25ac3e81e",
+    "name": "Audi - R8 GT3 LMS",
+    "license": "by",
+    "author": "mrDiG",
+    "authorUrl": "https://sketchfab.com/mrDiG",
+    "path": "glbs/000-154/80d3f346956b43cebcab72d25ac3e81e.glb",
+    "sha256": "53061151919e01b8265f822975a6e513225718ebd5a8e57891fde3d1ed1d1b30",
+    "bytes": 7765700
+  },
+  {
+    "type": "audi_r18",
+    "uid": "3a5f4938e662429b8633120aa62805a4",
+    "name": "AUDI R18",
+    "license": "by",
+    "author": "Godheim",
+    "authorUrl": "https://sketchfab.com/Godheim",
+    "path": "glbs/000-032/3a5f4938e662429b8633120aa62805a4.glb",
+    "sha256": "168039f9112c76b098b6a5ec490f56dfa2d4762612eee95a320ec2fc0de7a7da",
+    "bytes": 3793888
+  },
+  {
+    "type": "porschegt1",
+    "uid": "9294d4ba9b5041df80efe7fcb20db024",
+    "name": "Porsche GT1",
+    "license": "by",
+    "author": "VoxelWolves",
+    "authorUrl": "https://sketchfab.com/RafaelVicente",
+    "path": "glbs/000-043/9294d4ba9b5041df80efe7fcb20db024.glb",
+    "sha256": "7f4b435c8021fd90108efba2928ca52c1528f2fba16e4870bfc6cf2c28d2fd3c",
+    "bytes": 11956612
+  },
+  {
+    "type": "porsche919",
+    "uid": "b4ca76b4b83e4d84b1e1a994e79140f3",
+    "name": "Porsche 919 Hybrid 2017",
+    "license": "by",
+    "author": "mudkipz321",
+    "authorUrl": "https://sketchfab.com/mudkipz321",
+    "path": "glbs/000-061/b4ca76b4b83e4d84b1e1a994e79140f3.glb",
+    "sha256": "990c5dd15ca15a8bd5ceac14094ef962171f9ad3f052430938be75035cb6fb24",
+    "bytes": 127228580
+  }
+]
