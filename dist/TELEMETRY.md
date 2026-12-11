@@ -1,64 +1,4 @@
-# 실제 F1 데이터 기반 AI 보정
-
-v23는 OpenF1에서 받은 **2023년 예선 40개 랩, 12,981개 랩 내 샘플**로 F1 AI 제동 강도와 재가속 지연을 보정합니다. 베르스타펜·해밀턴·르클레르·노리스·페레스·알론소·알본·사인츠·러셀·피아스트리 각 4랩입니다. 다운로드한 원본은 소스 저장소의 scripts/telemetry-source에 보관하고 scripts/build-telemetry-profiles.py로 런타임 프로필을 다시 생성할 수 있습니다. 플레이할 때 외부 API 요청이나 API 키는 필요하지 않습니다.
-
-**신경망 학습이나 선수 주행의 완전한 복제가 아닙니다.** 기하 기반 AI에 실제 관측에서 얻은 제한된 특성을 적용합니다. 성능 향상의 정량적 비교 평가나 10만 회 학습을 수행한 것은 아닙니다.
-
-| 코스 | 드라이버 | 세션 | 랩 | 랩타임 (초) | 샘플 | 원본 |
-|---|---|---:|---:|---:|---:|---|
-| monza | Max Verstappen | 9153 | 20 | 80.307 | 295 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=1&date%3E=2023-09-02T14%3A59%3A05&date%3C=2023-09-02T15%3A00%3A26) |
-| monza | Sergio Perez | 9153 | 20 | 80.688 | 305 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=11&date%3E=2023-09-02T14%3A59%3A28&date%3C=2023-09-02T15%3A00%3A50) |
-| monza | Fernando Alonso | 9153 | 15 | 81.417 | 304 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=14&date%3E=2023-09-02T14%3A51%3A20&date%3C=2023-09-02T14%3A52%3A43) |
-| monza | Charles Leclerc | 9153 | 20 | 80.361 | 297 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=16&date%3E=2023-09-02T14%3A58%3A52&date%3C=2023-09-02T15%3A00%3A13) |
-| monza | Alexander Albon | 9153 | 20 | 80.76 | 307 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=23&date%3E=2023-09-02T14%3A59%3A32&date%3C=2023-09-02T15%3A00%3A53) |
-| monza | Lando Norris | 9153 | 19 | 80.979 | 305 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=4&date%3E=2023-09-02T14%3A51%3A16&date%3C=2023-09-02T14%3A52%3A38) |
-| monza | Lewis Hamilton | 9153 | 20 | 80.82 | 306 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=44&date%3E=2023-09-02T14%3A59%3A50&date%3C=2023-09-02T15%3A01%3A12) |
-| monza | Carlos Sainz | 9153 | 19 | 80.294 | 295 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=55&date%3E=2023-09-02T14%3A59%3A10&date%3C=2023-09-02T15%3A00%3A32) |
-| monza | George Russell | 9153 | 20 | 80.671 | 307 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=63&date%3E=2023-09-02T14%3A59%3A43&date%3C=2023-09-02T15%3A01%3A05) |
-| monza | Oscar Piastri | 9153 | 23 | 80.785 | 300 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9153&driver_number=81&date%3E=2023-09-02T14%3A59%3A16&date%3C=2023-09-02T15%3A00%3A38) |
-| silverstone | Max Verstappen | 9122 | 25 | 86.72 | 337 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=1&date%3E=2023-07-08T15%3A14%3A14&date%3C=2023-07-08T15%3A15%3A42) |
-| silverstone | Sergio Perez | 9122 | 10 | 89.968 | 345 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=11&date%3E=2023-07-08T14%3A26%3A39&date%3C=2023-07-08T14%3A28%3A10) |
-| silverstone | Fernando Alonso | 9122 | 23 | 87.659 | 338 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=14&date%3E=2023-07-08T15%3A13%3A52&date%3C=2023-07-08T15%3A15%3A21) |
-| silverstone | Charles Leclerc | 9122 | 24 | 87.136 | 332 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=16&date%3E=2023-07-08T15%3A13%3A29&date%3C=2023-07-08T15%3A14%3A57) |
-| silverstone | Alexander Albon | 9122 | 24 | 87.53 | 345 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=23&date%3E=2023-07-08T15%3A14%3A29&date%3C=2023-07-08T15%3A15%3A58) |
-| silverstone | Lando Norris | 9122 | 25 | 86.961 | 338 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=4&date%3E=2023-07-08T15%3A14%3A02&date%3C=2023-07-08T15%3A15%3A30) |
-| silverstone | Lewis Hamilton | 9122 | 24 | 87.211 | 338 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=44&date%3E=2023-07-08T15%3A13%3A58&date%3C=2023-07-08T15%3A15%3A26) |
-| silverstone | Carlos Sainz | 9122 | 25 | 87.148 | 336 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=55&date%3E=2023-07-08T15%3A13%3A42&date%3C=2023-07-08T15%3A15%3A10) |
-| silverstone | George Russell | 9122 | 23 | 87.155 | 337 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=63&date%3E=2023-07-08T15%3A13%3A46&date%3C=2023-07-08T15%3A15%3A14) |
-| silverstone | Oscar Piastri | 9122 | 25 | 87.092 | 340 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9122&driver_number=81&date%3E=2023-07-08T15%3A14%3A06&date%3C=2023-07-08T15%3A15%3A34) |
-| singapore | Max Verstappen | 9161 | 13 | 92.173 | 358 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=1&date%3E=2023-09-16T14%3A06%3A23&date%3C=2023-09-16T14%3A07%3A56) |
-| singapore | Sergio Perez | 9161 | 7 | 92.099 | 344 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=11&date%3E=2023-09-16T13%3A17%3A13&date%3C=2023-09-16T13%3A18%3A47) |
-| singapore | Fernando Alonso | 9161 | 16 | 91.615 | 339 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=14&date%3E=2023-09-16T14%3A26%3A28&date%3C=2023-09-16T14%3A28%3A00) |
-| singapore | Charles Leclerc | 9161 | 20 | 91.063 | 337 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=16&date%3E=2023-09-16T14%3A26%3A57&date%3C=2023-09-16T14%3A28%3A29) |
-| singapore | Alexander Albon | 9161 | 5 | 92.668 | 336 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=23&date%3E=2023-09-16T13%3A16%3A17&date%3C=2023-09-16T13%3A17%3A51) |
-| singapore | Lando Norris | 9161 | 19 | 91.27 | 343 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=4&date%3E=2023-09-16T14%3A26%3A48&date%3C=2023-09-16T14%3A28%3A20) |
-| singapore | Lewis Hamilton | 9161 | 15 | 91.485 | 344 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=44&date%3E=2023-09-16T14%3A27%3A33&date%3C=2023-09-16T14%3A29%3A06) |
-| singapore | Carlos Sainz | 9161 | 19 | 90.984 | 341 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=55&date%3E=2023-09-16T14%3A26%3A39&date%3C=2023-09-16T14%3A28%3A11) |
-| singapore | George Russell | 9161 | 16 | 91.056 | 340 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=63&date%3E=2023-09-16T14%3A27%3A25&date%3C=2023-09-16T14%3A28%3A57) |
-| singapore | Oscar Piastri | 9161 | 2 | 92.902 | 337 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9161&driver_number=81&date%3E=2023-09-16T13%3A03%3A30&date%3C=2023-09-16T13%3A05%3A04) |
-| yas | Max Verstappen | 9193 | 11 | 83.445 | 313 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=1&date%3E=2023-11-25T14%3A49%3A53&date%3C=2023-11-25T14%3A51%3A18) |
-| yas | Sergio Perez | 9193 | 16 | 83.868 | 319 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=11&date%3E=2023-11-25T14%3A59%3A09&date%3C=2023-11-25T15%3A00%3A34) |
-| yas | Fernando Alonso | 9193 | 17 | 84.084 | 306 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=14&date%3E=2023-11-25T14%3A58%3A13&date%3C=2023-11-25T14%3A59%3A38) |
-| yas | Charles Leclerc | 9193 | 17 | 83.584 | 304 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=16&date%3E=2023-11-25T14%3A58%3A27&date%3C=2023-11-25T14%3A59%3A52) |
-| yas | Alexander Albon | 9193 | 5 | 84.298 | 326 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=23&date%3E=2023-11-25T14%3A13%3A08&date%3C=2023-11-25T14%3A14%3A33) |
-| yas | Lando Norris | 9193 | 12 | 83.816 | 312 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=4&date%3E=2023-11-25T14%3A50%3A24&date%3C=2023-11-25T14%3A51%3A49) |
-| yas | Lewis Hamilton | 9193 | 11 | 84.359 | 324 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=44&date%3E=2023-11-25T14%3A38%3A39&date%3C=2023-11-25T14%3A40%3A05) |
-| yas | Carlos Sainz | 9193 | 5 | 84.738 | 316 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=55&date%3E=2023-11-25T14%3A17%3A20&date%3C=2023-11-25T14%3A18%3A45) |
-| yas | George Russell | 9193 | 17 | 83.788 | 326 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=63&date%3E=2023-11-25T14%3A59%3A24&date%3C=2023-11-25T15%3A00%3A49) |
-| yas | Oscar Piastri | 9193 | 16 | 83.782 | 309 | [OpenF1](https://api.openf1.org/v1/car_data?session_key=9193&driver_number=81&date%3E=2023-11-25T14%3A58%3A05&date%3C=2023-11-25T14%3A59%3A30) |
-
-## 적용 방식
-
-- 랩 시작·종료 사이의 시간순 속도, 스로틀, 브레이크 값을 사용합니다. 관측 간 속도 차이를 시간 차이로 나누고 제동 중 감속의 80백분위수로 제동 강도를 보정합니다. 이상치 제외 후 게임 제동 배율은 0.94–1.16으로 제한합니다.
-- 브레이크 해제부터 스로틀 20%까지의 중앙 지연, 스로틀 20%부터 90%까지의 중앙 상승 시간을 구합니다. 저주파 샘플의 오차와 게임 안정성을 고려해 각각 0.05–0.65초, 0.12–0.8초로 제한합니다.
-- 속도 적분으로 랩 내 정규화 거리를 추정합니다. 같은 코스에서는 관측된 제동·풀스로틀 구간을 약한 페이스 보정(0.97–1.015배)에 활용합니다. 실제 지도와 거리 정합은 근사이므로, 충돌 회피와 코너 속도 상한이 우선합니다.
-- AI별 주행 라인·시작 반응·공격성 차이는 기존 개별 성향을 유지합니다. 출발 반응은 예선 데이터에서 학습한 값이 아닙니다. 모든 AI에 기존 SUPER GRIP을 유지합니다.
-- 노르트슐라이페와 사용자 코스에는 해당 코스의 F1 랩이 없습니다. 다른 코스에서 얻은 제동·가속 특성만 이전하고 위치별 페이스 보정은 끕니다. 무전 Q → 7에서 참조 드라이버 및 다른 코스에서 특성을 적용했는지 확인할 수 있습니다.
-
-## 한계와 출처
-
-[OpenF1 문서](https://openf1.org/docs/)의 car_data는 대략 3.7 Hz 데이터입니다. 속도·스로틀·브레이크는 고해상도 차량 동역학·타이어 힘·정밀 조향각 데이터가 아닙니다. 관측 지연, 보간, 각 코스 지도 오차가 있고 40랩만 사용하므로 선수 전체 주행 능력이나 경기 전략을 재현하지 않습니다. F1, 선수, 팀 또는 OpenF1과 제휴한 게임이 아닙니다.
-
+# Endurance AI timing references
 
 ## WEC 하이퍼카와 GT3 — 랩·섹터 타이밍
 
@@ -140,10 +80,6 @@ v23는 OpenF1에서 받은 **2023년 예선 40개 랩, 12,981개 랩 내 샘플*
 ## 브레이킹 가이드
 
 이 UI는 실제 선수의 브레이크 지점 기록이 아니라 게임 도로 곡률과 차량 동역학의 예측값입니다. 속도, 세팅, SUPER 접지, 타이어·브레이크 손상, 젖은 노면과 구배를 반영해 권장 진입 속도와 제동 시작 거리를 구합니다. 10 Hz로 갱신하며 운전자 입력 여유를 둡니다. 라인 선택·이륙·충돌 때문에 실제 결과는 달라질 수 있습니다. 피트, 후진, SC/VSC/황기 구간, 스핀, 공중, DNF, 사고 리뷰 중에는 표시하지 않습니다.
-
-## Stable AI safety envelope (v24)
-
-Recorded F1 brake strength is bounded to 0.98–1.06 for this game; braking offsets now retain a small positive advance, throttle waits are bounded to 0.04–0.20 s and throttle ramp to 0.12–0.30 s. Data still distinguishes profiles but cannot override the corner/crest safety envelope or traffic avoidance. WEC timing calibration remains unchanged. This is game controller tuning, not additional learned data.
 
 ## Occasional errors (v25)
 

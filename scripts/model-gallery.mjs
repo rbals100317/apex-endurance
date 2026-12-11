@@ -31,7 +31,7 @@ try {
   }
   renderer.dispose();return report;
  },{view,all});
- assert.equal(report.length,all?29:15);assert.ok(report.every(x=>x.triangles>1000&&x.triangles<250000));
+ assert.equal(report.length,all?31:17);assert.ok(report.every(x=>x.triangles>1000&&x.triangles<250000));
  console.log('MODEL_METRICS '+JSON.stringify(report));
  const shot=await page.screenshot({type:'jpeg',quality:88,timeout:60000});if(output)fs.writeFileSync(output+'/'+view+'.jpg',shot);else console.log('MODEL_GALLERY_'+view.toUpperCase()+'='+shot.toString('base64'));
  }

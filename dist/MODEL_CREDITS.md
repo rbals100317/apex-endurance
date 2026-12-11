@@ -1,6 +1,6 @@
-# APEX Endurance — authored vehicle models, edition 8
+# APEX Endurance — authored vehicle models, edition 9
 
-The following **ten cars** use externally authored, individually licensed 3D assets. The other 19 cars retain the edition 5 photo-reference meshes. This is not a claim that every car has been replaced or that a numerical visual-quality score has been achieved.
+The following **twelve cars** use externally authored, individually licensed 3D assets. The other 19 cars retain the edition 5 photo-reference meshes. This is not a claim that every car has been replaced or that a numerical visual-quality score has been achieved.
 
 ## Credits and licences
 
@@ -17,8 +17,10 @@ The following **ten cars** use externally authored, individually licensed 3D ass
 
 | Porsche 718 Cayman GT4 RS Clubsport (game adaptation) | [Porsche 718 Cayman GT4 RS](https://sketchfab.com/3d-models/a71b6d54f71f43e28c019cdb42be55b9), **[Khetog](https://sketchfab.com/Khetog)**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-048/a71b6d54f71f43e28c019cdb42be55b9.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Mazda 787B (stylized body, game livery) | [Mazda 787b (Without livery)](https://sketchfab.com/3d-models/4c53455ea1c6489ba4afd68b113f510d), **[Roxy](https://sketchfab.com/RoxanneWolf27)**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-090/4c53455ea1c6489ba4afd68b113f510d.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Audi R8 LMP | [Audi R8 LMP](https://sketchfab.com/3d-models/25c36bc7be8741709b4a618f3e658aba), **[andrew1234645](https://sketchfab.com/andrew1234645)**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-032/25c36bc7be8741709b4a618f3e658aba.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| LAMBORGHINI MURCIÉLAGO R-SV GT1 | [LAMBORGHINI MURCIÉLAGO R-SV GT1](https://sketchfab.com/3d-models/89e6eec05895433e9e6b5f86b3cb6d82), **[All-Wide](https://sketchfab.com/dsm350)**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-146/89e6eec05895433e9e6b5f86b3cb6d82.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-The seven Objaverse models are downloaded without authentication from AllenAI's public Objaverse dataset. Individual authorship, CC BY labels, source byte sizes and SHA-256 hashes are pinned in `scripts/open-model-sources.json`; the dataset's collection licence does not substitute for those individual asset licences. Source geometry was reviewed before inclusion. The Porsche 911 is the 2019 generation, and the Audi R18 is the early 2012 e-tron body; the catalogue years now reflect those visual variants. The Toyota low-poly candidate and the unverified Lamborghini source were not included.
+The nine Objaverse models are downloaded without authentication from AllenAI's public Objaverse dataset. Individual authorship, CC BY labels, source byte sizes and SHA-256 hashes are pinned in `scripts/open-model-sources.json`; the dataset's collection licence does not substitute for those individual asset licences. Source geometry was reviewed before inclusion. The Porsche 911 is the 2019 generation, and the Audi R18 is the early 2012 e-tron body; the catalogue years now reflect those visual variants. The Toyota low-poly candidate and the unverified Huracán source were not included.
 
 APEX changes to the original five CC BY models: removed presentation scenery; normalized car coordinates without distorting proportions; separated actual wheel meshes and pivots; retained original UVs, colour artwork and material maps; restored opaque rendering and depth writes for the R18 body atlas; reduced excessive surface subdivisions; generated three distance levels; integrated the existing damage and steering systems. These derivatives remain CC BY 4.0. No driver or oversized supplemental racing seat is added.
 
@@ -42,3 +44,9 @@ APEX modifications: imported into **Blender 4.5.9 LTS**, separated body triangle
 See `scripts/decode-models.mjs`, `scripts/prepare-studio-models.py` and `scripts/pack-studio-models.mjs` in the source repository. `scripts/studio-review.mjs` renders the actual in-game meshes, rather than promotional or AI-generated images.
 
 Bundled loader code is Three.js r170 (MIT); meshoptimizer decoder is MIT. Their notices are in `vendor/THREE-LICENSE.txt` and `vendor/MESHOPT-LICENSE.md`.
+
+## Edition 9 additions
+
+Audi R8 LMP and Murciélago R-SV GT1 retain the credited artists’ proportions and artwork. Their model scales are 4.65 m and 4.80 m. The R8 seat mesh is removed and metallic paint adjusted. Real wheel islands are separated for steering/spin, canopy surfaces are hidden only in first person, and three LODs and damage assemblies are generated. No driver is added. R8 LMP900 shares the LMP1 / LMP900 gameplay group; the exact 2010 Le Mans R-SV specification/livery is not claimed for the GT1 artwork. Both derivatives remain CC BY 4.0.
+
+References: [Audi R8 facts](https://www.audi.com/de/medieninformationen/gamescom-audi-tradition-zeigt-le-mans-siegerauto-16759), [ACO 2010 Lamborghini entry](https://www.24h-lemans.com/en/news/lamborghini-for-137-laps-more-1077).

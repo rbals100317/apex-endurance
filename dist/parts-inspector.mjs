@@ -1,8 +1,8 @@
 import {vehicleDesigns,designRows} from './vehicle-designs.mjs';
 import {modelDimensions} from './vehicle-types.mjs';
-import {isSingleSeater} from './vehicle-types.mjs';
+
 import {gt3Models} from './vehicle-types.mjs';
-import {partsFor,partByKey,partState} from './vehicle-parts.mjs';
+import {partsFor,partState} from './vehicle-parts.mjs';
 import {condition} from './damage.mjs';
 const colors={ok:'#91c6bf',worn:'#d9d49c',damaged:'#edb76d',critical:'#ff876e',puncture:'#ff876e',missing:'#ec7991'};
 const $=id=>document.getElementById(id),set=(n,v)=>{if(n&&n.textContent!==String(v))n.textContent=String(v);};
@@ -53,13 +53,13 @@ export class PartsInspector{
  select(key){this.selected=key;this.refresh();}
  build(type){this.type=type;this.marks.clear();const map=$('partsMap');map.replaceChildren();map.setAttribute('viewBox','0 0 280 340');map.setAttribute('aria-label','차량 부품 상태 도식 · 위쪽 전방 · 상세 설명 Q 2');
   const front=svg('text',{x:140,y:15,'text-anchor':'middle',class:'parts-front'});front.textContent='FRONT ↑';map.append(front);
-  map.append(svg('path',{d:vehicleDesigns[type]?planOutline(type):type==='aether'?'M130 33L150 33L186 49L204 84L200 121L181 143L198 240L202 280L178 302H102L78 280L82 240L99 143L80 121L76 84L94 49Z':type==='gt3_lambo'?'M106 39L174 39L202 97L203 260L179 302H101L77 260L78 97Z':type==='gt3_bmw'?'M97 34Q140 28 183 34L200 72V263L182 307H98L80 263V72Z':isSingleSeater(type)?'M130 41L150 41L155 112L177 156L177 230L154 282H126L103 230L103 156L125 112Z':'M101 39Q140 28 179 39L204 91V249Q200 294 177 306H103Q80 294 76 249V91Z',class:'parts-shell'}));
+  map.append(svg('path',{d:vehicleDesigns[type]?planOutline(type):(type==='gt3_lambo'?'M106 39L174 39L202 97L203 260L179 302H101L77 260L78 97Z':type==='gt3_bmw'?'M97 34Q140 28 183 34L200 72V263L182 307H98L80 263V72Z':('M101 39Q140 28 179 39L204 91V249Q200 294 177 306H103Q80 294 76 249V91Z')),class:'parts-shell'}));
   for(const d of partsFor(type)){const node=svg('g',{role:'button',tabindex:0,'data-part':d.key,class:'part-marker'}),shape=svg('rect',footprint(d)),caption=svg('title',{});node.append(shape,caption);node.onclick=()=>this.select(d.key);node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.select(d.key);}};map.append(node);this.marks.set(d.key,{node,shape,caption});}
  }
  update(v,clock,review=false){this.vehicle=v;this.review=review;if(!v||!this.root)return;if(clock<this.next&&this.lastRevision===v.damageRevision&&this.lastId===v.id&&this.type===v.type)return;this.next=clock+.25;this.lastId=v.id;this.lastRevision=v.damageRevision;this.refresh();}
  refresh(){const v=this.vehicle||this.world.sim?.player;if(!v||!this.root)return;if(this.type!==v.type){this.build(v.type);this.selected=null;}if(!this.open)return;
   let damaged=0,missing=0;for(const d of partsFor(v.type)){const s=partState(v,d),m=this.marks.get(d.key);if(s.status!=='ok')damaged++;if(s.status==='missing')missing++;m.shape.setAttribute('fill',s.status==='missing'?'none':colors[s.status]);m.shape.setAttribute('stroke',colors[s.status]);m.shape.setAttribute('stroke-dasharray',s.status==='missing'?'3 2':'none');m.node.classList.toggle('selected',d.key===this.selected);m.node.setAttribute('aria-label',`${d.name}, ${s.label}, ${s.health}%`);set(m.caption,`${d.name} · ${s.label} · ${s.health}%`);}
-  set($('partsDriver'),(v.type==='aether'?'AETHER X-1 / HYBRID':gt3Models[v.type]?.short||'VEHICLE CONDITION'));set($('vehicleHealth'),condition(v)+'%');set($('partsSummary'),v.retired?'DNF · 주행 불가':`손상 ${damaged} · 탈락 ${missing}`);
+  set($('partsDriver'),((gt3Models[v.type]?.short||'VEHICLE CONDITION')));set($('vehicleHealth'),condition(v)+'%');set($('partsSummary'),v.retired?'DNF · 주행 불가':`손상 ${damaged} · 탈락 ${missing}`);
   const d=partsFor(v.type).find(d=>d.key===this.selected),s=d&&partState(v,d);set($('selectedPartName'),d?d.name:'부품을 선택하면 위치 확인');set($('selectedPartState'),s?`${s.label} ${s.health}%`:'');
  }
  follow(){}

@@ -1,12 +1,11 @@
 // Same-origin recording banks are decoded once, never inside the frame loop.
 export const recordingFamilies=['boxer','v6','v8-cross','v8-flat','v10'];
 export function recordingFamily(v){
- if(v.type==='formula_e')return null;
- if(v.type==='custom_gt')return ({v6:'v6',v8:'v8-cross',v10:'v10',v12:'v8-flat'})[v.spec.customEngine]||'v6';
+
  if(v.type==='gt3')return 'boxer';
  if(['gt3_lambo','gt3_audi'].includes(v.type))return 'v10';
  if(['gt3_amg','gt3_mustang','gt3_aston','wec_cadillac'].includes(v.type))return 'v8-cross';
- if(['gt3_mclaren','wec_porsche','wec_bmw','aether'].includes(v.type))return 'v8-flat';
+ if(['gt3_mclaren','wec_porsche','wec_bmw','audi_r8_lmp','lambo_rsv'].includes(v.type))return 'v8-flat';
  return 'v6';
 }
 export class EngineSamples{

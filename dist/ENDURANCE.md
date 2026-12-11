@@ -2,15 +2,15 @@
 
 APEX Circuit Studio를 기반으로 만든 3D 멀티클래스 내구 레이스 팬 게임입니다. 원본의 서킷 생성, 차량 모델, 운전 물리, AI, 충돌·파손, 피트, 엔진 사운드를 재사용하고 내구 레이스 시스템과 독립 로비를 추가했습니다.
 
-## 클래스와 차량 — 8개 클래스 / 29대
+## 클래스와 차량 — 8개 클래스 / 31대
 
 - **HYPERCAR:** Ferrari 499P, Toyota GR010 HYBRID, Porsche 963, Cadillac V-Series.R, BMW M Hybrid V8
 - **LMP2:** Oreca 07 Gibson
 - **GT3:** Porsche 911 GT3 R, Ferrari 296 GT3, Mercedes-AMG GT3, Aston Martin Vantage GT3, McLaren 720S GT3 Evo, BMW M4 GT3 EVO, Lamborghini Huracan GT3 EVO2, Audi R8 LMS GT3, Ford Mustang GT3
 - **GT4:** Porsche 718 Cayman GT4 RS, Mercedes-AMG GT4
 - **GROUP C:** Mazda 787B, Porsche 962 C, Sauber-Mercedes C9, Jaguar XJR-9, Nissan R92CP
-- **GT1 / LMGTP:** Mercedes-Benz CLR, Toyota GT-One TS020, Porsche 911 GT1-98, McLaren F1 GTR Longtail
-- **LMP1:** Audi R18 e-tron quattro, Porsche 919 Hybrid
+- **GT1 / LMGTP:** Mercedes-Benz CLR, Toyota GT-One TS020, Porsche 911 GT1-98, McLaren F1 GTR Longtail, Lamborghini Murciélago R-SV GT1
+- **LMP1:** Audi R8 LMP, Audi R18 e-tron quattro, Porsche 919 Hybrid
 - **UNLIMITED:** Porsche 919 Hybrid Evo
 
 GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다. CLR은 1999년 LMGTP 차량이며 그룹 C나 CLK GTR이 아닙니다. UNLIMITED Evo의 내구 참가와 모든 시대 혼합전은 가상 이벤트입니다.
@@ -59,3 +59,7 @@ GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다
 ## Edition 02
 
 Curved heritage bodywork, supported aero hardware and three distance LODs. Engine temperature, coolant/oil leaks, brake fade, warnings and thermal power reduction are simulated in elapsed seconds. Persistent overheating or major powertrain/wheel damage can cause DNF. Full pit service restores cooling and fluids; tyre-only service does not repair leaks. These are game balance values, not real vehicle operating guidance. H opens vehicle status; pit strategy and optional standings/map remain collapsed by default.
+
+## Edition 9
+
+31대 중 12대에 외부 제작 3D 모델을 사용합니다. 나머지 19대는 사진 참조 모델입니다. F1·인디카·포뮬러 E·AETHER·커스텀 제작기의 이전 코드와 숨겨진 선택 화면을 제거했습니다. 919 Evo는 그대로 유지합니다.

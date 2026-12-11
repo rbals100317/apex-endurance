@@ -15,7 +15,7 @@ export class ExhaustFX{
  }
  update(vehicles,models,camera){
   let count=0;
-  for(const v of vehicles){const e=v.exhaustFX,model=models[v.id];if(!e||e.flame<.015||!model||v.retired||v.cleared||v.finished||v.type==='formula_e'||Math.hypot(v.x-camera.position.x,v.z-camera.position.z)>100)continue;
+  for(const v of vehicles){const e=v.exhaustFX,model=models[v.id];if((!e||e.flame<.015||!model||v.retired||v.cleared||v.finished)||Math.hypot(v.x-camera.position.x,v.z-camera.position.z)>100)continue;
    const exhaust=model.userData.parts.exhaust?.[0];if(!exhaust||exhaust.userData.detached||!exhaust.visible)continue;
    let ports=layouts.get(v.type);if(!ports){ports=exhaustPorts(v.type);layouts.set(v.type,ports);}exhaust.updateWorldMatrix(true,false);
    for(const port of ports){if(count===this.limit)break;

@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
-import {clamp} from './track.mjs';
-import {signTexture,rng,addMesh} from './visuals.mjs';
+
+import {signTexture,addMesh} from './visuals.mjs';
 const boxGeo=new T.BoxGeometry(1,1,1),mat=(color,roughness=.8)=>new T.MeshStandardMaterial({color,roughness});
 const box=(g,m,p,s)=>addMesh(g,boxGeo,m,p,s);
 export function pitScenery(w){const {root,track}=w,pit=track.pit,positions=[],uv=[],indices=[];for(let i=0;i<pit.points.length;i++){const q=pit.points[i];for(const side of [-1,1]){const p=q.p.clone().addScaledVector(q.normal,side*pit.width/2);positions.push(p.x,p.y+.034,p.z);uv.push((side+1)*pit.width*.2,q.distance*.4);}if(i<pit.points.length-1){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();const road=addMesh(root,geo,new T.MeshPhysicalMaterial({name:'Pit asphalt',map:w.asphalt,bumpMap:w.asphalt,bumpScale:.004,roughnessMap:w.asphaltRoughness,color:0xa6adb2,roughness:.9,clearcoat:0,clearcoatRoughness:.16,side:T.DoubleSide}));road.castShadow=false;

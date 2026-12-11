@@ -12,6 +12,7 @@ report={}
 for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche')]+[(e['type'],e['type']) for e in json.load(open(os.path.join(os.path.dirname(__file__),'open-model-sources.json')))]:
     if len(args)>2 and type_id not in args[2:]:continue
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+    bpy.data.orphans_purge(do_recursive=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(src,source+'-decoded.glb'))
     bpy.ops.object.select_all(action='DESELECT')
     root=bpy.data.objects.get('CAR')
@@ -28,7 +29,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
         # Authored interior shells must not cover the live first-person cockpit.
         # They stay intact and visible from all exterior cameras.
-        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4)}.get(source)
+        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1)}.get(source)
         if canopy and abs(x)<canopy[0] and y>canopy[1] and canopy[2]<z<canopy[3]:return 'windscreen'
         # These two atlas-textured prototypes have opaque painted glazing.
         # Keep their canopy faces as a separate, hidden-in-cockpit assembly.

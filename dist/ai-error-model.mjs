@@ -16,7 +16,7 @@ export class RaceErrors{
   // A natural loss of control already occupies this lap's incident opportunity.
   if(active.some(v=>v.spinActive)){plan.resolved=true;return;}
   if(!plan.selected||plan.resolved||mod(lead,s.track.length)/s.track.length<plan.fraction)return;
-  const eligible=active.filter(v=>(v.type!=='aether'||(v.damage.rear||0)>=.85)&&v.pitState==='track'&&!v.pitVisit&&!v.avoiding&&!v.reverseTime&&!v.spinRejoin&&v.grounded!==false&&!v.overturned&&!v.offroad&&v.speed>=22&&!s.direction?.protected(v));
+  const eligible=active.filter(v=>(v.pitState==='track')&&!v.pitVisit&&!v.avoiding&&!v.reverseTime&&!v.spinRejoin&&v.grounded!==false&&!v.overturned&&!v.offroad&&v.speed>=22&&!s.direction?.protected(v));
   if(!eligible.length)return;
   const v=eligible[Math.min(eligible.length-1,Math.floor(plan.pick*eligible.length))],a=s.track.at(v.s),b=s.track.at(v.s+15),turn=a.tangent.z*b.tangent.x-a.tangent.x*b.tangent.z;
   // Enter the existing physical spin/recovery path; contact damage is still

@@ -1,11 +1,11 @@
-import {isGT3,gt3Models,isSingleSeater,bodyConfig} from './vehicle-types.mjs';
+import {isGT3} from './vehicle-types.mjs';
 import * as T from './three.module.js';
-import {part,box,oval,tube,panel,loft} from './vehicle-geometry.mjs';
+import {part,box,tube,loft} from './vehicle-geometry.mjs';
 const belt=new T.MeshStandardMaterial({color:0x99352d,roughness:.9}),red=new T.MeshStandardMaterial({color:0x9f3027,roughness:.5});
 function cylinderBetween(g,material,a,b,r){const av=new T.Vector3(...a),bv=new T.Vector3(...b),d=bv.clone().sub(av);const o=part(g,new T.CylinderGeometry(r,r,d.length(),10),material,av.clone().lerp(bv,.5).toArray());o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o;}
 function duct(g,carbon,metal,p,r=.055){part(g,new T.CylinderGeometry(r,r,.22,20,1,true),carbon,p,[1,1,1],[Math.PI/2,0,0]);for(let k=0;k<8;k++)part(g,new T.TorusGeometry(r,.003,4,20),metal,[p[0],p[1],p[2]-.1+k*.028]);}
 export function buildCabin(fixed,c,type,m){
- const {carbon,suede,metal}=m,gt=isGT3(type),closed=!isSingleSeater(type),sx=c.eye[0];
+ const {carbon,suede,metal}=m,gt=isGT3(type),closed=type!=='audi_r8_lmp',sx=c.eye[0];
  box(fixed,carbon,[0,.33,-.02],[closed?1.43:.6,.10,1.76]);
  // Empty driver bay: no bucket shell, cushions, head restraints or harness.
  // Ribbed footwell, pedal plate, column and cable loom remain beneath the sight line.

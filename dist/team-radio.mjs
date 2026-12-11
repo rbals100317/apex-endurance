@@ -1,8 +1,7 @@
 import {engineerVoice,engineerSpeech} from './radio-voice.mjs';
-import {attackCaption} from './aether-attack.mjs';
 import {gapLabel} from './race-timing.mjs';
 import {strategyText} from './pit-strategy.mjs';
-import {partsFor,partByKey,partGroups,partState} from './vehicle-parts.mjs';
+import {partsFor,partGroups,partState} from './vehicle-parts.mjs';
 import {condition,reportableImpact} from './damage.mjs';
 import {tyreSummary,compounds,recommendedCompound,wheelKeys,weatherNames} from './conditions.mjs';
 const $=id=>document.getElementById(id);
@@ -54,7 +53,7 @@ export function radioAnswer(sim,v,topic,selected=null){
  if(topic==='6'){text=`${rank} / ${sim.vehicles.length}위 · 완료 ${v.lap} / ${sim.options.laps}랩.\n현재 랩 ${time(sim.time-v.lapStart)}.\n직전 ${time(v.lastLap)}. 최고 ${time(v.best)}.\n스플릿 ${v.delta==null?'없음':(v.delta>=0?'+':'')+v.delta.toFixed(3)+'초'}. 벌점 ${v.penaltySeconds||0}초.`;en=`Position ${rank}. ${v.lap} laps completed. Penalty ${v.penaltySeconds||0} seconds. Lap times are on the display.`;}
  if(topic==='6'){const order=sim.ranking(),at=order.indexOf(v),ahead=order[at-1],behind=order[at+1];text+='\n앞차 '+(ahead?gapLabel(sim.timing?.gap(ahead,v)):'없음')+' / 뒤차 '+(behind?gapLabel(sim.timing?.gap(v,behind)):'없음')+'.';if(sim.personalRecords?.best)text+='\n저장된 개인 최고 '+time(sim.personalRecords.best.duration)+'.';}
  if(topic==='7'){text=`${v.spec?.setupLabel||'밸런스'} 세팅 · ${v.overturned?'전복':v.grounded===false?'공중 '+(v.airHeight||0).toFixed(1)+'m':'접지'}.\n${v.gear??'N'}단 · ${Math.round(v.rpm||0)} RPM · ${Math.round(Math.abs(v.speed)*3.6)} km/h.\n${flagCalls[(sim.control||sim.direction)?.flag||'green'][0]} 벌점 ${v.penaltySeconds||0}초 / 경고 ${v.warnings||0}회. ${v.disqualified?'실격.':''}\n${states.filter(({d})=>d.group==='동력·냉각').map(status).join('\n')}`;if(sim.control){text+='\n최근 관제: '+sim.control.log.slice(-3).map(e=>e.text).join(' / ');}en=`${Math.round(Math.abs(v.speed)*3.6)} kilometres per hour. ${flagCalls[(sim.control||sim.direction)?.flag||'green'][1]} Penalty ${v.penaltySeconds||0} seconds.`;}
- if(topic==='7'&&v.type==='aether'){const a=v.aether;text=attackCaption(v)+' · E 전환\n'+(a?`일반 배터리 ${(a.soc*100).toFixed(1)}% · ${a.energyKWh.toFixed(2)} kWh\n출력 ${Math.round(a.outputPS)} PS · 모터 ${Math.round(a.motorKW)} kW\nFL/FR/RL/RR ${['FL','FR','RL','RR'].map(k=>Math.round(a.wheelMotorKW[k])).join('/')} kW\n회생 ${Math.round(a.regenKW)} kW · ${a.recoveredKWh.toFixed(3)} kWh\n`:'')+text;}
+
  if(topic.startsWith('group:')){const group=partGroups[Number(topic.slice(6))];text=group+' 진단\n'+states.filter(({d})=>d.group===group).map(status).join('\n');en=`Component diagnostics. Detailed part readings are on the radio display.`;}
  let speech='';
  if(topic==='1')speech=`현재 ${rank}위, ${Math.min(v.lap+1,sim.options.laps)}랩이야. 차량 컨디션 ${condition(v)}퍼센트. 타이어 수명은 ${Math.round((1-tyres.wear)*100)}퍼센트 남았어.`;
@@ -63,7 +62,7 @@ export function radioAnswer(sim,v,topic,selected=null){
  if(topic==='4')speech=`현재 ${weatherNames[sim.weather.kind]}. 노면 젖음 ${Math.round(sim.weather.wetness*100)}퍼센트. ${compounds[recommendedCompound(sim.weather)].label} 타이어를 추천해.`;
  if(topic==='5')speech=v.retired?'리타이어 상태야. 차량 회수를 기다려.':`피트 ${v.repairRequested?'준비됐어. 박스, 박스.':'예약은 아직 없어.'} 다음 세트는 ${compounds[v.nextCompound]?.label}. ${sim.strategy?.advice(v)?.reason||''}`;
  if(topic==='6')speech=`현재 ${rank}위. ${v.best<Infinity?'베스트 랩은 '+time(v.best)+'. ':''}${v.penaltySeconds?'페널티 '+v.penaltySeconds+'초가 있어.':'페널티는 없어.'}`;
- if(topic==='7')speech=v.type==='aether'?`커스 ${Math.round(v.attack?.charge??100)}퍼센트. 어택 ${v.attack?.active?'사용 중이야.':(v.attack?.charge??100)<1?'충전이 필요해.':'준비됐어.'} 현재 출력 ${Math.round(v.aether?.outputPS||0)}마력. ${flagCalls[(sim.control||sim.direction)?.flag||'green'][0]}`:`엔진 컨디션 ${Math.round((1-(v.damage.engine||0))*100)}퍼센트. ${flagCalls[(sim.control||sim.direction)?.flag||'green'][0]}`;
+ if(topic==='7')speech=(`엔진 컨디션 ${Math.round((1-(v.damage.engine||0))*100)}퍼센트. ${flagCalls[(sim.control||sim.direction)?.flag||'green'][0]}`);
  if(topic.startsWith('group:')){const group=partGroups[Number(topic.slice(6))],faults=states.filter(({d,s})=>d.group===group&&s.status!=='ok');speech=group+'. '+(faults.length?faults.map(({d,s})=>d.name+' '+s.health+'퍼센트').slice(0,3).join('. ')+'.':'전체 정상.');}
  return {key:'request-'+topic,text,en,speech,priority:1};
 }

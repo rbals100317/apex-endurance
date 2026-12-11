@@ -1,5 +1,5 @@
 import * as T from './three.module.js';
-import {clamp,mod} from './track.mjs';
+import {mod} from './track.mjs';
 import {handling} from './damage.mjs';
 import {playerSteeringGrip} from './steering.mjs';
 // Predictive game-physics envelope, not a real driver's measured braking point.

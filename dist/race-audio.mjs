@@ -16,7 +16,7 @@ class EngineVoice{
   this.sampleFamily=family;this.sampleBuffers=buffers;
   this.samples=buffers.map(buffer=>{const o=this.a.createBufferSource(),g=this.a.createGain();o.buffer=buffer;o.loop=true;g.gain.value=0;o.connect(g);g.connect(this.filter);o.start(0,((v.id||0)*.173)%buffer.duration);return {o,g};});
  }
- update(v,gain,pan,cockpit,time,doppler=1){const a=this.a,p=v.type==='custom_gt'?engineProfiles[({v6:'gt3_ferrari',v8:'gt3_amg',v10:'gt3_lambo',v12:'custom_v12'})[v.spec.customEngine]||'gt3_ferrari']:(engineProfiles[v.type]||engineProfiles.gt3),s=v.powertrain||{rpm:p.idle,load:0,boost:0,shift:0,serial:0};
+ update(v,gain,pan,cockpit,time,doppler=1){const a=this.a,p=(engineProfiles[v.type]||engineProfiles.gt3),s=v.powertrain||{rpm:p.idle,load:0,boost:0,shift:0,serial:0};
   if(p.electric){
    // Dedicated inverter/motor and regeneration voice; combustion recordings stay silent.
    if(this.samples)for(const sample of this.samples)target(sample.g.gain,0,a);
@@ -31,24 +31,24 @@ class EngineVoice{
   if(s.serial!==this.lastSerial){this.lastSerial=s.serial;this.transient(s.up?95:160,.022,s.up?.045:.075);if(!s.up)this.liftTime=time;}
   const rpm=Math.max(p.idle*.6,s.rpm),r=rpm/p.redline,load=s.load||0,cut=s.shift>0&&s.up?.19:1;
   const damage=v.damage?.engine||0,misfire=1-damage*.28*(.5+.5*Math.sin(time*47));
-  if(this.samples){const [idle,loaded]=this.samples,timbre=p.sampleTimbre??(v.type==='formula'?1.35:v.type==='gt3'?1.12:.9);
+  if(this.samples){const [idle,loaded]=this.samples,timbre=p.sampleTimbre??((v.type==='gt3'?1.12:.9));
    const anchors={boxer:[1100,3200],v6:[1100,4500],'v8-cross':[1100,2800],'v8-flat':[2200,3200],v10:[1300,3000]}[this.sampleFamily]||[2600,4300];
    target(idle.o.playbackRate,clamp(Math.pow(rpm/anchors[0],.46)*timbre*doppler,.68,2.4),a,.035);target(loaded.o.playbackRate,clamp(Math.pow(rpm/anchors[1],.46)*timbre*doppler,.68,2.1),a,.025);
    const blend=clamp((r-.22)/.6,0,1),fuelCut=damage>.6&&Math.sin(time*39)>.7?.55:1;
-   target(idle.g.gain,Math.sqrt(1-blend)*(.22+.12*load)*cut*fuelCut*(v.type==='aether'?.75:1),a,.025);target(loaded.g.gain,Math.sqrt(blend)*(.30+.55*load)*cut*fuelCut*(v.type==='aether'?.75:1),a,.018);
+   target(idle.g.gain,Math.sqrt(1-blend)*(.22+.12*load)*cut*fuelCut*((1)),a,.025);target(loaded.g.gain,Math.sqrt(blend)*(.30+.55*load)*cut*fuelCut*((1)),a,.018);
   }
-  const synth=this.samples?(v.type==='aether'?.38:.26):.82;
-  target(this.exhaust.o.frequency,rpm*(p.cylinders||6)/120*(v.type==='aether'?.5:1)*doppler,a,.025);target(this.crank.o.frequency,rpm/60*doppler,a,.025);
+  const synth=this.samples?((.26)):.82;
+  target(this.exhaust.o.frequency,rpm*(p.cylinders||6)/120*((1))*doppler,a,.025);target(this.crank.o.frequency,rpm/60*doppler,a,.025);
   target(this.exhaust.g.gain,(.06+.14*load)*cut*misfire*synth*.7,a,.012);target(this.crank.g.gain,(.05+.075*load)*synth,a);
-  target(this.whine.o.frequency,v.type==='aether'?450+Math.abs(v.speed)/v.spec.max*3900:280+rpm*.19,a);target(this.whine.g.gain,v.type==='aether'?.012+(v.aether?.motorKW||0)/800*.027+(v.aether?.regenKW||0)/360*.014:(cockpit?.018:.007)*(v.speed>3?1:.15),a);
+  target(this.whine.o.frequency,(280+rpm*.19),a);target(this.whine.g.gain,((cockpit?.018:.007)*(v.speed>3?1:.15)),a);
   target(this.turbo.o.frequency,1500+3500*(s.boost||0),a,.12);target(this.turbo.g.gain,p.turbo*(s.boost||0)*.008,a);
   if((this.lastThrottle||0)>.6&&(v.throttle||0)<.2&&s.boost>.15)this.liftTime=time;this.lastThrottle=v.throttle||0;const fx=v.exhaustFX;if(fx&&fx.serial!==this.lastExhaustSerial){this.lastExhaustSerial=fx.serial;if(fx.age<.13)this.backfire(fx.strength,cockpit);}const release=Number.isFinite(this.liftTime)?Math.exp(-Math.max(0,time-this.liftTime)/.15)*p.turbo*.12:0;
   target(this.intake.g.gain,.008+load*(p.turbo?.045:.026)+release,a);target(this.intake.f.frequency,600+r*1700,a);
   target(this.road.g.gain,clamp(Math.abs(v.speed)/85,0,1)*(.02+(v.wetness||0)*.045)*(v.offroad?1.7:1),a);
   target(this.tyre.g.gain,clamp((v.slip||0)*4+(v.brakeInput||0)*Math.abs(v.speed)/300+(v.wheelLock?.max||0)*.85-.09,0,.7)*.09,a);
   target(this.tyre.f.frequency,1100+Math.min(v.speed,90)*12,a);
-  target(this.filter.frequency,(p.exhaust+r*2300+load*800)*(cockpit&&v.type!=='formula'?.48:1),a);
-  target(this.body.frequency,v.type==='aether'?110:p.cylinders>=8?140:190,a,.1);target(this.body.gain,v.type==='aether'?4.2:3.2,a,.1);target(this.out.gain,gain,a,.08);target(this.pan.pan,pan,a,.08);
+  target(this.filter.frequency,(p.exhaust+r*2300+load*800)*((cockpit)?.48:1),a);
+  target(this.body.frequency,(p.cylinders>=8?140:190),a,.1);target(this.body.gain,(3.2),a,.1);target(this.out.gain,gain,a,.08);target(this.pan.pan,pan,a,.08);
  }
  backfire(strength,cockpit){
   const a=this.a,g=a.createGain(),o=a.createBufferSource();

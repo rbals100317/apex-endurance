@@ -6,12 +6,12 @@ export function resetSpin(v){v.spinActive=false;v.spinRejoin=false;v.spinRate=0;
 export function detectCornerSpin(v,dt,yaw,grip,{wet=0,disabled=false}={}){
  v.spinCooldown=Math.max(0,(v.spinCooldown||0)-dt);
  // The concept's 4-motor yaw controller suppresses ordinary corner spins; catastrophic damage can defeat it.
- if(v.type==='aether'&&(v.damage?.rear||0)<.85){v.spinLoad=0;return false;}
+
  if(disabled||v.speed<22||v.spinCooldown>0){v.spinLoad=Math.max(0,(v.spinLoad||0)-dt*2);return false;}
  const wear=((v.tyres?.RL?.wear||0)+(v.tyres?.RR?.wear||0))*.5;
  const lateral=Math.abs(yaw)*v.speed/Math.max(1,grip),fast=clamp((v.speed-22)/22,0,1);
  const load=lateral*fast*(.78+.28*(v.throttle||0)+.16*Number(v.brakeInput||0))*(1+wet*.18+wear*.18+(v.damage?.rear||0)*.12);
- const threshold=.93+(v.spec.downforce??1)*.035+(v.type==='formula'?.015:0);
+ const threshold=.93+(v.spec.downforce??1)*.035+((0));
  v.spinLoad=clamp((v.spinLoad||0)+(load>threshold?(load-threshold)*5:-1.6)*dt,0,1);
  if(v.spinLoad<.16)return false;
  v.spinActive=true;v.spinTime=0;v.spinRate=Math.sign(yaw)*clamp(1.6+(load-threshold)*2,1.6,3.1);v.spinLoad=0;

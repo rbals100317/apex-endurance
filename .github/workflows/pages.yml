@@ -2,7 +2,7 @@ name: Verify and deploy APEX Endurance
 
 on:
   push:
-    branches: [main, codex/endurance-e2, codex/reference-models, codex/motorworks-e4, codex/photo-reference-e5, codex/studio-models-e6, codex/open-models, codex/circuits-models-v8]
+    branches: [main, codex/endurance-e2, codex/reference-models, codex/motorworks-e4, codex/photo-reference-e5, codex/studio-models-e6, codex/open-models, codex/circuits-models-v8, codex/endurance-v9]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
           tar -xJf /tmp/apex-blender.tar.xz -C /tmp
           /tmp/blender-4.5.9-linux-x64/blender --background --factory-startup --python-exit-code 1 --python scripts/prepare-open-sources.py -- ../work/open-models ../work/models-source
           /tmp/blender-4.5.9-linux-x64/blender --background --factory-startup --python-exit-code 1 --python scripts/prepare-studio-models.py -- ../work/models-source ../work/studio-built
-          node scripts/pack-studio-models.mjs gt3_bmw gt3_amg wec_porsche gt3 gt3_audi audi_r18 porschegt1 porsche919 gt4_cayman mazda787b
+          node scripts/pack-studio-models.mjs gt3_bmw gt3_amg wec_porsche gt3 gt3_audi audi_r18 porschegt1 porsche919 gt4_cayman mazda787b audi_r8_lmp lambo_rsv
           node scripts/studio-assets-manifest.mjs
           mkdir -p model-sources
           cp ../work/studio-built/*.blend model-sources/
@@ -60,7 +60,7 @@ jobs:
           JS
       - name: Review imported cockpit sightlines
         env:
-          STUDIO_TYPES: gt3_bmw,gt3_amg,wec_porsche,gt3,gt3_audi,audi_r18,porschegt1,porsche919,gt4_cayman,mazda787b
+          STUDIO_TYPES: gt3_bmw,gt3_amg,wec_porsche,gt3,gt3_audi,audi_r18,porschegt1,porsche919,gt4_cayman,mazda787b,audi_r8_lmp,lambo_rsv
           MODEL_VIEWS: cockpit
           MODEL_OUTPUT: ../work/cockpit-review
         run: node scripts/studio-review.mjs
@@ -75,6 +75,13 @@ jobs:
         run: node scripts/studio-check.mjs
       - name: Verify circuit environments
         run: node scripts/circuit-review.mjs
+      - name: Emit map review frames
+        if: github.ref != 'refs/heads/main'
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          for(const file of fs.readdirSync('../work/circuit-review'))console.log('CIRCUIT_REVIEW_IMAGE',file,fs.readFileSync('../work/circuit-review/'+file).toString('base64'));
+          JS
       - name: Browser checks
         run: node scripts/browser-check.mjs
       - uses: actions/upload-artifact@v4

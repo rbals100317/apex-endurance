@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
-import {box,part,loft,tube,wing,curvedGlass,panel,oval,bake} from './vehicle-geometry.mjs';
-import {shellShape,bodyStrip,buildCanopy,buildFascias,grid,skin,rounded,wall,loop} from './reference-surfaces.mjs';
+import {box,part,loft,tube,wing,panel,oval,bake} from './vehicle-geometry.mjs';
+import {shellShape,bodyStrip,buildCanopy,buildFascias,grid} from './reference-surfaces.mjs';
 import {referenceProfiles,referenceDimensions} from './reference-data.mjs';
 import {buildPhotoLights,buildPhotoBodyDetails,buildPhotoLivery} from './photo-details.mjs';
 const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;

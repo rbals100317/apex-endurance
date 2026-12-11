@@ -91,6 +91,8 @@ for entry in entries:
         while p:chain.append(p.name);p=p.parent
         label=' '.join(chain)
         # Reviewed seat meshes in the two additional sources; no driver/seat props.
+        if type_id=='audi_r8_lmp' and 'Cube.008' in chain:
+            bpy.data.objects.remove(obj,do_unlink=True);continue
         if (type_id=='gt4_cayman' and any(n in chain for n in ['Box011','Box012'])) or (type_id=='mazda787b' and obj.name=='Object_62'):
             bpy.data.objects.remove(obj,do_unlink=True);continue
         # The 919 source contains its presentation cyclorama, not a car component.
@@ -120,6 +122,18 @@ for entry in entries:
     for obj in meshes:
         obj.data.transform(Matrix.Translation(offset));obj.data.update()
     style_model(type_id,meshes)
+    if type_id in ['audi_r8_lmp','lambo_rsv']:
+        for mat in bpy.data.materials:
+            if not mat.use_nodes:continue
+            for node in mat.node_tree.nodes:
+                if node.type!='BSDF_PRINCIPLED':continue
+                node.inputs['Roughness'].default_value=max(.32,node.inputs['Roughness'].default_value)
+                node.inputs['Metallic'].default_value=min(.45,node.inputs['Metallic'].default_value)
+                if type_id=='audi_r8_lmp' and mat.name=='Material.001':
+                    node.inputs['Base Color'].default_value=(.52,.57,.60,1)
+                    node.inputs['Metallic'].default_value=.62
+                    mat.name='R8_silver_paint'
+
     # Reduce the 4-million-triangle 919 before assembly splitting. Small trim stays intact.
     if type_id=='porsche919':
         total=sum(len(o.data.polygons) for o in meshes)
@@ -135,7 +149,7 @@ for entry in entries:
       'Wheel_AV_G':'WHEEL_LF','Wheel_AV_D':'WHEEL_RF','Wheel_AR_G':'WHEEL_LR','Wheel_AR_D':'WHEEL_RR'}
     gt1_candidates=[]
     cached={}
-    if type_id in ['porschegt1','gt4_cayman','mazda787b']:
+    if type_id in ['porschegt1','gt4_cayman','mazda787b','audi_r8_lmp','lambo_rsv']:
         for obj in meshes:
             comps=components(obj.data);cached[obj.name]=comps
             for ids,a,b in comps:
@@ -160,7 +174,7 @@ for entry in entries:
             for p in obj.data.polygons:
                 c=sum((obj.data.vertices[i].co for i in p.vertices),Vector())/len(p.vertices)
                 labels[p.index]='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
-        if type_id in ['porschegt1','gt4_cayman','mazda787b']:
+        if type_id in ['porschegt1','gt4_cayman','mazda787b','audi_r8_lmp','lambo_rsv']:
             for ids,a,b in cached[obj.name]:
                 c=(a+b)/2;d=b-a
                 key=min(piv,key=lambda k:(piv[k]-c).length)

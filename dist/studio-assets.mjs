@@ -6,6 +6,8 @@ import {createCockpit} from './cockpit.mjs';
 import {referenceDimensions} from './reference-data.mjs';
 
 export const studioCatalog=Object.freeze({
+ audi_r8_lmp:{name:'Audi R8 LMP',author:'andrew1234645',license:'CC BY 4.0'},
+ lambo_rsv:{name:'Lamborghini Murciélago R-SV GT1',author:'All-Wide',license:'CC BY 4.0'},
  gt3_bmw:{name:'BMW M4 GT3 EVO',author:'Ddiaz Design',license:'CC BY-NC-SA 4.0'},
  gt3_amg:{name:'Mercedes-AMG GT3',author:'Vecarz / VTX / toddeppe',license:'CC BY-NC-SA 4.0'},
  gt3:{name:"Porsche 911 GT3 R (2019)",author:"mrDiG",license:'CC BY 4.0'},

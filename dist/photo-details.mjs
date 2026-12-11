@@ -1,5 +1,5 @@
 import * as T from './three.module.js';
-import {tube,box,oval,panel,part} from './vehicle-geometry.mjs';
+import {tube,panel,part} from './vehicle-geometry.mjs';
 import {skin,rounded,loop,grid,fasciaMap} from './reference-surfaces.mjs';
 const lerp=T.MathUtils.lerp;
 const circle=(x,y,rx,ry,n=24)=>Array.from({length:n},(_,i)=>[x+Math.cos(i/n*Math.PI*2)*rx,y+Math.sin(i/n*Math.PI*2)*ry]);

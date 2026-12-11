@@ -79,5 +79,31 @@
     "bytes": 4009776,
     "rotationZ": 0,
     "targetLength": 4.782
+  },
+  {
+    "type": "audi_r8_lmp",
+    "uid": "25c36bc7be8741709b4a618f3e658aba",
+    "name": "Audi R8 LMP",
+    "license": "by",
+    "author": "andrew1234645",
+    "authorUrl": "https://sketchfab.com/andrew1234645",
+    "path": "glbs/000-032/25c36bc7be8741709b4a618f3e658aba.glb",
+    "sha256": "e68af717a10adad6ebe2ec4c4d665f43de6a2e2eb576553870e318569ba61537",
+    "bytes": 3384460,
+    "rotationZ": 0,
+    "targetLength": 4.65
+  },
+  {
+    "type": "lambo_rsv",
+    "uid": "89e6eec05895433e9e6b5f86b3cb6d82",
+    "name": "LAMBORGHINI MURCI\u00c9LAGO R-SV GT1",
+    "license": "by",
+    "author": "All-Wide",
+    "authorUrl": "https://sketchfab.com/dsm350",
+    "path": "glbs/000-146/89e6eec05895433e9e6b5f86b3cb6d82.glb",
+    "sha256": "0bcd49d4ca7fc0f69fd451d7de62d92475cf920b74b51ab11138e5e8d93ed06b",
+    "bytes": 2738420,
+    "rotationZ": 0,
+    "targetLength": 4.8
   }
 ]

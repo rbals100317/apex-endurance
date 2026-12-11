@@ -2,7 +2,7 @@ import {freshHealth,stepHealth,repairHealth,crashFailure,failureNames} from './e
 import {RaceSim} from './race.mjs';
 import {catalog,classOf} from './endurance-catalog.mjs';
 import {clamp} from './track.mjs';
-import {tyreSummary,recommendedCompound} from './conditions.mjs';
+import {recommendedCompound} from './conditions.mjs';
 export class EnduranceSim extends RaceSim{
  constructor(track,options){super(track,{...options,laps:100000});this.duration=Math.max(30,Number(options.duration)||720);this.eventHours=Number(options.eventHours)||24;this.startHour=Number.isFinite(Number(options.startHour))?Number(options.startHour):15;this.autopilot=!!options.autopilot;this.pace='balanced';this.pitFuel=100;this.driverSwap=true;this.boost=false;this.checkered=false;this.raceLog=[];for(const v of this.vehicles){const c=catalog[v.type]||{};v.health=freshHealth();v.raceClass=classOf(v.type);v.tank=c.tank||100;v.fuel=v.tank*(v.id===0?(options.startFuel||100)/100:.9);v.energy=100;v.fatigue=0;v.stops=0;v.stint=0;v.driverIndex=0;v.baseSpec={...v.spec};v.fuelBurn=c.burn||1;v.skill=options.difficulty*(.97+(v.id%4)*.012);}}
  get remaining(){return Math.max(0,this.duration-this.time);}

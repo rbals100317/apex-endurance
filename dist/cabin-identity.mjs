@@ -1,5 +1,5 @@
 import * as T from './three.module.js';
-import {box,part,tube,panel} from './vehicle-geometry.mjs';
+import {box,part,tube} from './vehicle-geometry.mjs';
 import {vehicleDesigns} from './vehicle-designs.mjs';
 // Model-specific service controls are kept below the sight line and off the live display.
 export function cabinIdentity(g,c,type,m){

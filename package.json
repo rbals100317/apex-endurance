@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/endurance.test.mjs tests/endurance-upgrade.test.mjs tests/circuits-v8.test.mjs",
+    "test": "node --test tests/endurance.test.mjs tests/endurance-upgrade.test.mjs tests/circuits-v8.test.mjs tests/roster-cleanup.test.mjs",
     "check": "node scripts/check.mjs",
     "serve": "node scripts/serve.mjs"
   }
