@@ -1,0 +1,38 @@
+name: Review open vehicle sources
+on:
+  push:
+    branches: [codex/open-models]
+    paths: ['scripts/research-open-*.mjs', 'scripts/research-open-*.py', '.github/workflows/open-models.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Locate and download licensed vehicle sources
+        run: node scripts/research-open-sources.mjs
+      - name: Inspect original source structure
+        run: python scripts/research-open-gt1.py
+      - name: Render source geometry
+        run: |
+          curl --fail --location --retry 3 https://download.blender.org/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz -o /tmp/apex-blender.tar.xz
+          tar -xJf /tmp/apex-blender.tar.xz -C /tmp
+          /tmp/blender-4.5.9-linux-x64/blender -b --factory-startup --python scripts/research-open-render.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-vehicle-source-review
+          path: model-research
+          retention-days: 14
+      - name: Emit compact visual review
+        run: |
+          python - <<'PY'
+          import pathlib,base64
+          for f in pathlib.Path('model-research').glob('*.jpg'):
+            print('REVIEW_IMAGE',f.name,base64.b64encode(f.read_bytes()).decode())
+          PY
