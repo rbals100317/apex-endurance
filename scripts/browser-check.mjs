@@ -8,7 +8,7 @@ async function shot(page,name){console.log('SCREENSHOT_'+name+'='+(await page.sc
 try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:.5});page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(String(e)));
+ page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:.5});page.setDefaultTimeout(20000);page.on('pageerror',e=>{if(errors.length<10)errors.push(e.stack||String(e));});
  await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});await page.locator('#endStart').waitFor();
  assert.equal(await page.locator('#endGraphicsError').isVisible(),false);
  const lobby=await page.locator('#enduranceLobby').boundingBox();assert.ok(lobby.width>=1279&&lobby.height===800);

@@ -1,3 +1,4 @@
+import {additions} from './endurance-catalog.mjs';
 import {stepExhaust} from './exhaust-events-r2.mjs';
 import {stepAether} from './aether-system.mjs';
 // Original synthesis tuning, inspired by six-cylinder race powertrains.
@@ -24,6 +25,13 @@ engineProfiles.aether={idle:1200,redline:8500,gears:[.16,.25,.36,.48,.61,.74,.87
 engineProfiles.gt3_mclaren={...engineProfiles.gt3_aston};engineProfiles.gt3_audi={...engineProfiles.gt3_lambo};engineProfiles.gt3_mustang={...engineProfiles.gt3_amg};engineProfiles.custom_gt={...engineProfiles.gt3_ferrari};engineProfiles.wec_porsche={...engineProfiles.wec_cadillac,turbo:.45};engineProfiles.wec_bmw={...engineProfiles.wec_cadillac,turbo:.4};
 engineProfiles.mazda787b={...engineProfiles.gt3_lambo,redline:10000,cylinders:4,sampleTimbre:1.5,harmonics:[0,1,.86,.25,.65,.36,.18,.3]};
 engineProfiles.porsche919={...engineProfiles.hypercar,redline:9000,cylinders:4};engineProfiles.porsche919evo={...engineProfiles.porsche919,cut:.055};engineProfiles.sauberc9={...engineProfiles.wec_cadillac,turbo:.65};engineProfiles.jaguarxjr9={...engineProfiles.custom_v12};engineProfiles.mclarenf1gtr={...engineProfiles.custom_v12};engineProfiles.mercedesclr={...engineProfiles.gt3_amg};
+// Every catalog car supplies the same complete profile to physics, HUD and audio.
+engineProfiles.oreca07={...engineProfiles.wec_cadillac,redline:9300,sampleTimbre:1.12};
+engineProfiles.porsche962={...engineProfiles.gt3_bmw,redline:8500,turbo:.58};
+engineProfiles.nissanr92cp={...engineProfiles.wec_porsche,redline:8500,turbo:.62};
+engineProfiles.toyotagtone={...engineProfiles.wec_porsche,redline:9000,turbo:.58};
+engineProfiles.porschegt1={...engineProfiles.gt3_bmw,redline:8200,turbo:.52};
+for(const [type,car] of Object.entries(additions))engineProfiles[type]??={...(engineProfiles[car.base]||engineProfiles.hypercar)};
 export function stepPowertrain(v,dt){
  stepAether(v,dt);
  const p=v.type==='custom_gt'?engineProfiles[({v6:'gt3_ferrari',v8:'gt3_amg',v10:'gt3_lambo',v12:'custom_v12'})[v.spec.customEngine]||'gt3_ferrari']:engineProfiles[v.type]||engineProfiles.gt3,s=v.powertrain||(v.powertrain={gear:1,rpm:p.idle,load:0,shift:0,serial:0,up:true,boost:0});
