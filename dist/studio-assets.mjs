@@ -35,7 +35,10 @@ export function makeStudioCar(type,id,{preview=false,lowSpec=false}={}){
  const templates=loaded.get(type);if(!templates)return null;
  const lod=new T.LOD(),parts={},levels=[],wheels=[],animatedWheels=[],deformables=[],hidden=[],materialCache=new Map();
  const paint=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.27,metalness:.12}),brake=new T.MeshStandardMaterial({color:0xaa0808,emissive:0xff1608});
- const cloneMaterial=source=>{if(materialCache.has(source))return materialCache.get(source);const m=type==='audi_r18'?new T.MeshStandardMaterial({name:source.name,color:source.color.clone(),map:source.map,side:source.side,transparent:source.transparent,opacity:source.opacity,alphaTest:source.alphaTest,roughness:.48,metalness:.12}):source.clone();
+ const cloneMaterial=source=>{if(materialCache.has(source))return materialCache.get(source);const m=source.clone();
+  // The R18's shared body atlas is tagged BLEND in the source. It is opaque
+  // vehicle paint: restore depth writes so rear surfaces cannot cover the skin.
+  if(type==='audi_r18'){m.transparent=false;m.opacity=1;m.depthWrite=true;m.alphaTest=.05;m.side=T.DoubleSide;}
   m.envMapIntensity=.72;if(m.map){m.map.colorSpace=T.SRGBColorSpace;m.map.anisotropy=4;}
   if(/paint|livery/i.test(m.name)){m.roughness=Math.max(.22,Math.min(.38,m.roughness));m.metalness=Math.min(.3,m.metalness);}
   if(m.transparent){m.depthWrite=false;m.side=T.DoubleSide;}

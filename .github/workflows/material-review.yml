@@ -32,7 +32,7 @@ jobs:
           import fs from 'node:fs';
           const b=fs.readFileSync('dist/assets/studio/audi_r18-high.glb');const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());console.log('SOURCE_MATERIALS',JSON.stringify(j.materials.slice(0,4)));
           JS
-      - name: Render calibrated R18 materials
+      - name: Render opaque R18 body surfaces
         env:
           STUDIO_TYPES: audi_r18
           MODEL_VIEWS: front,side,cockpit
