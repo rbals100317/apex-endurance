@@ -112,6 +112,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         bpy.ops.export_scene.gltf(filepath=target,export_format='GLB',export_extras=True,export_yup=True,export_animations=False,export_cameras=False,export_lights=False,export_image_format='AUTO')
         metrics.append({'lod':lod,'triangles':triangles,'bytes':os.path.getsize(target)})
         if lod=='high':
+            bpy.ops.file.pack_all()
             bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,type_id+'.blend'))
     report[type_id]={'source':source,'wheelsBlender':wheels,'parts':list(groups),'levels':metrics}
     print('APEX_MODEL',type_id,json.dumps(metrics),flush=True)

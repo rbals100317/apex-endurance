@@ -33,6 +33,9 @@ jobs:
           /tmp/blender-4.5.9-linux-x64/blender --background --factory-startup --python scripts/prepare-studio-models.py -- ../work/models-source ../work/studio-built
           node scripts/pack-studio-models.mjs
           node scripts/studio-assets-manifest.mjs
+          mkdir -p model-sources
+          cp ../work/studio-built/*.blend model-sources/
+          cp dist/MODEL_CREDITS.md model-sources/
       - run: npm run check
       - run: npm test
       - run: npm install --no-save --package-lock=false playwright
@@ -43,6 +46,11 @@ jobs:
         run: node scripts/model-gallery.mjs
       - name: Verify authored car integration
         run: node scripts/studio-check.mjs
+      - name: Render authored car previews
+        env:
+          MODEL_OUTPUT: dist/assets/studio
+          MODEL_VIEWS: front
+        run: node scripts/studio-review.mjs
       - name: Browser checks
         run: node scripts/browser-check.mjs
       - uses: actions/upload-artifact@v4
@@ -53,7 +61,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: blender-source-models
-          path: ../work/studio-built/*.blend
+          path: model-sources
           retention-days: 30
   deploy:
     if: github.ref == 'refs/heads/main'

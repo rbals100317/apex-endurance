@@ -9,11 +9,11 @@ try{
  for(let i=0;i<50;i++){try{await fetch('http://127.0.0.1:4173');break;}catch{await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:.5});page.setDefaultTimeout(20000);page.on('pageerror',e=>{if(errors.length<10)errors.push(e.stack||String(e));});
- await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});await page.locator('#endStart').waitFor();
+ await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});await page.locator('#endStart').waitFor();await page.waitForFunction(()=>document.getElementById('endShowroom').dataset.modelState==='ready',{},{timeout:60000});
  assert.equal(await page.locator('#endGraphicsError').isVisible(),false);
  const lobby=await page.locator('#enduranceLobby').boundingBox();assert.ok(lobby.width>=1279&&lobby.height===800);
  await shot(page,'EVO');
- await page.locator('[data-choice="mazda787b"]').click();await page.locator('#enduranceLobby').evaluate(el=>el.scrollTop=0);await page.waitForTimeout(700);await shot(page,'MAZDA');
+ const selected=process.env.TEST_CAR||'mazda787b';await page.locator('[data-choice="'+selected+'"]').click();await page.waitForFunction(type=>{const c=document.getElementById('endShowroom');return c.dataset.modelType===type&&c.dataset.modelState==='ready';},selected,{timeout:60000});await page.locator('#enduranceLobby').evaluate(el=>el.scrollTop=0);await shot(page,'SELECTED_CAR');
  await page.locator('#endCount').selectOption('7');await page.locator('#endCircuit').selectOption('monza');await page.locator('#endDuration').selectOption('180');
  await page.setViewportSize({width:960,height:640});await page.locator('#endStart').click();await page.locator('#enduranceLobby').waitFor({state:'hidden',timeout:60000});console.log('RACE_INITIAL',await page.locator('#raceHUD').innerText(), 'paused',await page.locator('#pauseOverlay').isVisible());if(await page.locator('#pauseOverlay').isVisible())await page.locator('#resumeBtn').click();await shot(page,'GRID');await page.locator('#startLights').waitFor({state:'hidden',timeout:120000});
  assert.equal(await page.locator('#vehicleInspector').isVisible(),false);assert.equal(await page.locator('#leaderboard').isVisible(),false);assert.equal(await page.locator('#endStatus').isVisible(),false);

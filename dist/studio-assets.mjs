@@ -55,6 +55,11 @@ export function makeStudioCar(type,id,{preview=false,lowSpec=false}={}){
    for(const attribute of ['position','normal']){const a=geometry.attributes[attribute];if(a){const data=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){data[i*3]=a.getX(i);data[i*3+1]=a.getY(i);data[i*3+2]=a.getZ(i);}geometry.setAttribute(attribute,new T.BufferAttribute(data,3));}}
    geometry.applyMatrix4(o.matrixWorld);
    if(hub){const position=p[key].position;geometry.translate(-position.x,-position.y,-position.z);}
+   // The credited 963 reduction leaves the painted skin intersecting its carbon backing.
+   // Give that outer skin a 3 mm clearance; retain the original UVs and hard edges.
+   if(type==='wec_porsche'&&/paint_(primary|secondary|accent)/.test(o.material.name)){
+    const a=geometry.attributes.position,n=geometry.attributes.normal;for(let i=0;i<a.count;i++)a.setXYZ(i,a.getX(i)+n.getX(i)*.003,a.getY(i)+n.getY(i)*.003,a.getZ(i)+n.getZ(i)*.003);geometry.computeBoundingBox();geometry.computeBoundingSphere();
+   }
    const materials=Array.isArray(o.material)?o.material.map(cloneMaterial):cloneMaterial(o.material),mesh=new T.Mesh(geometry,materials);mesh.name=o.name;mesh.castShadow=!o.material.transparent;mesh.receiveShadow=true;
    (hub?p[key].userData.spin:p[key]).add(mesh);
    if(!hub&&!['rollcage','windscreen','rearWindow','roof'].includes(key))deformables.push({mesh,partKey:key,base:new Float32Array(geometry.attributes.position.array),baseNormal:geometry.attributes.normal.clone()});
