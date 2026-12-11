@@ -1,0 +1,21 @@
+[
+  {
+    "file": "engine-idle.wav",
+    "seconds": 0.819092970521542,
+    "rms": 0.22999309115513494,
+    "peak": 0.4154052734375,
+    "seamJump": 0.00140380859375,
+    "sourceSha256": "69d74b106509037ce547429e4c3f9ae906b0fffe88d0bb8b3b5a8b0cfc239048",
+    "sha256": "d9251887659c2d13077a4b0b45bb859ef8c23ec24cb970251a67d80fa5f0650c"
+  },
+  {
+    "file": "engine-load.wav",
+    "seconds": 3.9550113378684806,
+    "rms": 0.2299930179482205,
+    "peak": 0.65057373046875,
+    "seamJump": 0.040313720703125,
+    "sourceSha256": "cf504ec899929570d68c1f3a77aad2da60c6d28bf60be535504598692ea46089",
+    "sha256": "0b22236881d31a8c7da7f220929a03c46f7a944dc411634c0191f89b26eec091"
+  }
+]
+

@@ -1,0 +1,4 @@
+import {preset} from './track.mjs';
+const legacy={"yas":{"name":"Yas Marina · 야스마리나","hash":3530346014},"monza":{"name":"Monza · 몬차","hash":1021260854},"nordschleife":{"name":"Nürburgring · Nordschleife","hash":1014191195}};
+export function migrateCircuit(data){for(const key of ['yas','monza','nordschleife','singapore','silverstone']){const current=preset(key);if(data.name===current.name&&JSON.stringify(data.points)===JSON.stringify(current.points))return {...data,width:key==='nordschleife'&&!data.circuitKey&&data.width===11?current.width:data.width,circuitKey:key};}if(data.scale!==1)return data;let h=2166136261;for(const c of JSON.stringify(data.points))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;for(const [key,v] of Object.entries(legacy))if(data.name===v.name&&h===v.hash)return {...data,circuitKey:key,points:preset(key).points};return data;}
+

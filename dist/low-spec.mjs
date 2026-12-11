@@ -1,0 +1,4 @@
+import * as T from './three.module.js';
+// Per-model replacements: shared high-quality materials remain reusable on exit.
+export function simplifyCarMaterials(model){const converted=new Map();model.traverse(o=>{if(!o.isMesh)return;const simple=m=>{if(!m.isMeshPhysicalMaterial)return m;if(!converted.has(m)){const n=new T.MeshStandardMaterial({name:m.name+' / LOW',color:m.color,map:m.map,roughness:Math.max(.48,m.roughness),metalness:Math.min(.12,m.metalness),emissive:m.emissive,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,side:m.side,alphaTest:m.alphaTest});converted.set(m,n);}return converted.get(m);};o.material=Array.isArray(o.material)?o.material.map(simple):simple(o.material);});for(const key of ['paint','trim','brake','attackLamp'])if(converted.has(model.userData[key]))model.userData[key]=converted.get(model.userData[key]);return model;}
+

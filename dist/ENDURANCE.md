@@ -1,0 +1,56 @@
+# APEX Endurance — Edition 01
+
+APEX Circuit Studio를 기반으로 만든 3D 멀티클래스 내구 레이스 팬 게임입니다. 원본의 서킷 생성, 차량 모델, 운전 물리, AI, 충돌·파손, 피트, 엔진 사운드를 재사용하고 내구 레이스 시스템과 독립 로비를 추가했습니다.
+
+## 클래스와 차량 — 8개 클래스 / 29대
+
+- **HYPERCAR:** Ferrari 499P, Toyota GR010 HYBRID, Porsche 963, Cadillac V-Series.R, BMW M Hybrid V8
+- **LMP2:** Oreca 07 Gibson
+- **GT3:** Porsche 911 GT3 R, Ferrari 296 GT3, Mercedes-AMG GT3, Aston Martin Vantage GT3, McLaren 720S GT3 Evo, BMW M4 GT3 EVO, Lamborghini Huracan GT3 EVO2, Audi R8 LMS GT3, Ford Mustang GT3
+- **GT4:** Porsche 718 Cayman GT4 RS, Mercedes-AMG GT4
+- **GROUP C:** Mazda 787B, Porsche 962 C, Sauber-Mercedes C9, Jaguar XJR-9, Nissan R92CP
+- **GT1 / LMGTP:** Mercedes-Benz CLR, Toyota GT-One TS020, Porsche 911 GT1-98, McLaren F1 GTR Longtail
+- **LMP1:** Audi R18 e-tron quattro, Porsche 919 Hybrid
+- **UNLIMITED:** Porsche 919 Hybrid Evo
+
+GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다. CLR은 1999년 LMGTP 차량이며 그룹 C나 CLK GTR이 아닙니다. UNLIMITED Evo의 내구 참가와 모든 시대 혼합전은 가상 이벤트입니다.
+
+## 레이스
+
+플레이 시간은 3·12·24·60분, 실제 6·24시간 중 선택합니다. 이벤트 6·12·24시간은 낮과 밤 변화의 시간 배율을 정합니다. 짧은 레이스에서는 연료·피로·타이어를 압축해 전략이 작동하도록 조정합니다. 제한 시간이 끝난 뒤 선두가 결승선을 통과하면 체커가 발동하고, 그 후 결승선을 통과하는 차량이 완주합니다. 플레이어 완주 시 결과를 표시하며 아직 완주하지 않은 차량은 그 시점의 랩 수·주행 거리로 분류합니다. 실제 공식 규정 전체를 구현한 시뮬레이터가 아닙니다.
+
+연료·타이어·드라이버 피로가 각 차량에 적용됩니다. AI는 연료·마모·날씨를 확인해 피트를 요청합니다. 플레이어는 피트 요청 후 진입로를 직접 따라가거나 V로 AI에게 맡길 수 있습니다. 피트 진입 시 작업이 확정되고, 주유량에 따른 작업 시간 및 드라이버 교대 시간이 추가됩니다. 교대 시 피로가 초기화됩니다. 주유량·타이어·교대·엔진 페이스를 HUD에서 설정합니다.
+
+## 조작
+
+| 키 | 기능 |
+|---|---|
+| W / S 또는 Space | 가속 / 제동 |
+| A / D | 조향 |
+| V | 직접 운전 / AI 주행 교대 |
+| C | 추적 / 콕핏 / 상공 시점 |
+| 방향키 | 카메라 둘러보기 |
+| E | 919 Evo 부스트 — 누르는 동안 |
+| P | 피트 요청 / 취소 |
+| Q | 팀 라디오 |
+| R | 트랙 복귀 |
+| T | 견인·정비·주유 |
+| Esc | 일시정지 |
+
+최대 40대. Performance·High·Ultra 품질을 지원합니다. 레이스 결과와 마지막 차량·서킷 선택은 같은 브라우저에 저장합니다. 진행 중인 레이스 저장·온라인 멀티플레이는 아직 지원하지 않습니다.
+
+## 모델과 출처
+
+현대 차량은 APEX Circuit Studio의 기존 프로시저럴 모델을 사용합니다. 역사적 차량은 공통 섀시를 바탕으로 차체·캐노피·롱테일·리어윙·휠 커버·리버리를 새로 구성했습니다. CAD 또는 실측 복제 모델이 아닙니다. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
+
+- 원본: https://github.com/rbals100317/apex-circuit-studio
+- Mazda 787B: https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/
+- Porsche 919 Hybrid Evo 기술 자료: https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-top-5-series-technical-check-16834.html
+- Porsche 919 Evo 공력 변경: https://newsroom.porsche.com/en/motorsports/919-hybrid-evo-spa-francorchamps-track-record-drive-neel-jani-15184.html
+- Porsche 956 / 962 역사: https://newsroom.porsche.eu/en/press-kits/50-years-porsche-turbo/Porsche-and-turbo-technology-in-motorsport--from-pioneer-to-world-champion.html
+
+차량 선택 화면의 최고속도·다운포스 지수·연료 탱크 및 모든 운전 수치는 게임 밸런스 값입니다. 현대 WEC 규정과 역사적 규정을 공식적으로 재현한다고 주장하지 않습니다. CLR에 강제 비행 사고 연출은 없으며 기존 경사·충돌 물리만 적용됩니다.
+
+## 개발과 검증
+
+브라우저 모듈 기반 정적 사이트이며 Node.js 22 이상에서 테스트를 실행할 수 있습니다. GitHub 저장소에서는 `npm test`로 내구 레이스 테스트를 실행합니다. 테스트는 차량·클래스 데이터, 서킷 폐쇄성, 3D 유효 좌표, 연료·부스트·주유·교대·완주 판정·AI 완주를 확인합니다.

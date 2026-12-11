@@ -1,0 +1,14 @@
+import {gapLabel} from './race-timing.mjs';
+import {condition} from './damage.mjs';
+const text=(node,value)=>{value=String(value);if(node.textContent!==value)node.textContent=value;};
+// Keep each button and its event handler for the entire race, including reorders.
+export class TimingTable{
+ constructor(container,vehicles,onSelect){this.container=container;this.rows=new Map();const nodes=vehicles.map(v=>{const node=document.createElement('button');node.className='control-car';node.dataset.watch=String(v.id);node.innerHTML='<b></b><span><span class="control-driver"></span><small></small></span><em></em>';node.querySelector('.control-driver').textContent=v.name;node.onclick=()=>onSelect(v.id);this.rows.set(v.id,{node,position:node.querySelector('b'),detail:node.querySelector('small'),gap:node.querySelector('em')});return node;});container.replaceChildren(...nodes);}
+ update(rank,focus){for(let i=0;i<rank.length;i++){const v=rank[i],r=this.rows.get(v.id);if(!r)continue;if(this.container.children[i]!==r.node)this.container.insertBefore(r.node,this.container.children[i]||null);r.node.classList.toggle('selected',v.id===focus);text(r.position,v.disqualified?'—':i+1);text(r.detail,v.type.toUpperCase()+' · '+(v.disqualified?'DSQ':v.retired?(v.cleared?'DNF · 회수됨':'DNF · '+condition(v)+'%'):v.finished?'FINISHED':v.pitState==='track'?Math.round(Math.abs(v.speed)*3.6)+' km/h · '+condition(v)+'%':'PIT'));text(r.gap,v.penaltySeconds?'+'+v.penaltySeconds+'s':v.warnings?'WARN':Math.max(0,v.lap)+'L');}}
+}
+
+export class PlayerStandings{
+ constructor(container,vehicles,timing=null){this.timing=timing;this.container=container;this.rows=new Map();const title=document.createElement('div');title.className='leader-title';title.innerHTML='RACE ORDER <span>GAP</span>';const nodes=vehicles.map(v=>{const node=document.createElement('div');node.className='leader-row'+(v.id===0?' you':'');node.innerHTML='<span class="rank"></span><span class="driver"></span><span class="driver-class"></span><span class="gap"></span>';node.querySelector('.driver').textContent=v.name;node.querySelector('.driver-class').textContent=v.type==='aether'?'AX':v.type==='formula'?'F1':v.type==='hypercar'?'HY':'GT';this.rows.set(v.id,{node,rank:node.querySelector('.rank'),gap:node.querySelector('.gap')});return node;});container.replaceChildren(title,...nodes);}
+ update(rank){const order=rank.findIndex(v=>v.id===0)+1,visible=new Set([0,1,2,rank.length-1]);for(let i=Math.max(0,order-3);i<=Math.min(rank.length-1,order+1);i++)visible.add(i);for(let i=0;i<rank.length;i++){const v=rank[i],r=this.rows.get(v.id);if(this.container.children[i+1]!==r.node)this.container.insertBefore(r.node,this.container.children[i+1]||null);r.node.hidden=!visible.has(i);if(r.node.hidden)continue;text(r.rank,i+1);text(r.gap,v.retired?'DNF':v.finished?'FINISH':i===0?'LEADER':gapLabel(this.timing?.gap(rank[0],v)));}}
+}
+

@@ -1,0 +1,2 @@
+import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';
+let count=0;for(const file of fs.readdirSync('dist')){if(!/\.(mjs|js)$/.test(file))continue;const p='dist/'+file;execFileSync(process.execPath,['--check',p]);for(const match of fs.readFileSync(p,'utf8').matchAll(/(?:from\s*|import\s*)['"](\.\/[^'"]+)['"]/g)){const target=path.resolve('dist',match[1]);if(!fs.existsSync(target))throw Error(file+' imports missing '+match[1]);}count++;}console.log('Syntax and import graph verified:',count,'modules.');

@@ -1,0 +1,8 @@
+import * as T from './three.module.js';
+// Live and replay use the same object IDs but never write back into the simulation.
+export class DebrisView{
+ constructor(root,models){this.root=new T.Group();this.root.name='Physical race debris';root.add(this.root);this.models=models;this.objects=new Map();}
+ create(d){const source=this.models[d.owner]?.userData.parts[d.key]?.[0],pivot=new T.Group();if(source){const clone=source.clone(true);clone.visible=true;const model=this.models[d.owner];model.updateWorldMatrix(true,true);const local=new T.Matrix4().copy(model.matrixWorld).invert().multiply(source.matrixWorld);local.decompose(clone.position,clone.quaternion,clone.scale);clone.updateMatrixWorld(true);const bounds=new T.Box3().setFromObject(clone),center=bounds.getCenter(new T.Vector3());clone.position.sub(center);clone.traverse(o=>{if(o.material)o.material=o.material.clone();});pivot.add(clone);}else{const shape=new T.BufferGeometry();shape.setAttribute('position',new T.Float32BufferAttribute([-.25,0,-.19,.27,.02,-.1,.1,.04,.23,-.25,0,-.19,.1,.04,.23,-.20,-.02,.13],3));shape.computeVertexNormals();const m=new T.Mesh(shape,new T.MeshStandardMaterial({color:0x253038,metalness:.35,roughness:.7,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;m.userData.ownedGeometry=true;pivot.add(m);}this.root.add(pivot);this.objects.set(d.id,pivot);return pivot;}
+ sync(items){const keep=new Set();for(const d of items){keep.add(d.id);const o=this.objects.get(d.id)||this.create(d);o.visible=true;o.position.set(d.p.x,d.p.y,d.p.z);o.rotation.set(d.r.x,d.r.y,d.r.z,'YXZ');}for(const [id,o] of this.objects)if(!keep.has(id)){o.removeFromParent();o.traverse(m=>{m.material?.dispose();if(m.userData.ownedGeometry)m.geometry?.dispose();});this.objects.delete(id);}}
+}
+
