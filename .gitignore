@@ -4,3 +4,5 @@ dist/assets/studio/*.glb
 dist/assets/studio/manifest.json
 model-sources/
 *.log
+
+__pycache__/

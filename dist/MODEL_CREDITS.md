@@ -1,6 +1,6 @@
-# APEX Endurance — authored vehicle models, edition 7
+# APEX Endurance — authored vehicle models, edition 8
 
-The following **eight cars** use externally authored, individually licensed 3D assets. The other 21 cars retain the edition 5 photo-reference meshes. This is not a claim that every car has been replaced or that a numerical visual-quality score has been achieved.
+The following **ten cars** use externally authored, individually licensed 3D assets. The other 19 cars retain the edition 5 photo-reference meshes. This is not a claim that every car has been replaced or that a numerical visual-quality score has been achieved.
 
 ## Credits and licences
 
@@ -15,9 +15,23 @@ The following **eight cars** use externally authored, individually licensed 3D a
 | Porsche GT1 | [Porsche GT1](https://sketchfab.com/3d-models/9294d4ba9b5041df80efe7fcb20db024), **VoxelWolves**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-043/9294d4ba9b5041df80efe7fcb20db024.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Porsche 919 Hybrid 2017 | [Porsche 919 Hybrid 2017](https://sketchfab.com/3d-models/b4ca76b4b83e4d84b1e1a994e79140f3), **mudkipz321**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-061/b4ca76b4b83e4d84b1e1a994e79140f3.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-The five additional models are downloaded without authentication from AllenAI's public Objaverse dataset. Individual authorship, CC BY labels, source byte sizes and SHA-256 hashes are pinned in `scripts/open-model-sources.json`; the dataset's collection licence does not substitute for those individual asset licences. Source geometry was reviewed before inclusion. The Porsche 911 is the 2019 generation, and the Audi R18 is the early 2012 e-tron body; the catalogue years now reflect those visual variants. The Toyota low-poly candidate and the unverified Lamborghini source were not included.
+| Porsche 718 Cayman GT4 RS Clubsport (game adaptation) | [Porsche 718 Cayman GT4 RS](https://sketchfab.com/3d-models/a71b6d54f71f43e28c019cdb42be55b9), **[Khetog](https://sketchfab.com/Khetog)**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-048/a71b6d54f71f43e28c019cdb42be55b9.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Mazda 787B (stylized body, game livery) | [Mazda 787b (Without livery)](https://sketchfab.com/3d-models/4c53455ea1c6489ba4afd68b113f510d), **[Roxy](https://sketchfab.com/RoxanneWolf27)**; [public Objaverse copy](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-090/4c53455ea1c6489ba4afd68b113f510d.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-APEX changes to the five CC BY models: removed presentation scenery; normalized car coordinates without distorting proportions; separated actual wheel meshes and pivots; retained original UVs, colour artwork and material maps; restored opaque rendering and depth writes for the R18 body atlas; reduced excessive surface subdivisions; generated three distance levels; integrated the existing damage and steering systems. These derivatives remain CC BY 4.0. No driver or oversized supplemental racing seat is added.
+The seven Objaverse models are downloaded without authentication from AllenAI's public Objaverse dataset. Individual authorship, CC BY labels, source byte sizes and SHA-256 hashes are pinned in `scripts/open-model-sources.json`; the dataset's collection licence does not substitute for those individual asset licences. Source geometry was reviewed before inclusion. The Porsche 911 is the 2019 generation, and the Audi R18 is the early 2012 e-tron body; the catalogue years now reflect those visual variants. The Toyota low-poly candidate and the unverified Lamborghini source were not included.
+
+APEX changes to the original five CC BY models: removed presentation scenery; normalized car coordinates without distorting proportions; separated actual wheel meshes and pivots; retained original UVs, colour artwork and material maps; restored opaque rendering and depth writes for the R18 body atlas; reduced excessive surface subdivisions; generated three distance levels; integrated the existing damage and steering systems. These derivatives remain CC BY 4.0. No driver or oversized supplemental racing seat is added.
+
+Edition 8 adds two further adaptations. The Cayman source is a road GT4 RS body,
+normalized to 4.45 m and repainted with original white/carbon/orange game artwork;
+it represents the Clubsport in gameplay but is not an exact homologation model.
+The 787B source is the author's stylized body, normalized to 4.782 m and given
+original orange/green diamond artwork inspired by the historic car. This is not
+an exact sponsor-livery reproduction. Both have separate actual wheel assemblies,
+three LODs and damage parts. Source seat props are removed. These derivatives and
+the new paint remain CC BY 4.0. Preparation is in `scripts/style_additional_models.py`.
+Visual references: [Porsche Clubsport](https://newsroom.porsche.com/en/2021/products/porsche-718-cayman-gt4-rs-clubsport-la-auto-show-26461.html)
+and [Mazda 787B](https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/).
 
 The publicly distributed rigged versions were obtained from [LibreCorsa](https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md). Its contributions include wheel/steering separation, reorientation, texture resizing and, on the Porsche, mesh reduction and a replacement livery. Only the three explicitly Creative Commons licensed, unsealed car models were used. No LibreCorsa engine recordings, tyre-art packs, restricted models, circuits or application source code were incorporated.
 

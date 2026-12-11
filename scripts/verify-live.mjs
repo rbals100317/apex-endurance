@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const base='https://rbals100317.github.io/apex-endurance/';
-const files=['cockpit.mjs','cabin-structure.mjs','cabin-identity.mjs','studio-assets.mjs','MODEL_CREDITS.md','endurance-lobby.mjs','endurance-catalog.mjs','vehicle-types.mjs','renewal-showroom.mjs','index.html','endurance-health.mjs','endurance-ui-e2.mjs','endurance-interface-e2.css','photo-profiles.mjs','photo-details.mjs','vehicles.mjs','reference-data.mjs','reference-models.mjs','reference-surfaces.mjs','heritage-body-e2.mjs','driver-roster.mjs','race.mjs'];
+const files=['CIRCUITS.md','track.mjs','circuit-data-v8.mjs','circuits-v8.mjs','circuit-characteristics.mjs','circuit-environment-v8.mjs','terrain-mesh-v8.mjs','terrain.mjs','renewal-world.mjs','world.mjs','assets/circuits/layouts-v8.json','vendor/delaunator.mjs','cockpit.mjs','cabin-structure.mjs','cabin-identity.mjs','studio-assets.mjs','MODEL_CREDITS.md','endurance-lobby.mjs','endurance-catalog.mjs','vehicle-types.mjs','renewal-showroom.mjs','index.html','endurance-health.mjs','endurance-ui-e2.mjs','endurance-interface-e2.css','photo-profiles.mjs','photo-details.mjs','vehicles.mjs','reference-data.mjs','reference-models.mjs','reference-surfaces.mjs','heritage-body-e2.mjs','driver-roster.mjs','race.mjs'];
 let last;
 for(let attempt=0;attempt<20;attempt++){
  try{

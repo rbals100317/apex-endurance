@@ -13,6 +13,8 @@ export const studioCatalog=Object.freeze({
  audi_r18:{name:"Audi R18 e-tron quattro (2012)",author:"Godheim",license:'CC BY 4.0'},
  porschegt1:{name:"Porsche 911 GT1-98",author:"VoxelWolves",license:'CC BY 4.0'},
  porsche919:{name:"Porsche 919 Hybrid (2017)",author:"mudkipz321",license:'CC BY 4.0'},
+ gt4_cayman:{name:'Porsche 718 Cayman GT4 RS · Clubsport-inspired',author:'Khetog',license:'CC BY 4.0'},
+ mazda787b:{name:'Mazda 787B · game livery',author:'Roxy',license:'CC BY 4.0'},
  wec_porsche:{name:'Porsche 963',author:'kilianhoffmann13',license:'CC BY 4.0'}
 });
 const loaded=new Map(),pending=new Map(),failures=new Map();

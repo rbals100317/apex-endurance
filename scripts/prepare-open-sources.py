@@ -5,7 +5,10 @@ The source hashes and individual CC BY notices are recorded in open-model-source
 import bpy,sys,os,json,math
 import numpy as np
 from mathutils import Matrix,Vector
-src,out=sys.argv[sys.argv.index('--')+1:][:2]
+args=sys.argv[sys.argv.index('--')+1:]
+src,out=args[:2]
+sys.path.insert(0,os.path.dirname(__file__))
+from style_additional_models import style_model
 os.makedirs(out,exist_ok=True)
 entries=json.load(open(os.path.join(os.path.dirname(__file__),'open-model-sources.json')))
 wheel_names=['WHEEL_LF','WHEEL_RF','WHEEL_LR','WHEEL_RR']
@@ -74,6 +77,7 @@ def split_by_labels(obj,labels):
 
 for entry in entries:
     type_id=entry['type']
+    if len(args)>2 and type_id not in args[2:]:continue
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     bpy.ops.import_scene.gltf(filepath=os.path.join(src,type_id+'.glb'))
     bpy.context.view_layer.update()
@@ -83,6 +87,9 @@ for entry in entries:
         chain=[];p=obj
         while p:chain.append(p.name);p=p.parent
         label=' '.join(chain)
+        # Reviewed seat meshes in the two additional sources; no driver/seat props.
+        if (type_id=='gt4_cayman' and any(n in chain for n in ['Box011','Box012'])) or (type_id=='mazda787b' and obj.name=='Object_62'):
+            bpy.data.objects.remove(obj,do_unlink=True);continue
         # The 919 source contains its presentation cyclorama, not a car component.
         if type_id=='porsche919' and obj.parent and obj.parent.name=='Plane_118':
             bpy.data.objects.remove(obj,do_unlink=True);continue
@@ -97,11 +104,19 @@ for entry in entries:
         meshes.append(obj)
     for obj in list(bpy.context.scene.objects):
         if obj.type!='MESH':bpy.data.objects.remove(obj,do_unlink=True)
+    if entry.get('rotationZ'):
+        transform=Matrix.Rotation(math.radians(entry['rotationZ']),4,'Z')
+        for obj in meshes:obj.data.transform(transform)
     lo,hi=bounds(meshes)
-    # All five reviewed assets face Blender -Y. Keep original metric proportions.
+    if entry.get('targetLength'):
+        transform=Matrix.Scale(entry['targetLength']/(hi.y-lo.y),4)
+        for obj in meshes:obj.data.transform(transform)
+        lo,hi=bounds(meshes)
+    # Canonical source orientation: front -Y, up +Z, metres.
     offset=Vector((-(lo.x+hi.x)/2,-(lo.y+hi.y)/2,-lo.z))
     for obj in meshes:
         obj.data.transform(Matrix.Translation(offset));obj.data.update()
+    style_model(type_id,meshes)
     # Reduce the 4-million-triangle 919 before assembly splitting. Small trim stays intact.
     if type_id=='porsche919':
         total=sum(len(o.data.polygons) for o in meshes)
@@ -117,12 +132,12 @@ for entry in entries:
       'Wheel_AV_G':'WHEEL_LF','Wheel_AV_D':'WHEEL_RF','Wheel_AR_G':'WHEEL_LR','Wheel_AR_D':'WHEEL_RR'}
     gt1_candidates=[]
     cached={}
-    if type_id=='porschegt1':
+    if type_id in ['porschegt1','gt4_cayman','mazda787b']:
         for obj in meshes:
             comps=components(obj.data);cached[obj.name]=comps
             for ids,a,b in comps:
                 d=b-a;c=(a+b)/2
-                if .02<d.x<.55 and .52<d.y<.84 and .52<d.z<.84 and abs(c.x)>.6 and c.z<.55:
+                if .02<d.x<.55 and .50<d.y<.88 and .50<d.z<.88 and abs(c.x)>.6 and c.z<.55:
                     gt1_candidates.append((len(ids),c,d))
         print('GT1_WHEEL_CANDIDATES',json.dumps([(n,list(c),list(d)) for n,c,d in gt1_candidates]),flush=True)
         piv={}
@@ -142,13 +157,13 @@ for entry in entries:
             for p in obj.data.polygons:
                 c=sum((obj.data.vertices[i].co for i in p.vertices),Vector())/len(p.vertices)
                 labels[p.index]='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
-        if type_id=='porschegt1':
+        if type_id in ['porschegt1','gt4_cayman','mazda787b']:
             for ids,a,b in cached[obj.name]:
                 c=(a+b)/2;d=b-a
                 key=min(piv,key=lambda k:(piv[k]-c).length)
                 q=piv[key]
                 # Select complete connected tire/rim islands, never cut wheel arches.
-                if d.x<.54 and d.y<.84 and d.z<.84 and abs(c.x-q.x)<.27 and abs(c.y-q.y)<.20 and abs(c.z-q.z)<.20:
+                if d.x<.54 and d.y<.88 and d.z<.88 and abs(c.x-q.x)<.27 and abs(c.y-q.y)<.20 and abs(c.z-q.z)<.20:
                     for i in ids:labels[i]=key
         all_parts.extend(split_by_labels(obj,labels))
     wheels={}

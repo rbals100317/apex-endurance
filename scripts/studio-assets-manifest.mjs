@@ -4,5 +4,5 @@ const expected=types.flatMap(type=>['high','mid','far'].map(lod=>type+'-'+lod+'.
 const names=fs.readdirSync('dist/assets/studio').filter(f=>f.endsWith('.glb')).sort();
 assert.deepEqual(names,expected,'Every authored car must have all three LOD assets');
 const files=names.map(file=>{const bytes=fs.readFileSync('dist/assets/studio/'+file);return {file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};});
-fs.writeFileSync('dist/assets/studio/manifest.json',JSON.stringify({edition:7,types,files},null,2)+'\n');
+fs.writeFileSync('dist/assets/studio/manifest.json',JSON.stringify({edition:8,types,files},null,2)+'\n');
 console.log('Verified',types.length,'cars /',files.length,'studio assets',files.reduce((n,f)=>n+f.bytes,0),'bytes');

@@ -1,10 +1,10 @@
 {
   "name": "apex-endurance",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/endurance.test.mjs tests/endurance-upgrade.test.mjs",
+    "test": "node --test tests/endurance.test.mjs tests/endurance-upgrade.test.mjs tests/circuits-v8.test.mjs",
     "check": "node scripts/check.mjs",
     "serve": "node scripts/serve.mjs"
   }

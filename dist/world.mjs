@@ -53,7 +53,7 @@ export class World{
   const span=Math.max(track.bounds.max.x-track.bounds.min.x,track.bounds.max.z-track.bounds.min.z)+1000;
   createLandscape(this,span);
   {
-   this.ribbon(-data.width/2-5,data.width/2+5,data.environment==='desert'?0x95846c:0x68715d,-.12);
+   for(const side of [-1,1])this.ribbon(side*(data.width/2),side*(data.width/2+5),data.environment==='desert'?0x95846c:0x68715d,-.12);
    this.ribbon(-data.width/2-2.2,-data.width/2-.95,0x55726d,.02);this.ribbon(data.width/2+.95,data.width/2+2.2,0x55726d,.02);
    this.ribbon(-data.width/2,data.width/2,0xa6adb2,.03,false,true);
    this.ribbon(-data.width/2-.9,-data.width/2,0xffffff,.07,true);this.ribbon(data.width/2,data.width/2+.9,0xffffff,.07,true);

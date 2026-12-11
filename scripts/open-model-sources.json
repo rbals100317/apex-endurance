@@ -53,5 +53,31 @@
     "path": "glbs/000-061/b4ca76b4b83e4d84b1e1a994e79140f3.glb",
     "sha256": "990c5dd15ca15a8bd5ceac14094ef962171f9ad3f052430938be75035cb6fb24",
     "bytes": 127228580
+  },
+  {
+    "type": "gt4_cayman",
+    "uid": "a71b6d54f71f43e28c019cdb42be55b9",
+    "name": "Porsche 718 Cayman GT4 RS",
+    "license": "by",
+    "author": "Khetog",
+    "authorUrl": "https://sketchfab.com/Khetog",
+    "path": "glbs/000-048/a71b6d54f71f43e28c019cdb42be55b9.glb",
+    "sha256": "4a1c20afd1eb78e795d2dda504ed893e373629c51a9afca46ae1c7ff771e5048",
+    "bytes": 2731860,
+    "rotationZ": 90,
+    "targetLength": 4.45
+  },
+  {
+    "type": "mazda787b",
+    "uid": "4c53455ea1c6489ba4afd68b113f510d",
+    "name": "Mazda 787b (Without livery)",
+    "license": "by",
+    "author": "Roxy",
+    "authorUrl": "https://sketchfab.com/RoxanneWolf27",
+    "path": "glbs/000-090/4c53455ea1c6489ba4afd68b113f510d.glb",
+    "sha256": "c42119bf0df1375088eb6adace47499b4ef202fcccb7283178e5af5c4f4a3a99",
+    "bytes": 4009776,
+    "rotationZ": 0,
+    "targetLength": 4.782
   }
 ]
