@@ -54,3 +54,8 @@ GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다
 ## 개발과 검증
 
 브라우저 모듈 기반 정적 사이트이며 Node.js 22 이상에서 테스트를 실행할 수 있습니다. GitHub 저장소에서는 `npm test`로 내구 레이스 테스트를 실행합니다. 테스트는 차량·클래스 데이터, 서킷 폐쇄성, 3D 유효 좌표, 연료·부스트·주유·교대·완주 판정·AI 완주를 확인합니다.
+
+
+## Edition 02
+
+Curved heritage bodywork, supported aero hardware and three distance LODs. Engine temperature, coolant/oil leaks, brake fade, warnings and thermal power reduction are simulated in elapsed seconds. Persistent overheating or major powertrain/wheel damage can cause DNF. Full pit service restores cooling and fluids; tyre-only service does not repair leaks. These are game balance values, not real vehicle operating guidance. H opens vehicle status; pit strategy and optional standings/map remain collapsed by default.

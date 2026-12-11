@@ -16,7 +16,7 @@ class EngineVoice{
   this.sampleFamily=family;this.sampleBuffers=buffers;
   this.samples=buffers.map(buffer=>{const o=this.a.createBufferSource(),g=this.a.createGain();o.buffer=buffer;o.loop=true;g.gain.value=0;o.connect(g);g.connect(this.filter);o.start(0,((v.id||0)*.173)%buffer.duration);return {o,g};});
  }
- update(v,gain,pan,cockpit,time,doppler=1){const a=this.a,p=v.type==='custom_gt'?engineProfiles[({v6:'gt3_ferrari',v8:'gt3_amg',v10:'gt3_lambo',v12:'custom_v12'})[v.spec.customEngine]||'gt3_ferrari']:engineProfiles[v.type],s=v.powertrain||{rpm:p.idle,load:0,boost:0,shift:0,serial:0};
+ update(v,gain,pan,cockpit,time,doppler=1){const a=this.a,p=v.type==='custom_gt'?engineProfiles[({v6:'gt3_ferrari',v8:'gt3_amg',v10:'gt3_lambo',v12:'custom_v12'})[v.spec.customEngine]||'gt3_ferrari']:(engineProfiles[v.type]||engineProfiles.gt3),s=v.powertrain||{rpm:p.idle,load:0,boost:0,shift:0,serial:0};
   if(p.electric){
    // Dedicated inverter/motor and regeneration voice; combustion recordings stay silent.
    if(this.samples)for(const sample of this.samples)target(sample.g.gain,0,a);

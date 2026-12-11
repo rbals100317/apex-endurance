@@ -1,6 +1,7 @@
 import {finishMounts} from './attachment-finish-r3.mjs';
 import {additions} from './endurance-catalog.mjs';
-import {finishHeritage} from './heritage-models.mjs';
+import {finishHeritage} from './heritage-body-e2.mjs';
+import {finishEnduranceModel} from './endurance-models.mjs';
 import {finishCabinShell} from './cabin-finish-r3.mjs';
 import {updateDeformedNormals} from './vehicle-deformation.mjs';
 import {closedRaceCar} from './racecar-body.mjs';
@@ -62,8 +63,8 @@ function formula(g,p,m,detail,hidden){const {paint,trim,brake}=m;
  const driver=new T.Group();g.add(driver);oval(driver,white,[0,singleSeaterFit.formula.helmet,-.24],[.17,.185,.18]);oval(driver,glass,[0,singleSeaterFit.formula.eye+.01,-.075],[.15,.055,.025]);hidden.push(driver);box(g,brake,[0,.45,-2.45],[.12,.075,.035]);exhaust(p.exhaust,[0,.6,-2.34]);
  for(let i=-3;i<=3;i++)box(p.diffuser,carbon,[i*.16,.23,-2.1],[.014,.19,.57],[.16,0,0]);
 }
-export function makeCar(type,color,id=0,{preview=false,lowSpec=false,custom=null}={}){
- if(additions[type]){const profile=additions[type],model=makeCar(profile.base,profile.color,id,{preview,lowSpec,custom});finishHeritage(model,type,profile);return model;}
+export function makeCar(type,color,id=0,{preview=false,lowSpec=false,custom=null,heritageBase=false}={}){
+ if(additions[type]){const profile=additions[type],model=makeCar(profile.base,profile.color,id,{preview,lowSpec,custom,heritageBase:true});finishHeritage(model,type,profile);finishEnduranceModel(model,type);if(lowSpec)simplifyCarMaterials(model);return model;}
  if(!dimensions[type])throw Error('Unsupported vehicle class: '+type);finishMaterials();
  const lod=new T.LOD(),d=dimensions[type],paint=paintFinish(type,type==='custom_gt'&&custom?parseInt(normalizeCustom(custom).paint.slice(1),16):id===0?vehicleSpecs[type].color:color),trim=new T.MeshStandardMaterial({color:id===0?(type==='formula'?0x55bbae:0xb9c7cf):color,metalness:.5,roughness:.29}),brake=new T.MeshStandardMaterial({color:0x650a09,emissive:0xff1e08,emissiveIntensity:.35,toneMapped:false}),parts={},levels=[],wheels=[],hideInCockpit=[],attackLamp=type==='aether'?new T.MeshStandardMaterial({name:'AETHER attack DRL',color:0x1a130a,emissive:0xffa52e,emissiveIntensity:0,toneMapped:false}):null;
  if(type==='custom_gt'&&custom){trim.color.setHex(parseInt(normalizeCustom(custom).accent.slice(1),16));finishCustomPaint(paint,custom);}
@@ -87,7 +88,7 @@ export function makeCar(type,color,id=0,{preview=false,lowSpec=false,custom=null
  }
  const deformables=[];for(const g of levels)g.traverse(o=>{if(o.isMesh&&o.material===paint){o.geometry=o.geometry.clone();let owner=o;while(owner&&!owner.userData.partKey)owner=owner.parent;deformables.push({mesh:o,partKey:owner?.userData.partKey,base:new Float32Array(o.geometry.attributes.position.array),baseNormal:o.geometry.attributes.normal});}});
  const cockpit=id===0?createCockpit(type):null;if(cockpit){levels[0].add(cockpit.root);cockpit.root.visible=true;hideInCockpit.push(...(cockpit.hidden||[]));}
- lod.userData={type,attackLamp,dimensions:d,wheels,animatedWheels:Object.values(parts).flat().filter(p=>p.userData.spin),brake,paint,trim,parts,high:levels[0],mid:levels[1],far:levels.at(-1),lowSpec,deformables,damageRevision:-1,baseColor:paint.color.clone(),cockpit,hideInCockpit,cockpitActive:false};if(lowSpec)simplifyCarMaterials(lod);return lod;
+ lod.userData={type,attackLamp,dimensions:d,wheels,animatedWheels:Object.values(parts).flat().filter(p=>p.userData.spin),brake,paint,trim,parts,high:levels[0],mid:levels[1],far:levels.at(-1),lowSpec,deformables,damageRevision:-1,baseColor:paint.color.clone(),cockpit,hideInCockpit,cockpitActive:false};if(!heritageBase)finishEnduranceModel(lod,type);if(lowSpec&&!heritageBase)simplifyCarMaterials(lod);return lod;
 }
 
 export function applyVehicleDamage(model,v){const u=model.userData;if(u.damageRevision===v.damageRevision)return;u.damageRevision=v.damageRevision;u.paint.color.copy(u.baseColor).multiplyScalar(1-v.damage.body*.22);for(const [key,list] of Object.entries(u.parts))for(const p of list){p.userData.detached=partMissing(v,key);p.visible=!p.userData.detached&&!(u.cockpitActive&&u.hideInCockpit.includes(p));}for(const record of u.deformables){const {mesh,base,partKey}=record,pos=mesh.geometry.attributes.position,local=partDamage(v,partKey);if(!(v.damage.front+v.damage.rear+v.damage.left+v.damage.right+v.damage.body+local)){pos.array.set(base);pos.needsUpdate=true;updateDeformedNormals(record,true);continue;}for(let i=0;i<pos.count;i++){const x=base[i*3],y=base[i*3+1],z=base[i*3+2],front=Math.max(0,(z-1.1)/1.7),rear=Math.max(0,(-z-1.4)/1.2),side=x>0?v.damage.left:v.damage.right;pos.setXYZ(i,x*(1-side*.32*Math.max(0,Math.abs(x)-.35)),y-front*v.damage.front*.28+Math.sin(z*17+x*11)*(v.damage.body*.035+local*.055),z-front*v.damage.front*.78+rear*v.damage.rear*.55);}pos.needsUpdate=true;updateDeformedNormals(record);}for(const key of ['windscreen','rearWindow'])for(const group of u.parts[key]||[])for(const crack of group.children.filter(n=>n.userData.cracks))crack.visible=partDamage(v,key)>.18;for(const w of u.animatedWheels){const d=w.position.x>0?v.damage.left:v.damage.right;w.rotation.z=(w.position.x>0?-1:1)*d*.2;}}

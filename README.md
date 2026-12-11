@@ -8,6 +8,9 @@ Multiclass endurance racing built on APEX Circuit Studio: 29 cars across 8 class
 
 - Hypercar, LMP2, GT3, GT4, Group C, GT1 / LMGTP, LMP1 and Unlimited grids.
 - Fuel, tyre wear, driver fatigue and driver changes during pit service.
+- Progressive engine overheating, coolant/oil leaks, brake fade and recoverable pit repairs.
+- Curved heritage bodywork, attached aero hardware and distance-based model detail.
+- Compact race HUD with optional vehicle status, pit strategy and standings/map.
 - Manual driving and AI handover, timed race results and day-night cycles.
 - Up to 40 cars with Performance, High and Ultra graphics settings.
 - Browser-local records and settings; no account or API key required.
@@ -29,11 +32,11 @@ npm run check
 npm test
 ```
 
-Pushes to `main` run module checks and 11 endurance tests, then publish `dist/` through GitHub Actions to the same Pages address.
+Pushes to `main` run module checks and 21 endurance tests and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
 
 ## Controls
 
-W / S or Space: accelerate / brake. A / D: steer. V: AI handover. C: camera. P: pit request. Q: radio. E: Evo boost. R: recover. T: tow. Esc: pause.
+W / S or Space: accelerate / brake. A / D: steer. V: AI handover. C: camera. P: pit request. Q: radio. E: Evo boost. R: recover. T: tow. H: vehicle status. Esc: close an open drawer / pause.
 
 See [the game guide](dist/ENDURANCE.md) for details and [audio credits](dist/audio/CREDITS-R2.md) for source licences. Procedural vehicle models and game performance values are simplified interpretations, not official CAD or homologation data.
 
