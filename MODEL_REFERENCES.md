@@ -1,3 +1,7 @@
+# E5 photo rebuild
+
+All 29 catalog models now use the supplied vehicle photo collection. See [the per-car review](PHOTO_MODEL_REVIEW.md) and [selected source photographs](PHOTO_REFERENCES.json). Earlier E3/E4 notes below document the previous construction and dimensional sources.
+
 # Vehicle model references — E4
 
 ## Motorworks surface review

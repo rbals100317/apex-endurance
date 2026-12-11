@@ -2,6 +2,7 @@ import * as T from './three.module.js';
 import {box,part,loft,tube,wing,curvedGlass,panel,oval,bake} from './vehicle-geometry.mjs';
 import {shellShape,bodyStrip,buildCanopy,buildFascias,grid,skin,rounded,wall,loop} from './reference-surfaces.mjs';
 import {referenceProfiles,referenceDimensions} from './reference-data.mjs';
+import {buildPhotoLights,buildPhotoBodyDetails,buildPhotoLivery} from './photo-details.mjs';
 const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 function mesh(node,material,points,indices){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setIndex(indices);g.computeVertexNormals();return part(node,g,material);}
 function topPatch(node,mat,S,outline,detail=1,lift=.012){
@@ -15,29 +16,10 @@ function topPatch(node,mat,S,outline,detail=1,lift=.012){
 }
 function topLine(node,mat,S,points,r,detail,lift=.018){const samples=[];for(let i=0;i<points.length-1;i++)for(let k=0;k<8;k++){const x=lerp(points[i][0],points[i+1][0],k/8),z=lerp(points[i][1],points[i+1][1],k/8);samples.push([x,S.top(x,z)+lift,S.surfaceZ(x,z)]);}const end=points.at(-1);samples.push([end[0],S.top(...end)+lift,S.surfaceZ(...end)]);tube(node,mat,samples,r,detail*.35);}
 function diskOnTop(node,mat,S,x,z,rx,rz,detail,lift=.012){const N=detail===1?32:16,outline=[];for(let i=0;i<N;i++){const ang=i/N*Math.PI*2;outline.push([x+Math.cos(ang)*rx,z+Math.sin(ang)*rz]);}topPatch(node,mat,S,outline,detail,lift);}
-function lenses(p,a,d,S,m,detail){
- const {dark,lens,red,alloy}=m,L=S.L;
- for(const side of [-1,1]){const key=side>0?'Left':'Right',node=p['light'+key],z=L-(a.style==='groupc'||['vertical','audi','matrix','stack','teardrop','cayman','f1'].includes(a.lamp)?.40:.26),x=side*Math.min(d.width*.72,S.width(z+.20)*S.edge-.15);
-  if(a.lamp==='blank')continue;
-  const long=a.style==='groupc'||['vertical','audi','matrix','stack','teardrop','cayman','f1'].includes(a.lamp),hx=a.lamp==='cl'?.22:long?.14:.19,hz=long?.34:.20;
-  const shape=rounded([[x-hx,z-hz],[x+hx*.75,z-hz*.86],[x+hx,z+hz*.70],[x+hx*.60,z+hz],[x-hx*.70,z+hz]],.16);
-  topPatch(node,dark,S,shape.map(([x,z])=>[clamp(x,-S.width(z)+.018,S.width(z)-.018),z]),detail,.028);
-  loop(node,m.carbon,shape,(x,z)=>[x,S.top(x,z)+.035,S.surfaceZ(x,z)],.003,detail);
-  if(['twin','quad','f1'].includes(a.lamp)){const count=2;for(let i=0;i<count;i++){const xx=x+(i%2?1:-1)*hx*.46,zz=z+(count===4?(i<2?-.085:.085):0);diskOnTop(node,alloy,S,xx,zz,.069,.076,detail,.040);diskOnTop(node,lens,S,xx,zz,.048,.055,detail,.052);}}
-  else if(a.lamp==='nissan'){diskOnTop(node,alloy,S,x,z,.093,.16,detail,.040);diskOnTop(node,lens,S,x,z,.071,.12,detail,.052);}
-  else if(a.lamp==='cl'){for(const k of [-1,1])diskOnTop(node,lens,S,x+k*.093,z,.077,.12,detail,.052);}
-  else if(a.lamp==='matrix'){for(let row=0;row<4;row++)for(const col of [-1,1])diskOnTop(node,lens,S,x+col*.048,z-.19+row*.105,.026,.036,detail,.052);}
-  else if(a.lamp==='stack'){for(let k=0;k<3;k++)diskOnTop(node,lens,S,x,z-.18+k*.16,.075,.062,detail,.052);}
-  else if(a.lamp==='teardrop'||a.lamp==='cayman'){diskOnTop(node,lens,S,x,z-.035,.078,.115,detail,.052);diskOnTop(node,lens,S,x-side*.035,z+.16,.038,.047,detail,.052);}
-  else topLine(node,lens,S,[[x-hx*.55,z-.15],[x-hx*.6,z+.15],[x+hx*.6,z+.15]],.006,detail,.054);
-  topPatch(node,m.optic,S,shape,detail,.064);
- }
- for(const side of [-1,1]){const x=side*d.width*.70,z=S.surfaceZ(x,-L)-.009,y=S.top(x,-L)-.08;if(a.style==='longtail')for(const dx of [-.075,.075])oval(p.rearBumper,red,[x+dx,y,S.surfaceZ(x+dx,-L)-.009],[.045,.045,.012]);else box(p.rearBumper,red,[x,y,z],[a.style==='gt'?.27:.20,.028,.018]);}
-}
 export function finishReferenceModel(model,type,c){
  const a=referenceProfiles[type];if(!a)return model;
  const u=model.userData,d=referenceDimensions(type),oldD=u.dimensions,paint=u.paint;
- u.dimensions=d;u.type=type;u.referenceEdition=3;u.referenceSource=a.source;u.surfaceEdition=4;
+ u.dimensions=d;u.type=type;u.referenceEdition=3;u.referenceSource=a.source;u.surfaceEdition=5;u.photoEdition=5;u.photoSource=a.photoSource;
  paint.roughness=.27;paint.metalness=.24;paint.color.setHex(c.color);paint.side=T.DoubleSide;u.baseColor.setHex(c.color);u.trim.color.setHex(c.accent);model.name=c.name;
  const mat=(name,color,roughness=.35,metalness=.15)=>new T.MeshStandardMaterial({name,color,roughness,metalness,side:T.DoubleSide});
  const m={dark:mat('Recessed ducts',0x06090b,.85),carbon:mat('Satin aero',0x141c21,.55,.3),alloy:mat('Lamp reflector',0xaab4bb,.24,.82),accent:mat('Reference livery',c.accent,.32,.3),white:mat('Livery pinstripe',0xece9de,.38),glass:mat('Smoked glazing',0x102531,.16,.48),lens:mat('Period lamp lenses',0xf4f3dc,.13),red:mat('Rear lamps',0x9b1519,.16)};
@@ -84,15 +66,16 @@ export function finishReferenceModel(model,type,c){
   if(a.fin)grid(p.engineCover,paint,24,2,(u,v)=>{const z=lerp(-L+.20,rr-.04,u);return[0,lerp(S.top(0,z)-.01,H-.01,v),z];});
   const [span,chord,wy]=a.wing,wz=-L+chord*.48+.015;
   for(const side of [-1,1]){
-   tube(p.rearWing,m.carbon,type==='gt4_cayman'?[[side*.48,S.top(side*.48,wz+.20)-.015,S.surfaceZ(side*.48,wz+.20)],[side*.48,wy+.07,wz+.25],[side*.48,wy+.08,wz-.03],[side*.48,wy-.01,wz-.06]]:[[side*.48,S.top(side*.48,wz+.17)-.015,S.surfaceZ(side*.48,wz+.17)],[side*.48,wy-.04,wz+.06]],.024,detail);
+   tube(p.rearWing,m.carbon,a.swan?[[side*.48,S.top(side*.48,wz+.20)-.015,S.surfaceZ(side*.48,wz+.20)],[side*.48,wy+.07,wz+.25],[side*.48,wy+.08,wz-.03],[side*.48,wy-.01,wz-.06]]:[[side*.48,S.top(side*.48,wz+.17)-.015,S.surfaceZ(side*.48,wz+.17)],[side*.48,wy-.04,wz+.06]],.024,detail);
    const key=side>0?'Left':'Right';panel(p['rearEndplate'+key],m.carbon,[[side*span/2,a.evo?.32:wy-.12,wz-chord*.50],[side*span/2,a.evo?.32:wy-.12,wz+chord*.51],[side*span/2,wy+.055,wz+chord*.51],[side*span/2,wy+.07,wz-chord*.50]]);
   }
   wing(p.rearWing,m.carbon,{span,chord,y:wy-.035,z:wz,angle:.025,sweep:.015,detail});
   if(a.evo){wing(p.rearFlap,m.carbon,{span:span*.97,chord:.21,y:wy+.012,z:wz-.16,angle:.02,detail});for(const side of [-1,1])panel(p['floor'+(side>0?'Left':'Right')],m.carbon,[[side*(W-.04),.14,-L+.1],[side*(W-.04),.14,L-.10],[side*(W-.04),.25,L-.18],[side*(W-.04),.25,-L+.2]]);}
   wing(p.frontWing,m.carbon,{span:W*1.94,chord:a.evo?.39:.20,y:.19,z:L-.11,angle:.008,sweep:.02,detail});
   buildFascias(p,a,d,S,m,paint,detail,type);
-  lenses(p,a,d,S,m,detail);
-  if(near){for(let k=-3;k<=3;k++)box(p.diffuser,m.carbon,[k*.20,.23,-L+.23],[.012,.15,.48],[.10,0,0]);box(p.engine,m.dark,[0,.47,-.95],[.65,.30,.68]);for(const side of [-1,1]){box(p['radiator'+(side>0?'Left':'Right')],m.alloy,[side*.60,.45,-.7],[.05,.25,.40]);for(const z of [d.front,d.rear])tube(p['suspension'+(z>0?'F':'R')+(side>0?'L':'R')],m.carbon,[[side*.28,.34,z-.18],[side*.76,.37,z],[side*.28,.34,z+.18]],.013,detail);part(p.exhaust,new T.CylinderGeometry(.037,.04,.15,12,1,true),m.alloy,[side*.30,.32,-L+.055],[1,1,1],[Math.PI/2,0,0]);}}
+  buildPhotoLights(p,a,d,S,m,detail);
+  buildPhotoBodyDetails(p,a,d,S,m,paint,detail);
+  if(near){for(let k=-3;k<=3;k++)box(p.diffuser,m.dark,[k*.20,.23,-L+.23],[.012,.15,.48],[.10,0,0]);box(p.engine,m.dark,[0,.47,-.95],[.65,.30,.68]);for(const side of [-1,1]){box(p['radiator'+(side>0?'Left':'Right')],m.alloy,[side*.60,.45,-.7],[.05,.25,.40]);for(const z of [d.front,d.rear])tube(p['suspension'+(z>0?'F':'R')+(side>0?'L':'R')],m.carbon,[[side*.28,.34,z-.18],[side*.76,.37,z],[side*.28,.34,z+.18]],.013,detail);part(p.exhaust,new T.CylinderGeometry(.037,.04,.15,12,1,true),m.alloy,[side*.30,.32,-L+.055],[1,1,1],[Math.PI/2,0,0]);}}
   // Variant-specific paint geometry stays on its owning body panel.
   if(type==='mazda787b'){
    for(const side of [-1,1]){
@@ -106,7 +89,8 @@ export function finishReferenceModel(model,type,c){
   else if(type==='toyotagtone')topPatch(p.hood,m.white,S,[[-.51,L-.03],[.51,L-.03],[.39,L-.64],[-.39,L-.64]],detail);
   else if(type==='nissanr92cp'){topPatch(p.hood,m.white,S,[[-.48,bf+.02],[.48,bf+.02],[.48,L-.44],[-.48,L-.44]],detail);const nr=mat('Nissan roof red',0xb82826,.35);for(const child of p.roof.children)if(child.isMesh&&child.material===paint)child.material=nr;for(const side of [-1,1])topPatch(p['fenderF'+(side>0?'L':'R')],nr,S,[[side*.59,d.front-.10],[side*.88,d.front-.10],[side*.88,d.front+.10],[side*.59,d.front+.10]],detail);}
   else if(type==='porsche962'){topPatch(p.hood,m.accent,S,[[-.5,bf+.03],[.5,bf+.03],[.5,L-.4],[-.5,L-.4]],detail);for(const side of [-1,1])topLine(p.hood,m.white,S,[[side*.49,bf+.03],[side*.49,L-.4]],.012,detail);}
-  else topPatch(p.hood,m.accent,S,[[-.08,bf+.04],[.08,bf+.04],[.08,L-.03],[-.08,L-.03]],detail);
+  else if(!a.livery)topPatch(p.hood,m.accent,S,[[-.08,bf+.04],[.08,bf+.04],[.08,L-.03],[-.08,L-.03]],detail);
+  buildPhotoLivery(p,a,d,S,m,detail);
   for(const node of Object.values(p))if(!node.userData.spin&&!/^brake/.test(node.userData.partKey||''))bake(node);
   g.traverse(o=>{if(o.material===m.glass)o.castShadow=false;});
  }

@@ -2,7 +2,7 @@ name: Verify and deploy APEX Endurance
 
 on:
   push:
-    branches: [main, codex/endurance-e2, codex/reference-models, codex/motorworks-e4]
+    branches: [main, codex/endurance-e2, codex/reference-models, codex/motorworks-e4, codex/photo-reference-e5]
   workflow_dispatch:
 
 permissions:

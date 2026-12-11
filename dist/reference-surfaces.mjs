@@ -27,15 +27,17 @@ export function wall(node,material,points,map,depth,detail){const center=points.
 function sampled(points,z){for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1];if(z<=b[0])return lerp(a[1],b[1],smooth((z-a[0])/(b[0]-a[0])));}return points.at(-1)[1];}
 export function shellShape(a,d){
  const L=d.length/2,W=d.width,proto=a.style==='lmp',gt=['gt','longtail'].includes(a.style),edge=.88;
- const width=memo(z=>W*(1-(proto?.16:gt?.07:.018)*Math.exp(-(((z-.04)/.88)**2))-(z>0?(gt?.16:proto?.09:.045):gt?.10:.025)*(Math.abs(z)/L)**6));
- const surfaceZ=(x,z)=>z-(gt?.17:.095)*(Math.abs(x)/width(z))**2.6*smooth((z/L-.64)/.36)+(gt?.13:.065)*(Math.abs(x)/width(z))**2.6*smooth((-z/L-.68)/.32);
+ const contour=a.contour?.map(row=>[row[0]*L,...row.slice(1)]);
+ const sampleColumn=(z,col)=>sampled(contour.map(row=>[row[0],row[col]]),z);
+ const width=memo(z=>W*(contour?sampleColumn(z,1):1-(a.waist??(proto?.16:gt?.07:.018))*Math.exp(-(((z-.04)/.88)**2))-(z>0?(gt?.16:proto?.09:.045):gt?.10:.025)*(Math.abs(z)/L)**6));
+ const surfaceZ=(x,z)=>z-(a.noseRound??(gt?.17:.095))*(Math.abs(x)/width(z))**2.6*smooth((z/L-.64)/.36)+(gt?.13:.065)*(Math.abs(x)/width(z))**2.6*smooth((-z/L-.68)/.32);
  const archAt=(z,w,r)=>{const c=r+.045,dist=Math.abs(z-w),join=c*.92,end=c+.075,base=.185;if(dist<=join)return r+.01+Math.sqrt(Math.max(0,c*c-dist*dist));if(dist>=end)return base;const t=(dist-join)/(end-join),h=r+.01+Math.sqrt(c*c-join*join),slope=-join/Math.sqrt(c*c-join*join);return Math.max(base,(2*t**3-3*t*t+1)*h+(t**3-2*t*t+t)*(end-join)*slope+(-2*t**3+3*t*t)*base);};
  const tyreRoof=memo(z=>Math.max(.185,archAt(z,d.front,a.radii?.[0]??.36),archAt(z,d.rear,a.radii?.[1]??.36)));
  const opening=memo(z=>a.coveredRear?Math.max(.185,archAt(z,d.front,a.radii?.[0]??.36)):tyreRoof(z));
  const stations=[[-L,a.deck-.09],[-L+.35,a.deck],[a.roof[5],a.roof[3]-.045],[a.roof[4],a.roof[3]-.045],[d.front,a.nose+.13],[L-.23,a.nose],[L,a.nose-.025]];
- const center=memo(z=>sampled(stations,z));
- const top=(x,z)=>{const w=width(z),t=clamp(Math.abs(x)/(w*edge),0,1),c=center(z),arch=opening(z),shoulder=Math.max(a.shoulder-(z>0?.21:.10)*(Math.abs(z)/L)**5,arch+.055),blend=smooth((t-.36)/.64);let y=lerp(c,shoulder,blend)+.024*Math.sin(t*Math.PI);
-  if(proto&&z>a.roof[4])y-=.15*Math.exp(-(((t-.50)/.16)**2))*smooth((z-a.roof[4])/.38);
+ const center=memo(z=>contour?sampleColumn(z,2):sampled(stations,z)),shoulderAt=memo(z=>contour?sampleColumn(z,3):a.shoulder-(z>0?.21:.10)*(Math.abs(z)/L)**5);
+ const top=(x,z)=>{const w=width(z),t=clamp(Math.abs(x)/(w*edge),0,1),c=center(z),arch=opening(z),shoulder=Math.max(shoulderAt(z),arch+.055),blend=smooth((t-.29)/.71);let y=lerp(c,shoulder,blend)+.018*Math.sin(t*Math.PI);
+  if((proto||a.style==='gtp')&&z>a.roof[4])y-=(proto?.18:.08)*Math.exp(-(((t-.52)/.17)**2))*smooth((z-a.roof[4])/.38);
   // Covered tyres need clearance across their complete tread, not just at the lip.
   const tyre=tyreRoof(z);
   return lerp(y,Math.max(y,tyre+.038),smooth((t-.58)/.28));};
@@ -46,7 +48,7 @@ export function bodyStrip(node,paint,a,d,S,side,z0,z1,detail,center=false,materi
  const N=Math.max(8,Math.ceil((z1-z0)*(detail===1?30:detail>=.5?15:7))),M=detail===1?16:8;
  const deck=grid(node,paint,N,M,(u,v)=>{const z=lerp(z0,z1,u),w=S.width(z)*S.edge,x=center?lerp(-.52,.52,v):side*lerp(.52,w,v);return[x,S.top(x,z),S.surfaceZ(x,z)];});
  if(center)return deck;
- const map=(u,v,depth=0)=>S.sidePoint(lerp(z0,z1,u),v,side,depth),intake=node.userData.partKey?.startsWith('panel')&&a.lamp!=='twin'&&materials,holes=intake?[rounded(a.lamp==='amg'?[[.72,.48],[.70,.70],[.94,.73],[.94,.49]]:[[.12,.27],[.13,.73],[.52,.78],[.46,.38]],.2,detail===1?4:2)]:[];
+ const map=(u,v,depth=0)=>S.sidePoint(lerp(z0,z1,u),v,side,depth),intake=node.userData.partKey?.startsWith('panel')&&materials&&a.intake?.length,holes=intake?[rounded(a.intake,.16,detail===1?4:2)]:[];
  if(holes.length){skin(node,paint,[[0,0],[1,0],[1,1],[0,1]],holes,map,detail);for(const hole of holes){wall(node,materials.carbon,hole,map,.065,detail);skin(node,materials.dark,hole,[],(u,v)=>map(u,v,.069),detail);loop(node,materials.carbon,hole,map,.0035,detail);}}
  else grid(node,paint,N,M,map);
  // Inner lip returns to the wheel tub, closing the paper-thin fender edge.
@@ -56,8 +58,9 @@ export function bodyStrip(node,paint,a,d,S,side,z0,z1,detail,center=false,materi
 }
 export function buildCanopy(p,a,d,S,m,paint,detail){
  const [rw,rf,rr,base,bf,br]=a.roof,H=d.height-(a.scoop?.055:.008),bw=rw+.17,segments=detail===1?24:12;
- const roof=(u,v)=>{const z=lerp(rr,rf,u),q=v*2-1;return[q*rw,H-.045+.018*Math.sin(u*Math.PI)+.027*(1-q*q),z];};
- const glass=(front,u,v)=>{const z0=front?bf:br,z1=front?rf:rr,q=u*2-1;return[q*lerp(bw,rw,v),lerp(base,H-.045,v)+.027*(1-q*q)*v*v+.012*Math.sin(v*Math.PI),lerp(z0,z1,v)+(front?1:-1)*.027*(1-q*q)*Math.sin(v*Math.PI)];};
+ const crown=a.canopyRound??.045,roofEdge=H-crown-.035;
+ const roof=(u,v)=>{const z=lerp(rr,rf,u),q=v*2-1,w=rw*(1-.055*Math.cos(u*Math.PI*2));return[q*w,roofEdge+crown*Math.sin(clamp(u,0,1)*Math.PI)+.035*(1-q*q),z];};
+ const glass=(front,u,v)=>{const z0=front?bf:br,z1=front?rf:rr,q=u*2-1,t=clamp(v,0,1),curve=front?(a.glassCurve??.82):(a.rearCurve??.86),rise=Math.sin(Math.pow(t,curve)*Math.PI/2),width=lerp(bw,rw*.945,rise),wrap=(front?1:-1)*.13*(1-q*q)*(1-t);return[q*width,lerp(base,roofEdge,rise)+.035*(1-q*q)*t,lerp(z0,z1,v)+wrap];};
  grid(p.roof,paint,segments,12,roof);
  for(const front of [true,false]){const node=front?p.windscreen:p.rearWindow,map=(u,v)=>glass(front,u,v);grid(node,m.glass,segments,12,map);loop(node,m.carbon,[[0,0],[1,0],[1,1],[0,1]],map,.008,detail);
   for(const side of [-1,1])tube(p.roof,paint,Array.from({length:17},(_,i)=>glass(front,side>0?1:0,i/16)),.020,detail*.6);
@@ -70,15 +73,40 @@ export function buildCanopy(p,a,d,S,m,paint,detail){
  }
  return{H,rw,rf,rr,base,bf,br};
 }
+export function fasciaMap(S,end){const z=end*S.L,edge=S.sidePoint(z,1,1),corner=z-edge[2];return(q,v,depth=0)=>{const side=S.sidePoint(z,v,1),x=q*side[0],rise=S.top(x,z)-edge[1],y=side[1]+rise*smooth((v-.55)/.45),bulge=.025*Math.sin(v*Math.PI)*(1-q*q);return[x,y,z-corner*Math.abs(q)**2.6+end*(bulge-depth)];};}
+function fasciaHoles(a,end){
+ const k=a.face;
+ if(end<0){
+  if(a.style==='gt'){
+   const lower=[[-.76,.04],[-.58,.36],[.58,.36],[.76,.04]],upper=k==='mustang'?[[-.91,.59],[-.91,.89],[.91,.89],[.91,.59]]:k==='911'?[[-.73,.51],[-.66,.69],[.66,.69],[.73,.51]]:k==='m4'?[[-.60,.46],[-.59,.63],[.59,.63],[.60,.46]]:[[-.82,.46],[-.77,.72],[.77,.72],[.82,.46]];
+   return [lower,upper].map(p=>rounded(p,.10));
+  }
+  if(['groupc','gtp','longtail'].includes(a.style))return [rounded([[-.82,.07],[-.76,.66],[.76,.66],[.82,.07]],.08)];
+  return [rounded([[-.84,.05],[-.77,.62],[-.40,.68],[0,.48],[.40,.68],[.77,.62],[.84,.05]],.10)];
+ }
+ const symmetric=shape=>[-1,1].map(s=>shape.map(([x,y])=>[s*x,y]));
+ let h;
+ if(k==='m4')h=[...symmetric([[.055,.13],[.29,.12],[.38,.84],[.29,.95],[.055,.93]]),...symmetric([[.58,.15],[.89,.17],[.86,.52],[.61,.51]])];
+ else if(k==='mhybrid')h=symmetric([[.025,.17],[.54,.19],[.63,.70],[.51,.89],[.025,.83]]);
+ else if(k==='amg')h=[[[-.66,.22],[-.61,.73],[-.37,.94],[.37,.94],[.61,.73],[.66,.22]],...symmetric([[.73,.12],[.91,.15],[.88,.39],[.71,.40]])];
+ else if(k==='vantage')h=[[[-.83,.57],[-.57,.12],[.57,.12],[.83,.57],[.42,.85],[-.42,.85]]];
+ else if(k==='r8')h=[[[-.60,.62],[-.43,.12],[.43,.12],[.60,.62],[.42,.81],[-.42,.81]],...symmetric([[.68,.12],[.91,.14],[.90,.58],[.66,.58]])];
+ else if(k==='mustang')h=[[[-.62,.76],[-.56,.52],[.56,.52],[.62,.76]],[[-.56,.09],[-.48,.36],[.48,.36],[.56,.09]],...symmetric([[.70,.12],[.91,.12],[.90,.40],[.70,.38]])];
+ else if(k==='huracan')h=[[[-.50,.09],[-.34,.45],[.34,.45],[.50,.09]],...symmetric([[.55,.13],[.91,.17],[.79,.65],[.46,.57]])];
+ else if(k==='720')h=[[[-.77,.08],[-.70,.56],[.70,.56],[.77,.08]]];
+ else if(['prototype','cadillac','499p','oreca','r18','919','919evo','gtone'].includes(k))h=symmetric([[.37,.10],[.87,.12],[.84,.71],[.50,.70]]);
+ else if(k==='clr')h=[[[-.39,.55],[-.33,.86],[.33,.86],[.39,.55]],[[-.66,.09],[-.58,.34],[.58,.34],[.66,.09]]];
+ else if(['787b','962','r92'].includes(k))h=[[[-.49,.08],[-.46,.42],[.46,.42],[.49,.08]],...symmetric([[.67,.08],[.92,.09],[.91,.37],[.67,.37]])];
+ else if(k==='c9')h=[[[-.60,.08],[-.49,.59],[.49,.59],[.60,.08]]];
+ else if(k==='xjr9')h=[[[-.66,.10],[-.62,.41],[.62,.41],[.66,.10]]];
+ else h=[[[-.49,.12],[-.44,.62],[.44,.62],[.49,.12]],...symmetric([[.64,.14],[.90,.17],[.86,.57],[.62,.55]])];
+ return h.map(points=>rounded(points,['huracan','m4','mustang','mhybrid'].includes(k)?.08:.18));
+}
 export function buildFascias(p,a,d,S,m,paint,detail,type){
- for(const end of [-1,1]){const node=end>0?p.frontBumper:p.rearBumper,z=end*S.L,edge=S.sidePoint(z,1,1),corner=z-edge[2];
-  const map=(q,v,depth=0)=>{const side=S.sidePoint(z,v,1),x=q*side[0],rise=S.top(x,z)-edge[1],y=side[1]+rise*smooth((v-.55)/.45),bulge=.025*Math.sin(v*Math.PI)*(1-q*q);return[x,y,z-corner*Math.abs(q)**2.6+end*(bulge-depth)];};
-  const wide=type==='gt4_amg'?.66:type==='toyotagtone'?.24:.46;
-  const holes=end>0?[rounded([[-wide,.18],[-wide*.93,.55],[wide*.93,.55],[wide,.18]],.16)]:[rounded([[-.66,.10],[-.64,.42],[.64,.42],[.66,.10]],.12)];
-  if(end>0)for(const side of [-1,1])holes.push(rounded([[side*.69,.19],[side*.65,.52],[side*.86,.56],[side*.89,.20]],.16));
+ for(const end of [-1,1]){const node=end>0?p.frontBumper:p.rearBumper,map=fasciaMap(S,end),holes=fasciaHoles(a,end);
   skin(node,paint,[[-1,0],[1,0],[1,1],[-1,1]],holes,map,detail);
   for(const h of holes){wall(node,m.carbon,h,map,.075,detail);skin(node,m.dark,h,[],(q,v)=>map(q,v,.077),detail);loop(node,m.carbon,h,map,.003,detail);
-   if(detail===1){const min=Math.min(...h.map(p=>p[0])),max=Math.max(...h.map(p=>p[0])),lo=Math.min(...h.map(p=>p[1])),hi=Math.max(...h.map(p=>p[1]));for(let q=min+.05;q<max-.04;q+=type==='gt4_amg'?.07:.11)tube(node,m.alloy,[map(q,lo+.045,.028),map(q,hi-.045,.028)],type==='gt4_amg'?.005:.0018,.25);}
+   if(detail===1&&end>0){const min=Math.min(...h.map(p=>p[0])),max=Math.max(...h.map(p=>p[0])),lo=Math.min(...h.map(p=>p[1])),hi=Math.max(...h.map(p=>p[1]));if(a.face==='amg')for(let q=min+.06;q<max-.05;q+=.075)tube(node,m.alloy,[map(q,lo+.06,.028),map(q,hi-.12,.028)],.004,.25);else for(let v=lo+.08;v<hi-.05;v+=.13)tube(node,m.carbon,[map(min+.07,v,.042),map(max-.07,v,.042)],.003,.25);}
   }
  }
 }

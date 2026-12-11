@@ -40,9 +40,10 @@ test('all catalog cars have complete profiles shared by sound, instruments and d
 
 test('reference rebuilt models use their own proportions and aligned wheel pivots',async()=>{
  const {referenceProfiles}=await import('../dist/reference-data.mjs');
+ assert.equal(Object.keys(referenceProfiles).length,29,'all catalog models receive the photo rebuild');
  for(const [type,a] of Object.entries(referenceProfiles)){
   const m=makeCar(type,vehicleSpecs[type].color,1),u=m.userData;
-  assert.equal(u.type,type);assert.equal(u.referenceEdition,3);assert.equal(u.dimensions.length,a.size[0]);
+  assert.equal(u.type,type);assert.equal(u.referenceEdition,3);assert.equal(u.photoEdition,5);assert.equal(u.dimensions.length,a.size[0]);
   assert.ok(Math.abs(u.dimensions.front-u.dimensions.rear-a.size[3])<1e-8,type);
   for(const {object:g} of m.levels)for(const w of Object.values(g.userData.parts).filter(w=>w.userData.spin)){
    const axle=w.userData.front?0:1;assert.ok(Math.abs(Math.abs(w.position.x)*2-a.track[axle])<1e-8,type+' track');

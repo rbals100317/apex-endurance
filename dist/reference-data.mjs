@@ -1,6 +1,7 @@
 // Metres. Published envelope dimensions where cited; surface stations and
 // axle offsets are authored photo interpretations, not manufacturer CAD.
 // Width excludes mirrors. See MODEL_REFERENCES.md for variant/evidence notes.
+import {photoProfiles} from './photo-profiles.mjs';
 const mazda='https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/';
 const porsche='https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-top-5-series-technical-check-16834.html';
 export const referenceProfiles={
@@ -20,4 +21,5 @@ export const referenceProfiles={
  gt4_cayman:{size:[4.456,1.817,1.267,2.484],track:[1.55,1.54],offset:.04,roof:[.48,.18,-.65,.80,.95,-1.30],nose:.55,deck:.73,shoulder:.76,lamp:'cayman',style:'gt',wing:[1.66,.32,1.18],source:'https://newsroom.porsche.com/en_US/2021/products/porsche-718-cayman-gt4-rs-clubsport-la-auto-show-26470.html'},
  gt4_amg:{size:[4.619,1.996,1.284,2.63],track:[1.64,1.61],offset:.04,roof:[.49,-.14,-.92,.82,.64,-1.49],nose:.62,deck:.76,shoulder:.79,lamp:'amg',style:'gt',wing:[1.73,.33,1.19],source:'https://www.mercedes-amg.com/en/mercedes-amg-gt4'}
 };
+for(const [type,photo] of Object.entries(photoProfiles))referenceProfiles[type]={...referenceProfiles[type],...photo,photoSource:'APEX_Endurance_1015.zip',source:referenceProfiles[type]?.source||'User-supplied multi-angle photo collection'};
 export function referenceDimensions(type){const p=referenceProfiles[type];if(!p)return null;const [length,width,height,wheelbase]=p.size;return {length,width:width/2,height,front:wheelbase/2+p.offset,rear:-wheelbase/2+p.offset,radius:.36};}

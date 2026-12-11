@@ -1,0 +1,1372 @@
+{
+  "archive": "APEX_Endurance_1015.zip",
+  "imageCount": 1015,
+  "archiveSha256": "a892577f71357c332ad6ccfe3bf29a0bf92d0211e644ff819c3f7618f760ea51",
+  "note": "Reference-only photos. No photo pixels are distributed with the game. These selected views were visually reviewed; variant and identity checks take precedence over folder labels.",
+  "cars": [
+    {
+      "type": "wec_ferrari",
+      "name": "Ferrari 499P",
+      "reviewedViews": [
+        {
+          "file": "01 Hypercar/01 Ferrari 499P/Ferrari_499P_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:FERRARI_499P_RETROMOBILE_2024_(53589756979).jpg",
+          "credit": "ERIC SALARD from Le Chateau d'Oleron, FRANCE",
+          "license": "CC BY-SA 2.0",
+          "sha256": "6476de53538325cac3aef39b56a450268795f3374c33730de0a35d7746747623"
+        },
+        {
+          "file": "01 Hypercar/01 Ferrari 499P/Ferrari_499P_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_Ferrari_AF_Corse_Ferrari_499P_No.51_(DSC02197).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "90dc81355ff4c08eba55729daada514ce7589605a417b55e5ae54b4c23d928fd"
+        },
+        {
+          "file": "01 Hypercar/01 Ferrari 499P/Ferrari_499P_18_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Ferrari_499P_Hybrid_-_Alessandro_Pier_Guidi,_James_Calado_%26_Antonio_Giovinazzi_enters_Tertre_Rouge_at_the_2023_Le_Mans_(53470244004).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "9d5619e7c25634fbcb5771f675a4fb53210952e1f58a6ad1d211d728e5b2ec8f"
+        },
+        {
+          "file": "01 Hypercar/01 Ferrari 499P/Ferrari_499P_24_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24_Heures_du_Mans_2026_Hypercar_No._51_Ferrari_499P_(back).jpg",
+          "credit": "T GOUREAU",
+          "license": "CC BY-SA 4.0",
+          "sha256": "53fa77d5f3b9b8cca76cf216efcb9bf6adeec472123508b52f6526444e59c310"
+        },
+        {
+          "file": "01 Hypercar/01 Ferrari 499P/Ferrari_499P_31_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2025_24_Hours_of_Le_Mans_(54917601055).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 4.0",
+          "sha256": "326fe9200aef937a3b1bad33b24907535ddfcfdca193b23d1635cc8161dae005"
+        },
+        {
+          "file": "01 Hypercar/01 Ferrari 499P/Ferrari_499P_32_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Nr._50_(6).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "8841f07e298b32e49747bdb19afc13e5e4fbda1babdf2cf513d1cef5567ddfd3"
+        }
+      ]
+    },
+    {
+      "type": "wec_toyota",
+      "name": "Toyota GR010 HYBRID",
+      "reviewedViews": [
+        {
+          "file": "01 Hypercar/02 Toyota GR010 HYBRID/Toyota_GR010_HYBRID_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_GR010_Hybrid_-8_in_the_pit_garage_at_the_2022_Le_Mans_(54279408406).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "e38797a98256ae2ed4154c3f83f370d9baa96cd591e3d8359e11b2dc03c0fac1"
+        },
+        {
+          "file": "01 Hypercar/02 Toyota GR010 HYBRID/Toyota_GR010_HYBRID_05_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54094633139).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 2.0",
+          "sha256": "d8edc5d7d5d62a2324bf03719f43044f0cc3f4ff23a12310c8c1e1dafe5a54ee"
+        },
+        {
+          "file": "01 Hypercar/02 Toyota GR010 HYBRID/Toyota_GR010_HYBRID_18_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:The_winning_Toyota_GR010_Hybrid_at_the_2022_Le_Mans_(54281609623).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "883eeba6903712fe791f25b36a07811a58ff9457bf45d831729aab214c27e188"
+        },
+        {
+          "file": "01 Hypercar/02 Toyota GR010 HYBRID/Toyota_GR010_HYBRID_24_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_GR010_Hybrid_-_Sebastien_Buemi,_Brendon_Hartley_%26_Ryo_Kirakawa_in_the_Esses_at_the_2022_Le_Mans_(53553965179).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "07f24f8ea0da6959f552bd741e1d2616dcf4ddaefeb20ef6ef60240f952ae9d9"
+        },
+        {
+          "file": "01 Hypercar/02 Toyota GR010 HYBRID/Toyota_GR010_HYBRID_31_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_GR010_Hybrid_-_Sebastien_Buemi,_Brendon_Hartley_%26_Ryo_Kirakawa_in_the_Esses_at_the_2022_Le_Mans_(53554074030).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "cf5b3ac4534e1817e5274d5512971028391624585502fa3c0dc6590ecf9ba17e"
+        },
+        {
+          "file": "01 Hypercar/02 Toyota GR010 HYBRID/Toyota_GR010_HYBRID_33_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Misc_(2).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "64a705bbf8ca996652694169ceb63e6a15efcf71c1cd8910c8a06f9d9eb81aa1"
+        }
+      ]
+    },
+    {
+      "type": "wec_porsche",
+      "name": "Porsche 963",
+      "reviewedViews": [
+        {
+          "file": "01 Hypercar/03 Porsche 963/Porsche_963_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Penske_963_WGI23.jpg",
+          "credit": "SmackJam",
+          "license": "CC BY-SA 4.0",
+          "sha256": "87818e2b97c9f34256567356cde84b9ff988e68ddd9564127bebf3bebfe796d0"
+        },
+        {
+          "file": "01 Hypercar/03 Porsche 963/Porsche_963_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_Porsche_Penske_Motorsport_Porsche_963_No.6_(DSC06324).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "ee9fc83550b0f43dddcd69e587d1ce51d5788d4f7c69c843e8674305dce13ab9"
+        },
+        {
+          "file": "01 Hypercar/03 Porsche 963/Porsche_963_19_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_963_Hybrid_-_Kevin_Estre,_Andre_Lotterer_%26_Laurens_Vanthoor_enters_Tertre_Rouge_at_the_2023_Le_Mans_(53470244984).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "7b96d78d9dd1e1df504c63019a7884ff1e285fdf3864ee441c4317557d233909"
+        },
+        {
+          "file": "01 Hypercar/03 Porsche 963/Porsche_963_28_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2025_24_Hours_of_Le_Mans_(54916434347).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 4.0",
+          "sha256": "ef666df32cfc6514d5279e05f04f04eb689215a469273237ae2e1f829b37d6eb"
+        },
+        {
+          "file": "01 Hypercar/03 Porsche 963/Porsche_963_30_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_963_Hybrid_-_Antonio_Felix_da_Costa,_Will_Stevens_%26_Yifei_Ye_chases_Oreca_07_out_of_Tertre_Rouge_at_the_2023_Le_Mans_(53470347050).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "2d8ba69b7ed6fe410d29616205959a91a9cfb543617c10b22adef791e88c645f"
+        },
+        {
+          "file": "01 Hypercar/03 Porsche 963/Porsche_963_32_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Nr._6_(3).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "e03401e52b546290a644f380f314b74cc0df2728f19948298192fff49f464c44"
+        }
+      ]
+    },
+    {
+      "type": "wec_bmw",
+      "name": "BMW M Hybrid V8",
+      "reviewedViews": [
+        {
+          "file": "01 Hypercar/04 BMW M Hybrid V8/BMW_M_Hybrid_V8_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_IMSA_SportsCar_Weekend_(53107906531).jpg",
+          "credit": "MIDWST.BLUR",
+          "license": "CC BY 2.0",
+          "sha256": "bde76fb02de41ba81d95b316cf9ded2c5de357e7baaf1c6538620fec2fcfedfa"
+        },
+        {
+          "file": "01 Hypercar/04 BMW M Hybrid V8/BMW_M_Hybrid_V8_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54094762650).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 2.0",
+          "sha256": "78b542c331cc5f2bbe85938fd10de4560ff78b4df9580833dbf5a37a8f12b72c"
+        },
+        {
+          "file": "01 Hypercar/04 BMW M Hybrid V8/BMW_M_Hybrid_V8_17_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:15BMWMHYBRIDV8LEMANS2024.jpg",
+          "credit": "ACBE25",
+          "license": "CC BY-SA 4.0",
+          "sha256": "58ecc75e5f0b822856f36bb12b7c17c6e8134caabe51ada6ca6e3f6f86453348"
+        },
+        {
+          "file": "01 Hypercar/04 BMW M Hybrid V8/BMW_M_Hybrid_V8_26_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_M_Team_WRT_-_BMW_M_Hybrid_V8_-20_(53815726583).jpg",
+          "credit": "Kevin Decherf from France",
+          "license": "CC BY-SA 2.0",
+          "sha256": "5762e5dda0cb162978e82221079447b0e928382cdb3280275e7e5729e4a347a0"
+        },
+        {
+          "file": "01 Hypercar/04 BMW M Hybrid V8/BMW_M_Hybrid_V8_30_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-Retro-S_BMW_M-Hybrid-V8_rear.jpg",
+          "credit": "Wikisympathisant",
+          "license": "CC BY-SA 4.0",
+          "sha256": "89b50e5b4baae520c3dcef86829d1ee96f06eb5d8773468bdd0f498deab6d5a6"
+        },
+        {
+          "file": "01 Hypercar/04 BMW M Hybrid V8/BMW_M_Hybrid_V8_31_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24h_Le_Mans_2025_-_WGI_(31).jpg",
+          "credit": "WikiGenesis",
+          "license": "CC BY-SA 4.0",
+          "sha256": "f9dae31068f2c76b2f5aed2bc87b9805b081aecaa97d5f97d24941c8d822125a"
+        }
+      ]
+    },
+    {
+      "type": "wec_cadillac",
+      "name": "Cadillac V-Series.R",
+      "reviewedViews": [
+        {
+          "file": "01 Hypercar/05 Cadillac V-Series.R/Cadillac_V-Series.R_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cadillac_V-Series.R-Hybrid_-_Luis_Felipe_Derani,_Alexander_Sims_%26_Jack_Aitken_in_Ford_Chicane_at_the_2023_Le_Mans_(53429342055).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "6405726ec59b99aa65e5f3310de6180c3ea1336e5f3cf8b3812f8952185005cd"
+        },
+        {
+          "file": "01 Hypercar/05 Cadillac V-Series.R/Cadillac_V-Series.R_05_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_6_Hours_of_Spa-Francorchamps_Cadillac_Racing_Cadillac_V-Series.R_No.3_(DSC07010).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "cff92125644096f03e098ffc0638112d4347758eb4cadaf504cfbc0fdcd6e4c2"
+        },
+        {
+          "file": "01 Hypercar/05 Cadillac V-Series.R/Cadillac_V-Series.R_15_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cadillac_Racing_-_Cadillac_V-Series.R_-3_(53815830704).jpg",
+          "credit": "Kevin Decherf from France",
+          "license": "CC BY-SA 2.0",
+          "sha256": "21ed070b25b3fcbee26a5c3ab503ecdfe94fe1820861cb25f3e4bb89ab2063d1"
+        },
+        {
+          "file": "01 Hypercar/05 Cadillac V-Series.R/Cadillac_V-Series.R_25_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_6_Hours_of_Spa-Francorchamps_Cadillac_Racing_Cadillac_V-Series.R_No.2_(DSC07875).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "8b6665e0f6582546223f0703ea3dac9a5b054ccede61910be57b1372d9e1857c"
+        },
+        {
+          "file": "01 Hypercar/05 Cadillac V-Series.R/Cadillac_V-Series.R_33_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Nr._12_(3).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "844507074557e66d1421a7904687f02b8d98efdbaaa9c0fe2b70413ef9c7939b"
+        },
+        {
+          "file": "01 Hypercar/05 Cadillac V-Series.R/Cadillac_V-Series.R_35_detail.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_24_Hours_of_Le_Mans_(53272109884).jpg",
+          "credit": "mickael LE ROUZIC",
+          "license": "CC BY 2.0",
+          "sha256": "90ad731c92914458028a631763e8297f458407b2a79e338550d909439d65726b"
+        }
+      ]
+    },
+    {
+      "type": "oreca07",
+      "name": "Oreca 07 Gibson",
+      "reviewedViews": [
+        {
+          "file": "02 LMP2/06 Oreca 07 Gibson/Oreca_07_Gibson_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_6_Hours_of_Spa-Francorchamps_United_Autosports_Oreca_07_-_Gibson_No.23_(DSC09318).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "564916580c14155a04ceebf3a807a6bf31e53b13eeaeb806c99f7bc7d666631a"
+        },
+        {
+          "file": "02 LMP2/06 Oreca 07 Gibson/Oreca_07_Gibson_03_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24_Heures_du_Mans_2026_LMP2_No._28_Oreca_07-Gibson_IDEC_SPORT.jpg",
+          "credit": "T GOUREAU",
+          "license": "CC BY-SA 4.0",
+          "sha256": "854f63ccbbb2a7cd66f86cea3537e9450892a8c99ca281deb01bb402ede00205"
+        },
+        {
+          "file": "02 LMP2/06 Oreca 07 Gibson/Oreca_07_Gibson_17_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jackie_Chan_DC_Racing%27s_Oreca_07_Gibson_Driven_by_Ho-Pin_Tung,_Thomas_Laurent_and_Oliver_Jarvis_(36163716616).jpg",
+          "credit": "David Merrett from Daventry, England",
+          "license": "CC BY 2.0",
+          "sha256": "6e0080e93a1567bf1965aa7a984d645c2e87ebe1d81799075635afa1d0e21635"
+        },
+        {
+          "file": "02 LMP2/06 Oreca 07 Gibson/Oreca_07_Gibson_26_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_6_Hours_of_Spa-Francorchamps_Team_WRT_Oreca_07_-_Gibson_No.41_(DSC03392).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "54bc0329d989250f8dc1eabe0cdf3e57891be9879e786911d17fa9c0f11dd8b9"
+        },
+        {
+          "file": "02 LMP2/06 Oreca 07 Gibson/Oreca_07_Gibson_31_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_6_Hours_of_Spa-Francorchamps_United_Autosports_Oreca_07_-_Gibson_No.22_(DSC08168).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "1db85cd57f81f3a3056ae336edf5b45d22ac404ec05da1b9830f4fa9b254eec3"
+        },
+        {
+          "file": "02 LMP2/06 Oreca 07 Gibson/Oreca_07_Gibson_35_detail.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Oreca_07_No.99_JDC-Miller_Motorsports_2018_12_Hours_of_Sebring.jpg",
+          "credit": "Patrick Smith from Camby, USA",
+          "license": "CC BY 2.0",
+          "sha256": "f6d6becdfd13f2c5b143e7596fa098884da692a868e7c6c9ef59c661875be2d8"
+        }
+      ]
+    },
+    {
+      "type": "gt3",
+      "name": "Porsche 911 GT3 R",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/07 Porsche 911 GT3 R/Porsche_911_GT3_R_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2025-04-27_Motorsport,_DTM,_Oschersleben_STP_3413.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "32d040300bf18992ac95dc7a3275e9d64b620ad6407af3a32a2d6bf477dc379d"
+        },
+        {
+          "file": "03 GT3/07 Porsche 911 GT3 R/Porsche_911_GT3_R_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2025-04-26_Motorsport,_DTM,_Oschersleben_STP_3076.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "e0fb0ca250afb776c55aac893217d6395d8a419d544f77d4227909103df53082"
+        },
+        {
+          "file": "03 GT3/07 Porsche 911 GT3 R/Porsche_911_GT3_R_16_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54094554258).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 2.0",
+          "sha256": "6be6ea0bdf6cdfa1d2897e9cab6d8015a81282349eee8067abd728a019fea2b1"
+        },
+        {
+          "file": "03 GT3/07 Porsche 911 GT3 R/Porsche_911_GT3_R_27_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54094550563).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 2.0",
+          "sha256": "fa2f600ed605abbc55c5459c93c4d20553607968a281bdd03784450c0fea7175"
+        },
+        {
+          "file": "03 GT3/07 Porsche 911 GT3 R/Porsche_911_GT3_R_31_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54093433512).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 2.0",
+          "sha256": "741f6b881441c17cc6ccb98ca1165d805f2fa98a37904cb62a27714ac0a72d59"
+        },
+        {
+          "file": "03 GT3/07 Porsche 911 GT3 R/Porsche_911_GT3_R_33_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Nr._85_(2).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "1fe438acc738bc7e2350b72550f96f463427e410fa3d67cefe3b36b2f2e982bd"
+        }
+      ]
+    },
+    {
+      "type": "gt3_ferrari",
+      "name": "Ferrari 296 GT3",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/08 Ferrari 296 GT3/Ferrari_296_GT3_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-07-07_Motorsport,_DTM,_Norisring_N%C3%BCrnberg_2024_STP_0342.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "6d38504a9fa22b0e3faf002d5b9db5bcd11fd4e40e1c8f2eb9e7a335ba8582c8"
+        },
+        {
+          "file": "03 GT3/08 Ferrari 296 GT3/Ferrari_296_GT3_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_Vista_AF_Corse_Ferrari_296_GT3_No.55_(DSC04459).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "e8424688aaec523d0bd57819beb1f0c08bafb377b8718a1a395957e935acd107"
+        },
+        {
+          "file": "03 GT3/08 Ferrari 296 GT3/Ferrari_296_GT3_16_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:International_GT_Open_2023_Spielberg_Nr._25_(1).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "86bf04674ffa80aedf097843d0347214fc7b8b5f89d57fb79d75e49cf2b6e519"
+        },
+        {
+          "file": "03 GT3/08 Ferrari 296 GT3/Ferrari_296_GT3_25_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54094758585).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 2.0",
+          "sha256": "68beeb82158f672584a9b0bb640f14d5d43b892299d691ea199d1a8686600b87"
+        },
+        {
+          "file": "03 GT3/08 Ferrari 296 GT3/Ferrari_296_GT3_30_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:No.6_UNI-ROBO_BLUEGRASS_FERRARI_after_2024_Suzuka_GT_3_Hours_Race_(1).jpg",
+          "credit": "Tokumeigakarinoaoshima",
+          "license": "CC BY-SA 4.0",
+          "sha256": "c6376843b4e31ee54f3f2e292d3accaafbd79372e8e6889bb11361074390e6ed"
+        },
+        {
+          "file": "03 GT3/08 Ferrari 296 GT3/Ferrari_296_GT3_32_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Nr._21.jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "f9642f94c742c8f099e6f243e4dee04fe8887debfffc6888617352a8f8eeb778"
+        }
+      ]
+    },
+    {
+      "type": "gt3_amg",
+      "name": "Mercedes-AMG GT3",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/09 Mercedes-AMG GT3/Mercedes-AMG_GT3_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Gilbert_Korthoff_Motorsports%27s_Mercedes-AMG_GT3_Evo_at_the_2021_Road_Race_Show_Case.jpg",
+          "credit": "Arturo Hurtado",
+          "license": "CC BY 2.0",
+          "sha256": "09dca7d4b0e83cc1317f8fa922f88bedeea291018b86895640b00129fd848220"
+        },
+        {
+          "file": "03 GT3/09 Mercedes-AMG GT3/Mercedes-AMG_GT3_05_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2026-07-03_Motorsport,_DTM,_Norisring_N%C3%BCrnberg_2026_STP_0104.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "61c9d73e2c57aeeb8183e7beae097c3925e5fed0f2e8254ac155f0cc246e9028"
+        },
+        {
+          "file": "03 GT3/09 Mercedes-AMG GT3/Mercedes-AMG_GT3_20_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:International_GT_Open_2022_Spielberg_Nr._33_(3).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "9f85b1a68f59268315dfb4ff52785d920c56c2cccb0c72a4566469602b68b0b1"
+        },
+        {
+          "file": "03 GT3/09 Mercedes-AMG GT3/Mercedes-AMG_GT3_25_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:No.50_Arnage_AMG_GT3_after_2019_Suzuka_300km_(2).jpg",
+          "credit": "Tokumeigakarinoaoshima",
+          "license": "CC BY-SA 4.0",
+          "sha256": "339d4a83488c5ed4b40dcc5a36508d468a951a02147c686418341bb11f4c83a9"
+        },
+        {
+          "file": "03 GT3/09 Mercedes-AMG GT3/Mercedes-AMG_GT3_30_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:LEON_PYRAMID_AMG_2025_(rear_view)_at_Osaka_Auto_Messe_2026.jpg",
+          "credit": "Aos.1905",
+          "license": "CC BY-SA 4.0",
+          "sha256": "7624c30d6bd78ad598c564411f2513d02e6eea4881b9811e6034a586e39b8d26"
+        },
+        {
+          "file": "03 GT3/09 Mercedes-AMG GT3/Mercedes-AMG_GT3_33_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Nr._63.jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "051a1c2d5e8759f8a640710f2172988cf8d6bfb3bda8f24eeaeeb888afdb6d1c"
+        }
+      ]
+    },
+    {
+      "type": "gt3_aston",
+      "name": "Aston Martin Vantage GT3",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/10 Aston Martin Vantage GT3/Aston_Martin_Vantage_GT3_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:No.9_PACIFIC_NAC_D%27station_Vantage_GT3_at_2020_FUJIMAKI_GROUP_SUZUKA_300km_(137).jpg",
+          "credit": "Tokumeigakarinoaoshima",
+          "license": "CC BY-SA 4.0",
+          "sha256": "9a971ce94d5de02bdcd573fe281916455d23fbcdcfb2e1ee4f3387c22e1ced19"
+        },
+        {
+          "file": "03 GT3/10 Aston Martin Vantage GT3/Aston_Martin_Vantage_GT3_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2026_6_Hours_of_Spa-Francorchamps_Heart_of_Racing_Team_Aston_Martin_Vantage_AMR_LMGT3_No.23_(DSC2721).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "7ecec48edbefdc4918abe71865d6573942eed02f9567a4599a7b63e4cffb21d8"
+        },
+        {
+          "file": "03 GT3/10 Aston Martin Vantage GT3/Aston_Martin_Vantage_GT3_16_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2025-04-25_Motorsport,_DTM,_Oschersleben_STP_2739.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "f7065ed31710c628e2e3ed5f90230c90ec87976bb6db2e3979b66ea38a7c42cf"
+        },
+        {
+          "file": "03 GT3/10 Aston Martin Vantage GT3/Aston_Martin_Vantage_GT3_24_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54094303866).jpg",
+          "credit": "Mickael Le rouzic",
+          "license": "CC BY 2.0",
+          "sha256": "b0f0d966563ed5a2d69916b5e98b5c0538690ba28908191ac3dd5902c7bf2612"
+        },
+        {
+          "file": "03 GT3/10 Aston Martin Vantage GT3/Aston_Martin_Vantage_GT3_31_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:No.9_PACIFIC_NAC_D%27station_Vantage_GT3_at_2020_FUJIMAKI_GROUP_SUZUKA_300km_(66).jpg",
+          "credit": "Tokumeigakarinoaoshima",
+          "license": "CC BY-SA 4.0",
+          "sha256": "61ad07a4291c3f1f7d48120cd14638b97e131bb8b7209e9fd7e3a495796c3639"
+        },
+        {
+          "file": "03 GT3/10 Aston Martin Vantage GT3/Aston_Martin_Vantage_GT3_34_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24H_Le_Mans_2025_Nr._27.jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "d4c054b19cc6fe8ffae1cbe61c3d04a2fb38a97ca584bc5025d1cc1358276ee2"
+        }
+      ]
+    },
+    {
+      "type": "gt3_mclaren",
+      "name": "McLaren 720S GT3 Evo",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/11 McLaren 720S GT3 Evo/McLaren_720S_GT3_Evo_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-10-18_Motorsport,_DTM,_Finale_Hockenheimring_2024_STP_7265.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "474a172eb013f0b1bb68f1ce2717864d0506d25c4ba8ec63120db2ef0eb774ec"
+        },
+        {
+          "file": "03 GT3/11 McLaren 720S GT3 Evo/McLaren_720S_GT3_Evo_05_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_United_Autosports_McLaren_720S_GT3_Evo_No.95_(DSC03006).jpg",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "sha256": "1747203f5a38c3bd7fb2f0cc12388000203166fa9edb523dc094198503c02e6c"
+        },
+        {
+          "file": "03 GT3/11 McLaren 720S GT3 Evo/McLaren_720S_GT3_Evo_21_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:GT_World_Challenge_Europe_2024_N%C3%BCrburg_Nr._158_Kj%C3%A6rgaard,_Salkeld,_Sansom_(1).jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "306b5afe91fd612a48aa2c196864f7bf7332158256c7ca864c3bad44c9889085"
+        },
+        {
+          "file": "03 GT3/11 McLaren 720S GT3 Evo/McLaren_720S_GT3_Evo_30_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:24_Heures_du_Mans_2026_LMGT3_No._58_McLaren_720S_LMGT3_Evo_(back).jpg",
+          "credit": "T GOUREAU",
+          "license": "CC BY-SA 4.0",
+          "sha256": "c1923cf645d63c737db63f57837c97bd0af5ac7b327cd5d29d847552dfe9efc7"
+        },
+        {
+          "file": "03 GT3/11 McLaren 720S GT3 Evo/McLaren_720S_GT3_Evo_33_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2025_6_Hours_of_Imola_United_Autosports_McLaren_720S_No.59_-_Baud,_Cottingham,_Saucy.jpg",
+          "credit": "Road Atlanta Turn 5",
+          "license": "CC BY-SA 4.0",
+          "sha256": "9cbd3fcf75f85e1ee5a360be16e52306d8aee1b69336916d321676511323cacb"
+        },
+        {
+          "file": "03 GT3/11 McLaren 720S GT3 Evo/McLaren_720S_GT3_Evo_35_interior.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-07-06_Motorsport,_DTM,_Norisring_N%C3%BCrnberg_2024_STP_0133.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "160eb24c45b99c5458b4c15253ec645826421903406bbd2d379f3f5a698f93f5"
+        }
+      ]
+    },
+    {
+      "type": "gt3_bmw",
+      "name": "BMW M4 GT3 EVO",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/12 BMW M4 GT3 EVO/BMW_M4_GT3_EVO_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Front_vom_BMW_M4_GT3_Evo_Nr._98_vom_24hNbr_2025-06-28.jpg",
+          "credit": "Strubbl",
+          "license": "CC BY-SA 4.0",
+          "sha256": "33316fb300fbf8a0d9593c9de6dfea7eb367fb8075544e8baa45518e6bc3c941"
+        },
+        {
+          "file": "03 GT3/12 BMW M4 GT3 EVO/BMW_M4_GT3_EVO_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_GT3_Evo_Nr._98_vom_24hNbr_vorne_rechts_2025-06-28.jpg",
+          "credit": "Strubbl",
+          "license": "CC BY-SA 4.0",
+          "sha256": "6a00011ebf0563cca20cbcd1f9a64bca575732d91f4e41a17445b5999e433679"
+        },
+        {
+          "file": "03 GT3/12 BMW M4 GT3 EVO/BMW_M4_GT3_EVO_15_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_GT3_Evo_Nr._98_vom_24hNbr_Seitenansicht_2025-06-28.jpg",
+          "credit": "Strubbl",
+          "license": "CC BY-SA 4.0",
+          "sha256": "f79aac4b24ad646b22acc1ce31fc7a04eb0636731ffc6788a9133f1a8ed26310"
+        },
+        {
+          "file": "03 GT3/12 BMW M4 GT3 EVO/BMW_M4_GT3_EVO_24_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_GT3_Evo_Nr._98_vom_24hNbr_hinten_rechts_2025-06-28.jpg",
+          "credit": "Strubbl",
+          "license": "CC BY-SA 4.0",
+          "sha256": "cb9cbc492db534ab239eadaefadd5a68f41c59ea5731a983f04f514dd3c1e037"
+        },
+        {
+          "file": "03 GT3/12 BMW M4 GT3 EVO/BMW_M4_GT3_EVO_32_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_GT3_Evo_Nr._98_vom_24hNbr_Heck_2025-06-28.jpg",
+          "credit": "Strubbl",
+          "license": "CC BY-SA 4.0",
+          "sha256": "a053da54e28035e3af580e2176f56aa7159d4c53dfbbe173d6b02fa591f29d4c"
+        },
+        {
+          "file": "03 GT3/12 BMW M4 GT3 EVO/BMW_M4_GT3_EVO_35_detail.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_GT3_Evo_Nr._98_vom_24hNbr_R%C3%BCcklicht_hinten_rechts_2025-06-28.jpg",
+          "credit": "Strubbl",
+          "license": "CC BY-SA 4.0",
+          "sha256": "de60419236b464cb24ba08d35798dbcd31ec0af2891341be5bb46e69726fddb2"
+        }
+      ]
+    },
+    {
+      "type": "gt3_lambo",
+      "name": "Lamborghini Huracan GT3 EVO2",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/13 Lamborghini Huracan GT3 EVO2/Lamborghini_Huracan_GT3_EVO2_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-10-18_Motorsport,_DTM,_Finale_Hockenheimring_2024_STP_7263.jpg",
+          "credit": "Steffen Prößdorf",
+          "license": "CC BY-SA 4.0",
+          "sha256": "260fc8035b85aeeb9b88c08446fad0d88df136900815041c9ff47f61e48c1ea5"
+        },
+        {
+          "file": "03 GT3/13 Lamborghini Huracan GT3 EVO2/Lamborghini_Huracan_GT3_EVO2_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Lamborghini_Hurac%C3%A1n_GT3_EVO2_(JLOC_Lamborghini_GT3)_(No.88)_(Ent_No.-)_(24021011565).jpg",
+          "credit": "先従隗始",
+          "license": "CC0",
+          "sha256": "4df4cdfaa259874acffa9131e5a91272097804bf0a338b2fbed037938a915415"
+        },
+        {
+          "file": "03 GT3/13 Lamborghini Huracan GT3 EVO2/Lamborghini_Huracan_GT3_EVO2_22_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:GT_World_Challenge_Europe_2024_N%C3%BCrburg_Nr._63_Bortolotti,_Cairoli,_Caldarelli.jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "e5849a15a03818f2c8fced61447a11ffed408637a1fa18e2aac7c6cc1258795f"
+        },
+        {
+          "file": "03 GT3/13 Lamborghini Huracan GT3 EVO2/Lamborghini_Huracan_GT3_EVO2_32_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Auto_Messe_2025_(4)_-_No.88_VENTENY_Lamborghini_GT3_in_2024_SUPER_GT.jpg",
+          "credit": "Tokumeigakarinoaoshima",
+          "license": "CC0",
+          "sha256": "1a72135c2c8d29f23b7eeea07cd6463a99b31cf732d11962d6f2ccd5c329d244"
+        },
+        {
+          "file": "03 GT3/13 Lamborghini Huracan GT3 EVO2/Lamborghini_Huracan_GT3_EVO2_35_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Iron_Dames_Lambo_WGI23_07.jpg",
+          "credit": "SmackJam",
+          "license": "CC BY-SA 4.0",
+          "sha256": "691ed584a961a61e0e462c90e0a308e47edbc55a3de0f910d401ac2c1a4b0562"
+        }
+      ]
+    },
+    {
+      "type": "gt3_audi",
+      "name": "Audi R8 LMS GT3",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/14 Audi R8 LMS GT3/Audi_R8_LMS_GT3_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_GT3_Evo_II_(2022)_(52566232826).jpg",
+          "credit": "Charles from Port Chester, New York",
+          "license": "CC BY 2.0",
+          "sha256": "92163f32d75d13be71e9f9a24504bc18e0963b25452ed55efb54dcf5d4a30122"
+        },
+        {
+          "file": "03 GT3/14 Audi R8 LMS GT3/Audi_R8_LMS_GT3_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_GT3,_Paris_Motor_Show_2018,_Paris_(1Y7A1172).jpg",
+          "credit": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "sha256": "74e36033b3e986acb6390acc2fbd5bbac67336ad1c8c5bdbdaecf8baca96acd6"
+        },
+        {
+          "file": "03 GT3/14 Audi R8 LMS GT3/Audi_R8_LMS_GT3_19_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_GT3,_Paris_Motor_Show_2018,_IMG_0411.jpg",
+          "credit": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "sha256": "afb5ca5853a718d42f70a3fd8928c1ad536f4cd2254b41cd67c41830eac2a086"
+        },
+        {
+          "file": "03 GT3/14 Audi R8 LMS GT3/Audi_R8_LMS_GT3_30_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_GT3_-_Mondial_de_l%27Automobile_de_Paris_2018_-_004.jpg",
+          "credit": "Thesupermat",
+          "license": "CC BY-SA 4.0",
+          "sha256": "5ac940bd76a31e57fbfd05e1911dd1f2d5d4254d7dceb8af0413b4a46b2e7e9d"
+        },
+        {
+          "file": "03 GT3/14 Audi R8 LMS GT3/Audi_R8_LMS_GT3_33_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_GT3_-_Mondial_de_l%27Automobile_de_Paris_2018_-_006.jpg",
+          "credit": "Thesupermat",
+          "license": "CC BY-SA 4.0",
+          "sha256": "8221368c3bc2059c330d6ccab1518dd0a8ed72cf4e3dde9aa82a5c1ccb0d918d"
+        },
+        {
+          "file": "03 GT3/14 Audi R8 LMS GT3/Audi_R8_LMS_GT3_34_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:International_GT_Open_2024_Mogyor%C3%B3d_Nr._1_Haase,_Reicher.jpg",
+          "credit": "Lukas Raich",
+          "license": "CC BY-SA 4.0",
+          "sha256": "b7db6761d096018df73fa83d98807a841a0e7ed9e82e475b94352b7f4697b1e0"
+        }
+      ]
+    },
+    {
+      "type": "gt3_mustang",
+      "name": "Ford Mustang GT3",
+      "reviewedViews": [
+        {
+          "file": "03 GT3/15 Ford Mustang GT3/Ford_Mustang_GT3_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:HRT_Mustang_German_Airways_(55059492377).jpg",
+          "credit": "Thomas Vogt from Paderborn, Deutschland",
+          "license": "CC BY 4.0",
+          "sha256": "cf53805e6a3f79ed88a7134b545fdbaf56a21bfabb05d4fec0018b57236e2151"
+        },
+        {
+          "file": "03 GT3/15 Ford Mustang GT3/Ford_Mustang_GT3_03_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT3.jpg",
+          "credit": "Ford Media",
+          "license": "CC BY-SA 4.0",
+          "sha256": "9212b4904a3737839697cc17cf78359fe18e66096a427d82a253438472eed03c"
+        },
+        {
+          "file": "03 GT3/15 Ford Mustang GT3/Ford_Mustang_GT3_20_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Gradient_Mustang_WGI25_12.jpg",
+          "credit": "SmackJam",
+          "license": "CC BY-SA 4.0",
+          "sha256": "980b7a066014c20c84b89fab5334af39204ac242e0f1581b95429301d2e1f2be"
+        },
+        {
+          "file": "03 GT3/15 Ford Mustang GT3/Ford_Mustang_GT3_29_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2023_Ford_Mustang_GT3_2.jpg",
+          "credit": "Calreyn88",
+          "license": "CC0",
+          "sha256": "13b91ef4feb97ac296657cf089c2ea35ffaa28be8da9d7e3f980cf8a5cf0837a"
+        },
+        {
+          "file": "03 GT3/15 Ford Mustang GT3/Ford_Mustang_GT3_35_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2025_6_Hours_of_Imola_Proton_Competition_Ford_Mustang_No.88_-_Gattuso,_Levorato,_Olsen.jpg",
+          "credit": "Road Atlanta Turn 5",
+          "license": "CC BY-SA 4.0",
+          "sha256": "f3714f2b255a0b8e3b802a1f3e70cd01068fcd7cd8ade0d0df538b65a6a33872"
+        }
+      ]
+    },
+    {
+      "type": "gt4_cayman",
+      "name": "Porsche 718 Cayman GT4 RS Clubsport",
+      "reviewedViews": [
+        {
+          "file": "04 GT4/16 Porsche 718 Cayman GT4 RS Clubsport/Porsche_718_Cayman_GT4_RS_Clubsport_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_718_Cayman_GT4_RS_Clubsport_(52544826554).jpg",
+          "credit": "More Cars",
+          "license": "CC BY 2.0",
+          "sha256": "de869fd35fb0bb6f647e7ccd7bf9fc1679aa4acf66b756a360f3865162816aea"
+        },
+        {
+          "file": "04 GT4/16 Porsche 718 Cayman GT4 RS Clubsport/Porsche_718_Cayman_GT4_RS_Clubsport_03_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_Porsche_718_Cayman_GT4_RS_Clubsport_3.jpg",
+          "credit": "Calreyn88",
+          "license": "CC BY-SA 4.0",
+          "sha256": "1da1be49a0bd485af6cb2268b8a741269e085ceeace43324010804d414fde147"
+        },
+        {
+          "file": "04 GT4/16 Porsche 718 Cayman GT4 RS Clubsport/Porsche_718_Cayman_GT4_RS_Clubsport_21_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_718_Cayman_GT4_RS_Clubsport_(GS_Class_-22)_(52229482288).jpg",
+          "credit": "Charles from Port Chester, New York",
+          "license": "CC BY 2.0",
+          "sha256": "d05e873bc6f55857ea25a9d4bff3955fd857542cf4785971eb9945811de7eaea"
+        },
+        {
+          "file": "04 GT4/16 Porsche 718 Cayman GT4 RS Clubsport/Porsche_718_Cayman_GT4_RS_Clubsport_31_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_718_Cayman_GT4_RS_Clubsport_(GS_Class_-93)_(52229482423).jpg",
+          "credit": "Charles from Port Chester, New York",
+          "license": "CC BY 2.0",
+          "sha256": "14aea3ef0bc280912d815781a45cd26507441227ae313d0a3c8f12881c94921f"
+        },
+        {
+          "file": "04 GT4/16 Porsche 718 Cayman GT4 RS Clubsport/Porsche_718_Cayman_GT4_RS_Clubsport_35_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_718_Cayman_GT4_RS_Clubsport_(GS_Class_-22)_(52229746189).jpg",
+          "credit": "Charles from Port Chester, New York",
+          "license": "CC BY 2.0",
+          "sha256": "075661d9f27c0552742901ed8e0752652c98e109dd617d630bdadad53b4da4a3"
+        }
+      ]
+    },
+    {
+      "type": "gt4_amg",
+      "name": "Mercedes-AMG GT4",
+      "reviewedViews": [
+        {
+          "file": "04 GT4/17 Mercedes-AMG GT4/Mercedes-AMG_GT4_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT4_(52550338859).jpg",
+          "credit": "Thomas Vogt from Paderborn, Deutschland",
+          "license": "CC BY 2.0",
+          "sha256": "114a4859dcab77b79104d217caa8142368d1800358d5a3f12027f1c668d445fa"
+        },
+        {
+          "file": "04 GT4/17 Mercedes-AMG GT4/Mercedes-AMG_GT4_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT4.jpg",
+          "credit": "Poppo154",
+          "license": "CC BY-SA 4.0",
+          "sha256": "b13863f30557aa2a66348a89fd2f81706593cb22cea15cf798af55d3b98ac378"
+        },
+        {
+          "file": "04 GT4/17 Mercedes-AMG GT4/Mercedes-AMG_GT4_22_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes_AMG_GT4_de_Nil_Montserrat_2024.jpg",
+          "credit": "Sentoan",
+          "license": "CC BY-SA 4.0",
+          "sha256": "c338233c0a76ab08aea0079e875a04d624f3537048ace3a6ab7547c3543adc58"
+        },
+        {
+          "file": "04 GT4/17 Mercedes-AMG GT4/Mercedes-AMG_GT4_31_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Aleksandr_Vaintrub_Mercedes-AMG_GT4_GT4_European_Series_Hockenheim_2022_rear.jpg",
+          "credit": "DoomWarrior",
+          "license": "CC BY-SA 4.0",
+          "sha256": "867d6676853cccc72447d0b0b11efe2cf4b7d9ba72798eca461aaea21ac45ab3"
+        },
+        {
+          "file": "04 GT4/17 Mercedes-AMG GT4/Mercedes-AMG_GT4_35_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:LSR_AMG_WGI23_03.jpg",
+          "credit": "SmackJam",
+          "license": "CC BY-SA 4.0",
+          "sha256": "f6e454239ecdea4c176b399c44f0e10cf0a672483b4b859aa5d02ad07c4793e0"
+        }
+      ]
+    },
+    {
+      "type": "mazda787b",
+      "name": "Mazda 787B",
+      "reviewedViews": [
+        {
+          "file": "05 Group C/18 Mazda 787B/Mazda_787B_01_front.jpg",
+          "source": "https://www.autonocion.com/mazda-787b-motor-rotativo-ganador-le-mans-1991-ficha-caracteristicas-historia/",
+          "credit": "게시처 autonocion.com",
+          "license": "이용 조건 미확인",
+          "sha256": "3255fc72bea1714a7030733ae7b8e12f41916e4b1e136fc063d269d3990f63b2"
+        },
+        {
+          "file": "05 Group C/18 Mazda 787B/Mazda_787B_05_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mazda_787B_No._55_(front_three-quarter_view)_at_Mazda_Museum.jpg",
+          "credit": "Aos.1905",
+          "license": "CC BY 4.0",
+          "sha256": "0ce426177a3bc8b4c30ad3d88e3454749c03e75ecf27c9bc7bedf2e04b8df903"
+        },
+        {
+          "file": "05 Group C/18 Mazda 787B/Mazda_787B_17_side.jpg",
+          "source": "https://www.24h-lemans.com/en/news/bringing-the-museum-to-you-the-triumphant-underdog-mazda-787b-53737",
+          "credit": "게시처 24h-lemans.com",
+          "license": "이용 조건 미확인",
+          "sha256": "3ad8a79da830fefb60e418bdaa2258f23894f44ae66b0f01ac478a470a54ef12"
+        },
+        {
+          "file": "05 Group C/18 Mazda 787B/Mazda_787B_21_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mazda_787B_No._55_(rear_three-quarter_view)_at_Mazda_Museum.jpg",
+          "credit": "Aos.1905",
+          "license": "CC BY 4.0",
+          "sha256": "5b0de432e7ac669eb1047fa8cf15ff3a0abb38dbd39adb3152eea9e699a5265e"
+        },
+        {
+          "file": "05 Group C/18 Mazda 787B/Mazda_787B_27_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mazda_787B_No._55_(rear_view)_at_Mazda_Museum.jpg",
+          "credit": "Aos.1905",
+          "license": "CC BY 4.0",
+          "sha256": "605b38219904baa753ef01770731ce6f4ce65309002075b3e76129bbe193ac72"
+        },
+        {
+          "file": "05 Group C/18 Mazda 787B/Mazda_787B_29_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:787Blarge.jpg",
+          "credit": "The original uploader was Aufaber at English Wikipedia .",
+          "license": "CC BY-SA 2.5",
+          "sha256": "fe03fff86f9de01bb9974a71edab4f5cd54978b6add1a5d4d2eecda243733c7e"
+        }
+      ]
+    },
+    {
+      "type": "porsche962",
+      "name": "Porsche 962 C",
+      "reviewedViews": [
+        {
+          "file": "05 Group C/19 Porsche 962 C/Porsche_962_C_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1992_Porsche_962C_from_Team_Joest_at_FOS21.jpg",
+          "credit": "MrWalkr",
+          "license": "CC BY-SA 4.0",
+          "sha256": "7a7ad863358e8dfd3bf31ac2b39aabaeaed98428ef7d9b0aa871fbdff604c1b2"
+        },
+        {
+          "file": "05 Group C/19 Porsche 962 C/Porsche_962_C_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Goodwood_Festival_of_Speed_2008_(2692309476).jpg",
+          "credit": "christianb_7",
+          "license": "CC BY-SA 2.0",
+          "sha256": "3fdb1b41295fcedc6e10252953e98459a9c5cb2112e26464ec2b6c00239d30c2"
+        },
+        {
+          "file": "05 Group C/19 Porsche 962 C/Porsche_962_C_17_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1990_Porsche_962C_(44967635675).jpg",
+          "credit": "David Merrett from Daventry, England",
+          "license": "CC BY 2.0",
+          "sha256": "747f05d2fb9f6ff1bac88f1b96c4ab3f5d395870f34adf0ceefd08664f01f061"
+        },
+        {
+          "file": "05 Group C/19 Porsche 962 C/Porsche_962_C_22_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1987_Porsche_962_Rear_SCD_24.jpg",
+          "credit": "MrWalkr",
+          "license": "CC BY-SA 4.0",
+          "sha256": "c5359554001f375d1b8927518486945c7a17b734a0e4cf256c5bd349793ad0a7"
+        },
+        {
+          "file": "05 Group C/19 Porsche 962 C/Porsche_962_C_31_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:BILD6295wp.jpg",
+          "credit": "Auge=mit",
+          "license": "CC BY-SA 4.0",
+          "sha256": "3a8c5490b9a7f9a3f45880d83241e3d1be3ba034b675c99e3cd7bc574b532f19"
+        },
+        {
+          "file": "05 Group C/19 Porsche 962 C/Porsche_962_C_35_detail.jpg",
+          "source": "https://www.stuttcars.com/porsche-962c-gallery/",
+          "credit": "게시처 stuttcars.com",
+          "license": "이용 조건 미확인",
+          "sha256": "a93bd2ffac8261526a847f2c80c8f8e208902646a4a396fc79fd9b5c64d3f594"
+        }
+      ]
+    },
+    {
+      "type": "sauberc9",
+      "name": "Sauber-Mercedes C9",
+      "reviewedViews": [
+        {
+          "file": "05 Group C/20 Sauber-Mercedes C9/Sauber-Mercedes_C9_01_front.jpg",
+          "source": "https://petersen.org/pages/petersen-vehicle/1989-sauber-mercedes-c-9",
+          "credit": "Petersen Automotive Museum, petersen.org",
+          "license": "Personal, media editorial or educational purposes only. No commercial use.",
+          "sha256": "7a00d421fe7afd0510fd6300bb62fa582205c560b23bbfd75bc7cbafdfe96741"
+        },
+        {
+          "file": "05 Group C/20 Sauber-Mercedes C9/Sauber-Mercedes_C9_06_front-quarter.jpg",
+          "source": "https://petersen.org/pages/petersen-vehicle/1989-sauber-mercedes-c-9",
+          "credit": "Petersen Automotive Museum, petersen.org",
+          "license": "Personal, media editorial or educational purposes only. No commercial use.",
+          "sha256": "7839a1eddf3c895aeb84cd469f785e47efbe4283abbc1965e69ccf569ab7d672"
+        },
+        {
+          "file": "05 Group C/20 Sauber-Mercedes C9/Sauber-Mercedes_C9_13_side.jpg",
+          "source": "https://petersen.org/pages/petersen-vehicle/1989-sauber-mercedes-c-9",
+          "credit": "Petersen Automotive Museum, petersen.org",
+          "license": "Personal, media editorial or educational purposes only. No commercial use.",
+          "sha256": "ede589b7e0674f51a635fae9beb54b630b6054c7c69f8e1f717a2fe26c00897a"
+        },
+        {
+          "file": "05 Group C/20 Sauber-Mercedes C9/Sauber-Mercedes_C9_15_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:02-SauberC9-Steckborn-01.jpg",
+          "credit": "Andrew-44-19",
+          "license": "CC BY-SA 4.0",
+          "sha256": "9e2c3c58b307aa33e6e2fc10142331170fa31bb037803365009d42f17fbdb602"
+        },
+        {
+          "file": "05 Group C/20 Sauber-Mercedes C9/Sauber-Mercedes_C9_17_rear.jpg",
+          "source": "https://petersen.org/pages/petersen-vehicle/1989-sauber-mercedes-c-9",
+          "credit": "Petersen Automotive Museum, petersen.org",
+          "license": "Personal, media editorial or educational purposes only. No commercial use.",
+          "sha256": "5b36e6e22d5bdd91717f94bbbcb5bdda262bd357a10d5ae94da26256b48f4134"
+        },
+        {
+          "file": "05 Group C/20 Sauber-Mercedes C9/Sauber-Mercedes_C9_19_overhead.jpg",
+          "source": "https://www.asmonzaracing.com/photos-cars-walkaround-sauber-c9-mercedes-chassis05-1989.html",
+          "credit": "ASMONZARACING",
+          "license": "© ASMONZARACING",
+          "sha256": "0541951efde4bf5bc1b22d948aed7296253d7653d0772f743549de288c465d4b"
+        }
+      ]
+    },
+    {
+      "type": "jaguarxjr9",
+      "name": "Jaguar XJR-9",
+      "reviewedViews": [
+        {
+          "file": "05 Group C/21 Jaguar XJR-9/Jaguar_XJR-9_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XJR-9_LM_front_Heritage_Motor_Centre,_Gaydon.jpg",
+          "credit": "Morio",
+          "license": "CC BY-SA 3.0",
+          "sha256": "6588626a6cbb41d46ad6a62f9e296b5bdcb10fda3bed75af33a825dac36c2e5b"
+        },
+        {
+          "file": "05 Group C/21 Jaguar XJR-9/Jaguar_XJR-9_04_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XJR-9_1.jpg",
+          "credit": "Sebring12Hrs",
+          "license": "CC BY-SA 4.0",
+          "sha256": "a78916c401d7dd3066ad3a172df0a7f69c5699436fa6491689e09c4de759cafa"
+        },
+        {
+          "file": "05 Group C/21 Jaguar XJR-9/Jaguar_XJR-9_16_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XJR-9_-_Silk_Cut_Jaguar_-_1988.jpg",
+          "credit": "David Merrett",
+          "license": "CC BY 2.0",
+          "sha256": "4a0827548b33b7c06dc1e1abcd4a04e04be85746d0c2974d9b336f97f2813f26"
+        },
+        {
+          "file": "05 Group C/21 Jaguar XJR-9/Jaguar_XJR-9_23_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:R%C3%A9tromobile_2015_-_Jaguar_XJR-9_-_1988_-_003.jpg",
+          "credit": "Thesupermat",
+          "license": "CC BY-SA 4.0",
+          "sha256": "8b83eeeff541b485cde8e77f2900a46238650a480877b4c39c29a8a0578d8975"
+        },
+        {
+          "file": "05 Group C/21 Jaguar XJR-9/Jaguar_XJR-9_29_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XJR-9_LM_rear_Heritage_Motor_Centre,_Gaydon.jpg",
+          "credit": "Morio",
+          "license": "CC BY-SA 3.0",
+          "sha256": "2dffdc1cb11ee40a61d0c040711ee54bc04db7cdc0b2523518b7f9868cc9a043"
+        },
+        {
+          "file": "05 Group C/21 Jaguar XJR-9/Jaguar_XJR-9_30_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XJR_9.JPG",
+          "credit": "1vince",
+          "license": "Public domain",
+          "sha256": "ca99420bdb8fb2026c6605e80e35fe5a969be957c12ecc6d113a2875fcb65fce"
+        }
+      ]
+    },
+    {
+      "type": "nissanr92cp",
+      "name": "Nissan R92CP",
+      "reviewedViews": [
+        {
+          "file": "05 Group C/22 Nissan R92CP/Nissan_R92CP_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Nissan_R92CP_(Calsonic)_front_2012_WEC_Fuji.jpg",
+          "credit": "Morio",
+          "license": "CC BY-SA 3.0",
+          "sha256": "6a3be73e25f18e360b57eb707c934150ac99589dcdaf9e6b116455aec2891720"
+        },
+        {
+          "file": "05 Group C/22 Nissan R92CP/Nissan_R92CP_07_front-quarter.jpg",
+          "source": "https://www.as-web.jp/supergt/151997",
+          "credit": "Autosport Web",
+          "license": "이용 조건 미확인",
+          "sha256": "c7429ff3b2fc2fe72747033f8cb0e76e4f571c6816d7e56a255a4a198bf48c17"
+        },
+        {
+          "file": "05 Group C/22 Nissan R92CP/Nissan_R92CP_21_side.jpg",
+          "source": "https://clicccar.com/2012/09/04/196891/001-29/",
+          "credit": "clicccar",
+          "license": "이용 조건 미확인",
+          "sha256": "9d42ef461644e81a0b6865b75c4d19320213fb23aad0c4aee99ce5b7b138b43f"
+        },
+        {
+          "file": "05 Group C/22 Nissan R92CP/Nissan_R92CP_24_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:No.1_Nissan_R92CP_at_SUZUKA_1000km_THE_FINAL.jpg",
+          "credit": "Tokumeigakarinoaoshima",
+          "license": "CC BY-SA 4.0",
+          "sha256": "1c858838dadd0acee8d5269688ef83764528d170faa5bb058993c8b85a6e7438"
+        },
+        {
+          "file": "05 Group C/22 Nissan R92CP/Nissan_R92CP_30_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Nissan_R92CP_No.1_ver.1992_Japan_Sports_Prototypecar_Championship.jpg",
+          "credit": "Tokumeigakarinoaoshima",
+          "license": "CC BY-SA 4.0",
+          "sha256": "9407f3fcbed2ea98edcd3ac4dbdfb3a2a38c68a51c17ba64dc1c2b65a7df4b3f"
+        },
+        {
+          "file": "05 Group C/22 Nissan R92CP/Nissan_R92CP_35_detail.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:R92CP_VRH35Z.JPG",
+          "credit": "160SX",
+          "license": "CC BY-SA 3.0",
+          "sha256": "8eeb4b1b0991589057c247c734199a297b78d219aaaa3c9aa5e0765ac7e67ab7"
+        }
+      ]
+    },
+    {
+      "type": "mercedesclr",
+      "name": "Mercedes-Benz CLR",
+      "reviewedViews": [
+        {
+          "file": "06 GT1 - LMGTP/23 Mercedes-Benz CLR/Mercedes-Benz_CLR_01_front.jpg",
+          "source": "https://www.automotivpress.fr/mercedes-clr-1999-pour-quelques-kilogrammes-dappui/",
+          "credit": "Automotiv Press",
+          "license": "이용 조건 미확인",
+          "sha256": "9cd5a0b86cdebbdc3820aad707e9329fc48ba45b8807c4f48edf896428849c32"
+        },
+        {
+          "file": "06 GT1 - LMGTP/23 Mercedes-Benz CLR/Mercedes-Benz_CLR_08_front-quarter.jpg",
+          "source": "https://www.deviantart.com/exotic-legends/art/Mercedes-Benz-CLR-Ewersbach-2023-001-976758219",
+          "credit": "exotic-legends",
+          "license": "이용 조건 미확인",
+          "sha256": "52dcecaabd1bebef6fa85aa438f2d9ca3adfe0b7626e9e29fd3eecfe01f87411"
+        },
+        {
+          "file": "06 GT1 - LMGTP/23 Mercedes-Benz CLR/Mercedes-Benz_CLR_21_side.jpg",
+          "source": "https://rudolfvanderven.com/shooting-the-mercedes-benz-clr/",
+          "credit": "Rudolf van der Ven",
+          "license": "이용 조건 미확인",
+          "sha256": "51b88c847d66d3c1b733e8b4ac100dddbbe42dce033384db5261578d935426c4"
+        },
+        {
+          "file": "06 GT1 - LMGTP/23 Mercedes-Benz CLR/Mercedes-Benz_CLR_26_rear-quarter.jpg",
+          "source": "https://www.deviantart.com/exotic-legends/art/Mercedes-Benz-CLR-Ewersbach-2023-002-976758461",
+          "credit": "exotic-legends",
+          "license": "이용 조건 미확인",
+          "sha256": "f0d2a68688a6d980089663205cf2c49649891cad28b4a3defe6b606d0062c789"
+        },
+        {
+          "file": "06 GT1 - LMGTP/23 Mercedes-Benz CLR/Mercedes-Benz_CLR_29_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLR_-_Christophe_Bouchut,_Nick_Heidfeild_%26_Peter_Dumbreck_(who_would_later_flip_the_car)_exits_the_Esses_at_the_1999_Le_Mans_(51899128713).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "041fedcadd077c2c55e17b39a18893c6bb9d9d9092081d5a50f068328b34763d"
+        },
+        {
+          "file": "06 GT1 - LMGTP/23 Mercedes-Benz CLR/Mercedes-Benz_CLR_30_overhead.jpg",
+          "source": "https://www.automotivpress.fr/mercedes-clr-1999-pour-quelques-kilogrammes-dappui/",
+          "credit": "Automotiv Press",
+          "license": "이용 조건 미확인",
+          "sha256": "118c1f8736e33da68957135ad029377b0aa59f99402a9b9102d5c56b6ded2abc"
+        }
+      ]
+    },
+    {
+      "type": "toyotagtone",
+      "name": "Toyota GT-One TS020",
+      "reviewedViews": [
+        {
+          "file": "06 GT1 - LMGTP/24 Toyota GT-One TS020/Toyota_GT-One_TS020_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_GT-One_-_Keiichi_Tsuchiya,_Ukyou_Katayama_%26_Toshio_Suzuki_at_Ford_Chicane_at_the_1998_Le_Mans_(51887411741).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "83f4a4bb23522d3d629fa49e738781a27db6a5d786c556c5bc8dbd02e7e71953"
+        },
+        {
+          "file": "06 GT1 - LMGTP/24 Toyota GT-One TS020/Toyota_GT-One_TS020_08_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:20030712_12_July_2003_Toyota_TS-020_Mega_Web_Odaiba_Tokyo_Japan.jpg",
+          "credit": "Morio",
+          "license": "CC BY-SA 3.0",
+          "sha256": "55b9be00b4cecab7fb272affb3b4fa9bfebc7bad6b51b158654ff28f1248824e"
+        },
+        {
+          "file": "06 GT1 - LMGTP/24 Toyota GT-One TS020/Toyota_GT-One_TS020_20_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_GT-One_-_Thierry_Boutsen,_Ralf_Kelleners_%26_Geoff_Lees_at_the_1998_Le_Mans_(51857106675).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "db5c46be9c11e952a6069f99ee4bb4ffb0c26f4ff3ab23a8b09d1a9e7a1d1ecb"
+        },
+        {
+          "file": "06 GT1 - LMGTP/24 Toyota GT-One TS020/Toyota_GT-One_TS020_24_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_GT-One_-_Martin_Brundle,_Emmanuel_Collard_%26_Eric_Helary_enters_the_second_part_of_Ford_Chicane_at_the_1998_Le_Mans_(51856777744).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "4f91cd126922a47a1ff08346a0a69067468b2f2dd54ef45e821ea1d55284db08"
+        },
+        {
+          "file": "06 GT1 - LMGTP/24 Toyota GT-One TS020/Toyota_GT-One_TS020_27_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_GT-One_-_Thierry_Boutsen,_Ralf_Kelleners_%26_Geoff_Lees_enters_Dunlop_Chicane_at_the_1998_Le_Mans_(51887761518).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "90701b2bd7d2a05b110b9a5638e66fa61ca35beae8d6ba30a5d656098b951f17"
+        },
+        {
+          "file": "06 GT1 - LMGTP/24 Toyota GT-One TS020/Toyota_GT-One_TS020_29_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Seen_from_The_Big_Wheel,_Toyota_GT-One_-_Ukyou_Katayama,_Keiichi_Tsuchiya_%26_Toshio_Suzuki_enters_the_Esses_at_the_1999_Le_Mans_(51899691800).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "d5293d8dbf56c4c0baf0e14640180c2ce8731d6cc84121cfa1d18f96a23ea8c8"
+        }
+      ]
+    },
+    {
+      "type": "porschegt1",
+      "name": "Porsche 911 GT1-98",
+      "reviewedViews": [
+        {
+          "file": "06 GT1 - LMGTP/25 Porsche 911 GT1-98/Porsche_911_GT1-98_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:911_GT1_Front.jpg",
+          "credit": "Luiz Eduardo",
+          "license": "CC BY 2.0",
+          "sha256": "2be69c7e3ee81cf055e29bfcdb2325809f3cd7bc791bf27f61284c699d55b66b"
+        },
+        {
+          "file": "06 GT1 - LMGTP/25 Porsche 911 GT1-98/Porsche_911_GT1-98_07_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2016_%E4%B8%96%E7%95%8C%E6%96%B0%E8%BB%8A%E5%A4%A7%E5%B1%95_(24164835882).jpg",
+          "credit": "Wei-Te Wong from Taipei City, Taiwan, Republic of China",
+          "license": "CC BY-SA 2.0",
+          "sha256": "7191ab63c90a5d28701975d000e6471fd9a4401851e9807cab9885659749ce9b"
+        },
+        {
+          "file": "06 GT1 - LMGTP/25 Porsche 911 GT1-98/Porsche_911_GT1-98_20_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_911_GT1_-_Allan_McNish,_Stephane_Ortelli_%26_Laurent_Aiello_approaching_Ford_Chicane_at_the_1998_Le_Mans_(51856778139).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "4d607bff34a4d7f03908b645a47743b7dd85ddb98637681eb36c537ae914d699"
+        },
+        {
+          "file": "06 GT1 - LMGTP/25 Porsche 911 GT1-98/Porsche_911_GT1-98_24_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLK_LM_-_Jean-Marc_Gounon,_Christophe_Bouchut_%26_Ricardo_Zonta_leads_Porsche_911_GT1_-_Jorg_Muller,_Uwe_Alzen_%26_Bob_Wollek_into_the_second_part_of_Ford_Chicane_at_the_1998_Le_Mans_(51856448261).jpg",
+          "credit": "Martin Lee from London, UK",
+          "license": "CC BY-SA 2.0",
+          "sha256": "7c34fd7a060e7322b0bf2bc115c48e8b8aad83489c5a81c9839d1a87ba6399a3"
+        },
+        {
+          "file": "06 GT1 - LMGTP/25 Porsche 911 GT1-98/Porsche_911_GT1-98_28_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_911_GT1_Coupe_1998_back_2009-03-14_A.JPG",
+          "credit": "Detectandpreserve",
+          "license": "CC BY-SA 3.0",
+          "sha256": "f1d0110c066a6eea55c4bf547738900f5b676595f8eb22c9b6895b32c231ce70"
+        },
+        {
+          "file": "06 GT1 - LMGTP/25 Porsche 911 GT1-98/Porsche_911_GT1-98_30_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Rennsport_Reunion_VI_(30205064457).jpg",
+          "credit": "Curt Smith from Bellevue, WA, USA",
+          "license": "CC BY 2.0",
+          "sha256": "ba23a8a15bceb8b2cce35311d73d13ca40921400cffb8915ec7c9378be27938e"
+        }
+      ]
+    },
+    {
+      "type": "mclarenf1gtr",
+      "name": "McLaren F1 GTR Longtail",
+      "reviewedViews": [
+        {
+          "file": "06 GT1 - LMGTP/26 McLaren F1 GTR Longtail/McLaren_F1_GTR_Longtail_01_front.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1997_McLaren_F1_GTR_Longtail.jpg",
+          "credit": "Calreyn88",
+          "license": "CC BY 4.0",
+          "sha256": "4dd0621cdbd17fb9134a311cc7f65dfad2492ad1dae657187da0266414e09529"
+        },
+        {
+          "file": "06 GT1 - LMGTP/26 McLaren F1 GTR Longtail/McLaren_F1_GTR_Longtail_07_front-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1997_McLaren_F1_GTR.jpg",
+          "credit": "Calreyn88",
+          "license": "CC BY-SA 4.0",
+          "sha256": "528044b57d3be115a4c3c14975a8b08bf1c2f8dec2327c829c0576f09e58571f"
+        },
+        {
+          "file": "06 GT1 - LMGTP/26 McLaren F1 GTR Longtail/McLaren_F1_GTR_Longtail_21_side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1998_Goodwood_Festival_of_Speed_(15781190981).jpg",
+          "credit": "PSParrot from England",
+          "license": "CC BY 2.0",
+          "sha256": "44784f09bfa0025dd15e0436d2363cb3face0d32b76111a78954b2e3a2a3d7c2"
+        },
+        {
+          "file": "06 GT1 - LMGTP/26 McLaren F1 GTR Longtail/McLaren_F1_GTR_Longtail_28_rear-quarter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:McLaren_F1_GTR_Longtail_(54334260603).jpg",
+          "credit": "Alexandre Prevot from Nancy, France",
+          "license": "CC BY-SA 2.0",
+          "sha256": "63f9a80b235765139e29f3c672dfcfad44ba8094b51f0a60e9ee84e5888f92e0"
+        },
+        {
+          "file": "06 GT1 - LMGTP/26 McLaren F1 GTR Longtail/McLaren_F1_GTR_Longtail_34_rear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:McLaren_F1_GTR_GT90s_2008_in_Box.jpg",
+          "credit": "DoomWarrior",
+          "license": "CC BY-SA 3.0",
+          "sha256": "4601a03a0e17a1d48e950811873b68d0a598f42f7a2b71c36c512dbc03b79fee"
+        },
+        {
+          "file": "06 GT1 - LMGTP/26 McLaren F1 GTR Longtail/McLaren_F1_GTR_Longtail_35_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:McLaren_F1_GTR_GT90s_2008.jpg",
+          "credit": "DoomWarrior",
+          "license": "CC BY-SA 3.0",
+          "sha256": "f84af464ba93272c3349144119dfd485752ca737e41533c36c1238b5ea248b61"
+        }
+      ]
+    },
+    {
+      "type": "audi_r18",
+      "name": "Audi R18 e-tron quattro",
+      "reviewedViews": [
+        {
+          "file": "07 LMP1/27 Audi R18 e-tron quattro/Audi_R18_e-tron_quattro_01_front.jpg",
+          "source": "https://www.joemacari.com/stock/audi-r18-e-tron-quattro/10004850",
+          "credit": "Joe Macari",
+          "license": "© Joe Macari",
+          "sha256": "d8c350a978832c6790eaafe3fedb6443467a217bad545e6b1e5736f7139518e1"
+        },
+        {
+          "file": "07 LMP1/27 Audi R18 e-tron quattro/Audi_R18_e-tron_quattro_04_front-quarter.jpg",
+          "source": "https://www.motortrend.com/news/audi-r18-e-tron-quattro-updated-for-2015-race-season",
+          "credit": "게시처 motortrend.com",
+          "license": "이용 조건 미확인",
+          "sha256": "e2aa7a2bd11676a1874775d6472aed30b572132e458045a4f501c6e3922110c4"
+        },
+        {
+          "file": "07 LMP1/27 Audi R18 e-tron quattro/Audi_R18_e-tron_quattro_15_side.jpg",
+          "source": "https://www.carmagazine.co.uk/car-news/first-official-pictures/audi/audi-r18-e-tron-quattro-2015-le-mans-challenger-revealed/",
+          "credit": "게시처 carmagazine.co.uk",
+          "license": "이용 조건 미확인",
+          "sha256": "dee85d3f429c2b10066453d0d5faf742c890d0e3089275b59c7b043bf3cee6bc"
+        },
+        {
+          "file": "07 LMP1/27 Audi R18 e-tron quattro/Audi_R18_e-tron_quattro_20_rear-quarter.jpg",
+          "source": "https://www.joemacari.com/stock/audi-r18-e-tron-quattro/10004850",
+          "credit": "Joe Macari",
+          "license": "© Joe Macari",
+          "sha256": "28b473a0ede655d612e29b8e4e7e6c64e4c8e3e107db12a44045794d94dd8f71"
+        },
+        {
+          "file": "07 LMP1/27 Audi R18 e-tron quattro/Audi_R18_e-tron_quattro_24_rear.jpg",
+          "source": "https://www.joemacari.com/stock/audi-r18-e-tron-quattro/10004850",
+          "credit": "Joe Macari",
+          "license": "© Joe Macari",
+          "sha256": "d9bd068d59688dcc790d6f4fef56c12353c9c2bae07b5964c937ea8b77f6bc0a"
+        },
+        {
+          "file": "07 LMP1/27 Audi R18 e-tron quattro/Audi_R18_e-tron_quattro_25_overhead.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:The_44th_Tokyo_Motor_Show_2015_27_(22111496064).jpg",
+          "credit": "TAKA@P.P.R.S",
+          "license": "CC BY-SA 2.0",
+          "sha256": "e5c361301db6de9a456598da432f0432e256fd96a5fc0aef23506b3bc12aa830"
+        }
+      ]
+    },
+    {
+      "type": "porsche919",
+      "name": "Porsche 919 Hybrid",
+      "reviewedViews": [
+        {
+          "file": "07 LMP1/28 Porsche 919 Hybrid/Porsche_919_Hybrid_01_front.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-world-premiere-monza-919-hybrid-2017-le-mans-prototype-13583.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "3c9008141069adb6546747b11b06dad93a6684ea6f3a497f85381d5d4c05aa1b"
+        },
+        {
+          "file": "07 LMP1/28 Porsche 919 Hybrid/Porsche_919_Hybrid_06_front-quarter.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-world-premiere-monza-919-hybrid-2017-le-mans-prototype-13583.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "455686017a8d770e6d5a4d625f4c6eb06d3829684d235d92e3d727bd75e4b26c"
+        },
+        {
+          "file": "07 LMP1/28 Porsche 919 Hybrid/Porsche_919_Hybrid_20_side.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-world-premiere-monza-919-hybrid-2017-le-mans-prototype-13583.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "1c4f49d6afb8efc62dd4b92f8390a87c5383699638752a4d3738e3f3a497675d"
+        },
+        {
+          "file": "07 LMP1/28 Porsche 919 Hybrid/Porsche_919_Hybrid_24_rear-quarter.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-wec-season-2016-12380.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "ced77053566c811501d116e98cf96b9c6217d58cbd4d899d83fe20aadc96a2c1"
+        },
+        {
+          "file": "07 LMP1/28 Porsche 919 Hybrid/Porsche_919_Hybrid_28_rear.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/le-mans-porsche-technology-919-hybrid-911-rsr-11084.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "6335db99ea8c6d12f6b18d4a7f06170399518a518a62285c7dbae8b7fb1b1b8c"
+        },
+        {
+          "file": "07 LMP1/28 Porsche 919 Hybrid/Porsche_919_Hybrid_30_overhead.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-wec-season-2016-12380.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "0b979df1ef598c34815c45c3056153ec12ead494da214fea4579a5b2684300d4"
+        }
+      ]
+    },
+    {
+      "type": "porsche919evo",
+      "name": "Porsche 919 Hybrid Evo",
+      "reviewedViews": [
+        {
+          "file": "08 Unlimited/29 Porsche 919 Hybrid Evo/Porsche_919_Hybrid_Evo_01_front.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-956-c-nuerburgring-24-hours-nordschleife-timo-bernhard-hans-joachim-stuck-15316.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "31c6f83c7bdabac7fbcafea81da4aace9cc6c98a7c314fb80d576b17a2d95a92"
+        },
+        {
+          "file": "08 Unlimited/29 Porsche 919 Hybrid Evo/Porsche_919_Hybrid_Evo_08_front-quarter.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-record-nuerburgring-nordschleife-5-minutes-19-seconds-55-timo-bernhard-15752.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "39da7e928aaa6e98552c1ba8b4c88a6d62b79cf8cf14b6650b14e629cb9550c7"
+        },
+        {
+          "file": "08 Unlimited/29 Porsche 919 Hybrid Evo/Porsche_919_Hybrid_Evo_22_side.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-956-c-nuerburgring-24-hours-nordschleife-timo-bernhard-hans-joachim-stuck-15316.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "1115dceb48d023f2d11c6f1d39330ab20c2379f8d6c6ab93f18c8f54863a6cf3"
+        },
+        {
+          "file": "08 Unlimited/29 Porsche 919 Hybrid Evo/Porsche_919_Hybrid_Evo_24_rear-quarter.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-956-c-nuerburgring-24-hours-nordschleife-timo-bernhard-hans-joachim-stuck-15316.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "924dbbc4d0127fb5b2e7f3edeabfb0fbd547a8b1d8721f7d9bb972a690a17ece"
+        },
+        {
+          "file": "08 Unlimited/29 Porsche 919 Hybrid Evo/Porsche_919_Hybrid_Evo_30_rear.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-record-nuerburgring-nordschleife-5-minutes-19-seconds-55-timo-bernhard-15752.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "77eaf7f96b35378d7cfa04d519c305c20507beb4c789054f21e74953ef00cf4c"
+        },
+        {
+          "file": "08 Unlimited/29 Porsche 919 Hybrid Evo/Porsche_919_Hybrid_Evo_31_overhead.jpg",
+          "source": "https://newsroom.porsche.com/en/motorsports/porsche-919-hybrid-evo-956-c-nuerburgring-24-hours-nordschleife-timo-bernhard-hans-joachim-stuck-15316.html",
+          "credit": "Porsche AG",
+          "license": "© Porsche AG · Porsche Newsroom",
+          "sha256": "2fe9ed92d936ffd92f8d0259dab6d556d7c91e28177677b135e5088a9709c404"
+        }
+      ]
+    }
+  ]
+}

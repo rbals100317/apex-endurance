@@ -9,11 +9,11 @@ Multiclass endurance racing built on APEX Circuit Studio: 29 cars across 8 class
 - Hypercar, LMP2, GT3, GT4, Group C, GT1 / LMGTP, LMP1 and Unlimited grids.
 - Fuel, tyre wear, driver fatigue and driver changes during pit service.
 - Progressive engine overheating, coolant/oil leaks, brake fade and recoverable pit repairs.
-- Fifteen rebuilt reference-based vehicle shells: independent proportions, wheelbase/track, lamp housings, canopy and aero.
+- All 29 vehicle shells rebuilt from the supplied 1,015-photo collection: individual silhouettes, glazing, head/tail lamps, grilles and aero.
 - Motorworks-inspired rounded shoulders, integrated window frames, recessed ducts and clear lamp covers.
 - 39 distinct J-pop singer names for AI competitors, shared by standings and results.
 - Published Mazda/Nissan/ORECA/919 dimensions, curved panel returns, original livery geometry and reduced distant detail.
-- [Model references and approximation notes](MODEL_REFERENCES.md).
+- [Photo model review](PHOTO_MODEL_REVIEW.md), [selected photo sources](PHOTO_REFERENCES.json) and [dimension references](MODEL_REFERENCES.md).
 - Compact race HUD with optional vehicle status, pit strategy and standings/map.
 - Manual driving and AI handover, timed race results and day-night cycles.
 - Up to 40 cars with Performance, High and Ultra graphics settings.
