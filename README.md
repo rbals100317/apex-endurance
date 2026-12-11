@@ -34,7 +34,7 @@ npm run check
 npm test
 ```
 
-Pushes to `main` run module checks and 22 endurance tests and vehicle render checks and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
+Pushes to `main` run module checks and 23 endurance tests and vehicle render checks and Chromium UI checks, then publish `dist/` through GitHub Actions to the same Pages address.
 
 ## Controls
 

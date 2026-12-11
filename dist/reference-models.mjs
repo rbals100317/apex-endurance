@@ -9,11 +9,11 @@ function shellShape(a,d){
  const L=d.length/2,W=d.width,proto=a.style==='lmp',gt=a.style==='gt'||a.style==='longtail';
  const width=z=>W*(1-(proto?.25:gt?.115:.055)*Math.exp(-1*((z-.05)/(proto?.91:.80))**2)-(z>0?(gt?.30:proto?.12:.055):(proto?.015:gt?.16:.045))*(Math.abs(z)/L)**8);
  const center=z=>sampled([[-L,a.deck-.08],[-L+.34,a.deck],[-1.15,a.deck],[.0,a.roof[3]-.06],[.80,a.roof[3]-.05],[d.front,a.nose+.08],[L-.25,a.nose],[L,a.nose-.045]],z);
- const top=(x,z)=>{const outer=width(z),t=clamp(Math.abs(x)/outer,0,1),arch=Math.max(Math.exp(-1*((z-d.front)/.48)**2),Math.exp(-1*((z-d.rear)/.50)**2)),shoulder=a.shoulder-.12*(Math.abs(z)/L)**7;
+ const top=(x,z)=>{const outer=width(z),t=clamp(Math.abs(x)/outer,0,1),arch=Math.max(Math.exp(-1*((z-d.front)/.48)**2),Math.exp(-1*((z-d.rear)/.50)**2)),shoulder=a.shoulder-(z>0?(gt?.20:.30):.12)*(Math.abs(z)/L)**5;
   const crown=Math.max(shoulder,...[d.front,d.rear].map((w,i)=>(2*(a.radii?.[i]??.36)+.105)*Math.exp(-1*((z-w)/.48)**2))),blend=clamp((t-.42)/.38,0,1);let y=lerp(center(z),crown,blend)-.035*Math.max(0,(t-.84)/.16);
   if(proto&&z>bfFor(a))y-=.28*Math.exp(-1*((t-.54)/.15)**2)*clamp((z-bfFor(a))/.30,0,1);
-  if(gt){y+=.035*Math.sin(clamp((z+L)/(2*L),0,1)*Math.PI)*(1-t*t);y-=.10*clamp((t-.88)/.12,0,1);}
-  return y;
+  if(gt){y+=.035*Math.sin(clamp((z+L)/(2*L),0,1)*Math.PI)*(1-t*t);y-=.10*clamp((t-.88)/.12,0,1)*(1-arch);}
+  return lerp(y,Math.max(y,opening(z)+.028),clamp((t-.48)/.33,0,1));
  };
  const opening=z=>Math.max(.19,...[d.front,...(a.coveredRear?[]:[d.rear])].map((w,i)=>{const r=a.radii?.[i]??.36,c=r+.032;return Math.abs(z-w)<c?r+.01+Math.sqrt(c*c-(z-w)**2):.19;}));
  return {L,W,width,top,opening};
@@ -33,7 +33,7 @@ function topPatch(node,mat,S,outline,detail=1,lift=.012){
  const center=outline.reduce((v,p)=>[v[0]+p[0]/outline.length,v[1]+p[1]/outline.length],[0,0]),p=[],ix=[],N=outline.length>8?(detail===1?5:3):(detail===1?18:detail>=.5?10:5);
  for(let i=0;i<outline.length;i++){const a=outline[i],b=outline[(i+1)%outline.length];
   // Subdivide triangles in both axes to hug compound curvature.
-  const start=p.length/3;for(let row=0;row<=N;row++)for(let col=0;col<=row;col++){const u=row/N,v=row?col/row:0,x=lerp(center[0],lerp(a[0],b[0],v),u),z=lerp(center[1],lerp(a[1],b[1],v),u);p.push(x,S.top(x,z)+lift+.006,z);}
+  const start=p.length/3;for(let row=0;row<=N;row++)for(let col=0;col<=row;col++){const u=row/N,v=row?col/row:0,z=clamp(lerp(center[1],lerp(a[1],b[1],v),u),-S.L+.004,S.L-.004),x=clamp(lerp(center[0],lerp(a[0],b[0],v),u),-S.width(z)+.004,S.width(z)-.004);p.push(x,S.top(x,z)+lift+.006,z);}
   for(let row=0;row<N;row++)for(let col=0;col<=row;col++){const q=start+row*(row+1)/2+col,r=start+(row+1)*(row+2)/2+col;ix.push(q,r,r+1);if(col<row)ix.push(q,q+1,r+1);}
  }
  return mesh(node,mat,p,ix);
@@ -42,18 +42,13 @@ function topLine(node,mat,S,points,r,detail){const samples=[];for(let i=0;i<poin
 function diskOnTop(node,mat,S,x,z,rx,rz,detail,lift=.012){const N=detail===1?32:16,outline=[];for(let i=0;i<N;i++){const ang=i/N*Math.PI*2;outline.push([x+Math.cos(ang)*rx,z+Math.sin(ang)*rz]);}topPatch(node,mat,S,outline,detail,lift);}
 function lenses(p,a,d,S,m,detail){
  const {dark,lens,red,alloy}=m,L=S.L;
- for(const side of [-1,1]){const key=side>0?'Left':'Right',node=p['light'+key],x=side*d.width*.77,z=L-.26;
+ for(const side of [-1,1]){const key=side>0?'Left':'Right',node=p['light'+key],z=L-(a.style==='groupc'||['vertical','audi','matrix','stack','teardrop','cayman','f1'].includes(a.lamp)?.40:.26),x=side*Math.min(d.width*.77,S.width(z+.20)-.15);
   if(a.lamp==='blank')continue;
-  if(a.style==='groupc'){
-   const y=.41,zf=L+.006,zt=L-.085,half=.18,top=S.top(x,L-.10)+.005;
-   panel(node,dark,[[x-half,y-.09,zf],[x+half,y-.09,zf],[x+half,top,zt],[x-half,top,zt]]);
-   for(const dx of (a.lamp==='nissan'?[0]:[-.083,.083])){oval(node,alloy,[x+dx,(top+y-.09)/2,zf-.028],[.074,(top-y+.09)*.38,.014],[.25,0,0]);oval(node,lens,[x+dx,(top+y-.09)/2,zf-.017],[.055,(top-y+.09)*.29,.009],[.25,0,0]);}
-   continue;
-  }
-  const long=['vertical','audi','matrix','stack','teardrop','cayman','f1'].includes(a.lamp),hx=a.lamp==='cl'?.22:long?.14:.19,hz=long?.34:.20;
+  const long=a.style==='groupc'||['vertical','audi','matrix','stack','teardrop','cayman','f1'].includes(a.lamp),hx=a.lamp==='cl'?.22:long?.14:.19,hz=long?.34:.20;
   const shape=[[x-hx,z-hz],[x+hx*.75,z-hz*.86],[x+hx,z+hz*.70],[x+hx*.60,z+hz],[x-hx*.70,z+hz]];
   topPatch(node,dark,S,shape.map(([x,z])=>[clamp(x,-S.width(z)+.018,S.width(z)-.018),z]),detail,.020);
-  if(['twin','quad','f1'].includes(a.lamp)){const count=a.lamp==='quad'?4:2;for(let i=0;i<count;i++){const xx=x+(i%2?1:-1)*hx*.46,zz=z+(count===4?(i<2?-.085:.085):0);diskOnTop(node,alloy,S,xx,zz,.069,.076,detail,.012);diskOnTop(node,lens,S,xx,zz,.048,.055,detail,.016);}}
+  if(['twin','quad','f1'].includes(a.lamp)){const count=2;for(let i=0;i<count;i++){const xx=x+(i%2?1:-1)*hx*.46,zz=z+(count===4?(i<2?-.085:.085):0);diskOnTop(node,alloy,S,xx,zz,.069,.076,detail,.012);diskOnTop(node,lens,S,xx,zz,.048,.055,detail,.016);}}
+  else if(a.lamp==='nissan'){diskOnTop(node,alloy,S,x,z,.093,.16,detail,.012);diskOnTop(node,lens,S,x,z,.071,.12,detail,.018);}
   else if(a.lamp==='cl'){for(const k of [-1,1])diskOnTop(node,lens,S,x+k*.093,z,.077,.12,detail,.014);}
   else if(a.lamp==='matrix'){for(let row=0;row<4;row++)for(const col of [-1,1])diskOnTop(node,lens,S,x+col*.048,z-.19+row*.105,.026,.036,detail,.014);}
   else if(a.lamp==='stack'){for(let k=0;k<3;k++)diskOnTop(node,lens,S,x,z-.18+k*.16,.075,.062,detail,.014);}
@@ -93,8 +88,9 @@ export function finishReferenceModel(model,type,c){
    bodyStrip(p['panel'+key],paint,a,d,S,side,rearEnd,frontEnd,detail);
    // Sill closes the cabin sides and joins the quarter shells without a floating rail.
    box(p['floor'+key],m.carbon,[side*(W-.12),.19,-.04],[.20,.055,d.length-.22]);
-   const bw=rw+.17;
-   curvedGlass(door,m.glass,[side*bw,base,bf-.03],[side*bw,base,br+.06],[side*rw,H-.055,rr+.02],[side*rw,H-.055,rf-.02],side*.005);
+   const bw=rw+.17,pillar=a.style==='gt'||a.style==='longtail'?.28:.16;
+   curvedGlass(door,m.glass,[side*bw,base,bf-.03],[side*bw,base,br+pillar],[side*rw,H-.055,rr+.02],[side*rw,H-.055,rf-.02],side*.005);
+   panel(p.roof,paint,[[side*bw,base,br],[side*bw,base,br+pillar],[side*rw,H-.055,rr+.02],[side*rw,H-.055,rr-.03]]);
    tube(door,paint,[[side*bw,base,bf],[side*rw,H-.04,rf],[side*rw,H-.04,rr],[side*bw,base,br]],.025,detail);
    tube(door,m.carbon,[[side*bw,base+.012,bf-.03],[side*bw,base+.012,br+.05]],.010,detail);
    if(near){tube(door,m.carbon,[[side*(rw+.01),H-.05,rr+.20],[side*bw,base,br+.35]],.011,detail);box(door,m.carbon,[side*(bw+.009),base+.12,(bf+br)/2],[.012,.013,.18]);}
@@ -105,14 +101,14 @@ export function finishReferenceModel(model,type,c){
    if(type!=='porsche962'){const ix=side*(S.width(intakeZ)+.004),iy=.49;panel(p['panel'+key],m.dark,[[ix,iy-.105,intakeZ-.29],[ix,iy-.12,intakeZ+.30],[ix,iy+.12,intakeZ+.19],[ix,iy+.16,intakeZ-.25]]);
     tube(p['panel'+key],paint,[[ix,iy-.105,intakeZ-.29],[ix,iy+.16,intakeZ-.25],[ix,iy+.12,intakeZ+.19]],.022,detail);
    }
-   if(detail===1&&numberMaterial){const nz=.12,nx=side*(S.width(nz)+.004);part(door,new T.PlaneGeometry(.35,.30),numberMaterial,[nx,.47,nz],[1,1,1],[0,side*Math.PI/2,0]);}
-   if(near){for(let k=0;k<(detail===1?6:3);k++){const z=d.front-.15+k*.065,x=side*W*.81;topLine(p['fenderF'+corner],m.dark,S,[[x-side*.105,z],[x+side*.105,z]],.008,detail);}
+   if(detail===1&&numberMaterial){const nz=.12,nx=side*(Math.max(S.width(nz-.175),S.width(nz+.175))+.024);part(door,new T.PlaneGeometry(.35,.30),numberMaterial,[nx,.47,nz],[1,1,1],[0,side*Math.PI/2,0]);}
+   if(near){for(let k=0;k<(detail===1?6:3);k++){const z=d.front-.15+k*.065,x=side*W*.81;topPatch(p['fenderF'+corner],m.dark,S,[[x-.095,z-.009],[x+.095,z-.009],[x+.095,z+.009],[x-.095,z+.009]],.2,.007);}
     tube(door,m.dark,[[side*S.width(frontEnd-.08),.30,frontEnd-.08],[side*S.width(.3),.48,.3],[side*S.width(rearEnd+.1),.30,rearEnd+.1]],.004,detail);
    }
   }
   // Compound curved glazing and a closed roof cap; no exterior roll-cage overlay.
   curvedGlass(p.windscreen,m.glass,[-rw-.17,base,bf],[rw+.17,base,bf],[rw,H-.05,rf],[-rw,H-.05,rf],.05);
-  part(p.roof,loft([[rr-.07,rw*.90,H-.055,.025],[(rr+rf)/2,rw,H-.021,.021],[rf+.04,rw*.91,H-.05,.022]],steps,div),paint);
+  part(p.roof,loft([[rr-.07,rw*.90,H-.055,.025],[rr+.10,rw*.98,H-.045,.038],[(rr+rf)/2,rw,H-.035,.035],[rf-.10,rw*.98,H-.045,.038],[rf+.04,rw*.91,H-.05,.022]],steps,div),paint);
   curvedGlass(p.rearWindow,m.glass,[rw+.17,base,br],[-rw-.17,base,br],[-rw,H-.06,rr],[rw,H-.06,rr],-.035);
   for(const z of [bf,br])tube(z===bf?p.windscreen:p.rearWindow,m.carbon,[[-rw-.17,base+.004,z],[0,base+.015,z],[rw+.17,base+.004,z]],.014,detail);
   if(near)tube(p.windscreen,m.carbon,[[.08,base+.02,bf+.015],[.22,H-.12,rf+.13]],.008,detail);

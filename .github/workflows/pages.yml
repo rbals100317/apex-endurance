@@ -23,9 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Inspect official model references
-        if: github.ref == 'refs/heads/codex/reference-models'
-        run: node scripts/reference-images.mjs
       - run: npm run check
       - run: npm test
       - run: npm install --no-save --package-lock=false playwright

@@ -6,7 +6,7 @@ import {EnduranceSim} from '../dist/endurance-sim.mjs';
 import {preset,buildTrack} from '../dist/track.mjs';
 import {vehicleSpecs} from '../dist/vehicle-types.mjs';
 import {catalog} from '../dist/endurance-catalog.mjs';
-import {makeCar,applyVehicleDamage} from '../dist/vehicles.mjs';
+import {makeCar,applyVehicleDamage,updateTyreVisuals} from '../dist/vehicles.mjs';
 const track=buildTrack(preset('speed'));
 const race=(options={})=>new EnduranceSim(track,{car:'porsche919evo',count:0,difficulty:.9,gridClass:'legends',duration:720,weather:'clear',lighting:'day',compound:'medium',wearRate:1,steering:'easy',setup:'balance',seed:42,...options});
 const thermal=(s,seconds,dt=.25)=>{for(let i=0;i<Math.round(seconds/dt);i++){s.time+=dt;stepHealth(s,s.player,dt);}};
@@ -34,5 +34,12 @@ test('reference rebuilt models use their own proportions and aligned wheel pivot
    assert.equal(w.userData.baseZ,w.position.z);
   }
   assert.ok(u.deformables.length>=10,type+' damage ownership');
+ }
+});
+
+test('reference tyre diameters survive driving and puncture recovery',()=>{
+ for(const type of ['mazda787b','nissanr92cp','oreca07']){
+  const m=makeCar(type,vehicleSpecs[type].color,1),v=race({car:type}).player;
+  for(const w of m.userData.animatedWheels){const y=w.position.y,s=w.scale.y;updateTyreVisuals(m,v);assert.equal(w.position.y,y);assert.equal(w.scale.y,s);v.tyres[w.userData.tyreKey].puncture=true;updateTyreVisuals(m,v);assert.ok(w.position.y<y);v.tyres[w.userData.tyreKey].puncture=false;updateTyreVisuals(m,v);assert.equal(w.position.y,y);assert.equal(w.scale.y,s);}
  }
 });
