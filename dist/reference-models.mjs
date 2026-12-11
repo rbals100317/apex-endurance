@@ -6,11 +6,11 @@ function mesh(node,material,points,indices){const g=new T.BufferGeometry();g.set
 function sampled(points,t){for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1];if(t<=b[0]){let k=clamp((t-a[0])/(b[0]-a[0]),0,1);k=k*k*(3-2*k);return lerp(a[1],b[1],k);}}return points.at(-1)[1];}
 function shellShape(a,d){
  const L=d.length/2,W=d.width,proto=a.style==='lmp',gt=a.style==='gt';
- const width=z=>W*(1-.10*Math.exp(-((z-.05)/.82)**2)-(gt?.16:.08)*(Math.abs(z)/L)**8);
+ const width=z=>W*(1-.10*Math.exp(-1*((z-.05)/.82)**2)-(gt?.16:.08)*(Math.abs(z)/L)**8);
  const center=z=>sampled([[-L,a.deck-.08],[-L+.34,a.deck],[-1.15,a.deck],[.0,a.roof[3]-.06],[.80,a.roof[3]-.05],[d.front,a.nose+.08],[L-.25,a.nose],[L,a.nose-.045]],z);
- const top=(x,z)=>{const outer=width(z),t=clamp(Math.abs(x)/outer,0,1),arch=Math.max(Math.exp(-((z-d.front)/.48)**2),Math.exp(-((z-d.rear)/.50)**2)),shoulder=a.shoulder-.12*(Math.abs(z)/L)**7;
+ const top=(x,z)=>{const outer=width(z),t=clamp(Math.abs(x)/outer,0,1),arch=Math.max(Math.exp(-1*((z-d.front)/.48)**2),Math.exp(-1*((z-d.rear)/.50)**2)),shoulder=a.shoulder-.12*(Math.abs(z)/L)**7;
   const crown=Math.max(shoulder,.785*arch),blend=clamp((t-.42)/.38,0,1);let y=lerp(center(z),crown,blend)-.035*Math.max(0,(t-.84)/.16);
-  if(proto&&z>.7&&z<L-.25)y-=.10*Math.exp(-((t-.54)/.16)**2);
+  if(proto&&z>.7&&z<L-.25)y-=.10*Math.exp(-1*((t-.54)/.16)**2);
   return y;
  };
  const opening=z=>Math.max(.19,...[d.front,...(a.coveredRear?[]:[d.rear])].map(w=>Math.abs(z-w)<.40?.37+Math.sqrt(.40**2-(z-w)**2):.19));
@@ -45,7 +45,7 @@ function lenses(p,a,d,S,m,detail){
   if(a.style==='groupc'){
    const y=.41,zf=L+.006,zt=L-.085,half=.18,top=S.top(x,L-.10)+.005;
    panel(node,dark,[[x-half,y-.09,zf],[x+half,y-.09,zf],[x+half,top,zt],[x-half,top,zt]]);
-   for(const dx of [-.083,.083]){oval(node,alloy,[x+dx,(top+y-.09)/2,zf-.028],[.074,(top-y+.09)*.38,.014],[.25,0,0]);oval(node,lens,[x+dx,(top+y-.09)/2,zf-.017],[.055,(top-y+.09)*.29,.009],[.25,0,0]);}
+   for(const dx of (a.lamp==='nissan'?[0]:[-.083,.083])){oval(node,alloy,[x+dx,(top+y-.09)/2,zf-.028],[.074,(top-y+.09)*.38,.014],[.25,0,0]);oval(node,lens,[x+dx,(top+y-.09)/2,zf-.017],[.055,(top-y+.09)*.29,.009],[.25,0,0]);}
    continue;
   }
   const long=['vertical','audi','matrix','stack','teardrop','cayman','f1'].includes(a.lamp),hx=a.lamp==='cl'?.22:long?.14:.19,hz=long?.34:.20;
@@ -115,7 +115,7 @@ export function finishReferenceModel(model,type,c){
   if(a.fin)panel(p.engineCover,paint,[[0,a.deck,-L+.20],[0,H-.01,-L+.20],[0,H-.01,rr-.04],[0,a.deck,br-.05]]);
   const [span,chord,wy]=a.wing,wz=-L+chord*.48+.015;
   for(const side of [-1,1]){
-   tube(p.rearWing,m.carbon,[[side*.48,a.deck-.01,wz+.17],[side*.48,wy-.04,wz+.06]],.024,detail);
+   tube(p.rearWing,m.carbon,type==='gt4_cayman'?[[side*.48,a.deck-.01,wz+.20],[side*.48,wy+.07,wz+.25],[side*.48,wy+.08,wz-.03],[side*.48,wy-.01,wz-.06]]:[[side*.48,a.deck-.01,wz+.17],[side*.48,wy-.04,wz+.06]],.024,detail);
    const key=side>0?'Left':'Right';panel(p['rearEndplate'+key],m.carbon,[[side*span/2,a.evo?.32:wy-.12,wz-chord*.50],[side*span/2,a.evo?.32:wy-.12,wz+chord*.51],[side*span/2,wy+.055,wz+chord*.51],[side*span/2,wy+.07,wz-chord*.50]]);
   }
   wing(p.rearWing,m.carbon,{span,chord,y:wy-.035,z:wz,angle:.025,sweep:.015,detail});
@@ -126,6 +126,13 @@ export function finishReferenceModel(model,type,c){
   box(p.frontBumper,paint,[0,.225,L-.02],[W*1.5,.04,.065]);
   if(type==='gt4_amg')for(let k=-7;k<=7;k++)box(p.frontBumper,m.alloy,[k*.071,.33,L+.004],[.013,.14,.012]);
   if(type==='mercedesclr'){box(p.frontBumper,m.alloy,[0,.35,L+.006],[.59,.014,.015]);part(p.frontBumper,new T.TorusGeometry(.055,.006,5,24),m.alloy,[0,.35,L+.016]);for(let k=0;k<3;k++){const a0=k*Math.PI*2/3;tube(p.frontBumper,m.alloy,[[0,.35,L+.02],[Math.sin(a0)*.048,.35+Math.cos(a0)*.048,L+.02]],.004,detail);}}
+  // Returned front/rear faces close the shell; keep actual cooling apertures open.
+  for(const end of [-1,1]){
+   const node=end>0?p.frontBumper:p.rearBumper,z=end*L+end*.002,N=detail===1?64:28,points=[],indices=[];
+   for(let i=0;i<=N;i++){const x=lerp(-S.width(end*L),S.width(end*L),i/N),top=S.top(x,end*L);for(const y of [.19,.25,.41,top])points.push(x,Math.min(y,top),z);}
+   for(let i=0;i<N;i++)for(let row=0;row<3;row++){const x=lerp(-S.width(end*L),S.width(end*L),(i+.5)/N),holeWidth=type==='toyotagtone'?.36:type==='gt4_amg'?1.20:.78;if(end>0&&row===1&&Math.abs(x)<holeWidth/2)continue;const b=i*4+row;indices.push(b,b+4,b+1,b+1,b+4,b+5);}
+   mesh(node,paint,points,indices);
+  }
   lenses(p,a,d,S,m,detail);
   if(near){for(let k=-3;k<=3;k++)box(p.diffuser,m.carbon,[k*.20,.23,-L+.23],[.012,.15,.48],[.10,0,0]);box(p.engine,m.dark,[0,.47,-.95],[.65,.30,.68]);for(const side of [-1,1]){box(p['radiator'+(side>0?'Left':'Right')],m.alloy,[side*.60,.45,-.7],[.05,.25,.40]);for(const z of [d.front,d.rear])tube(p['suspension'+(z>0?'F':'R')+(side>0?'L':'R')],m.carbon,[[side*.28,.34,z-.18],[side*.76,.37,z],[side*.28,.34,z+.18]],.013,detail);part(p.exhaust,new T.CylinderGeometry(.037,.04,.15,12,1,true),m.alloy,[side*.30,.32,-L+.055],[1,1,1],[Math.PI/2,0,0]);}}
   // Variant-specific paint geometry stays on its owning body panel.
