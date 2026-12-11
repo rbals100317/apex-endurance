@@ -26,21 +26,6 @@ function label(text,color='#f2f0dd',background='#17292c'){
  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map,side:T.DoubleSide,transparent:!background,alphaTest:.1,roughness:.9});
 }
 
-// Higher-resolution ground along the circuit fills gaps in the distant terrain
-// grid, especially around the Corkscrew, Raidillon and mountain hairpins.
-export function circuitGroundBand(world,extent){
- const {track,root}=world,p=[],colors=[],ix=[],style=landscapeStyle(track),dark=new T.Color(style.dark),light=new T.Color(style.light),steps=[0,3,8,16,28,45,65,90,extent];
- for(const side of [-1,1]){
-  const begin=p.length/3,rows=Math.ceil(track.length/7),cols=steps.length;
-  for(let i=0;i<=rows;i++){
-   const q=track.at(i/rows*track.length);
-   for(const step of steps){const off=side*(q.width/2+2+step),v=q.p.clone().addScaledVector(q.normal,off),y=world.ground(v.x,v.z);p.push(v.x,y+.02,v.z);const c=dark.clone().lerp(light,.5+.13*Math.sin(v.x*.024)*Math.cos(v.z*.021));colors.push(c.r,c.g,c.b);}
-  }
-  for(let i=0;i<rows;i++)for(let j=0;j<cols-1;j++){const k=begin+i*cols+j;ix.push(k,k+cols,k+1,k+1,k+cols,k+cols+1);}
- }
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(ix);g.computeVertexNormals();const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide}));mesh.name='Conforming trackside terrain';mesh.receiveShadow=true;root.add(mesh);return mesh;
-}
-
 export function addCircuitEnvironment(world){
  const {track,root}=world,key=track.circuitKey,style=landscapeStyle(track),group=new T.Group();group.name='Edition 8 circuit facilities';root.add(group);
  const cube=new T.BoxGeometry(1,1,1),steel=material(0x596165),concrete=material(0xb4b4a4),dark=material(0x293235),white=material(0xe0e1d4),accent=material(style.accent),glass=new T.MeshStandardMaterial({color:0x526d78,roughness:.32,metalness:.25});

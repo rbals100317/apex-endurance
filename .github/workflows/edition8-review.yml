@@ -42,4 +42,4 @@ jobs:
         if: always()
         with:
           name: circuit-review
-          path: ../work/circuit-review
+          path: /home/runner/work/apex-endurance/work/circuit-review
