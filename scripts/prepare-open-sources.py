@@ -3,6 +3,7 @@ Blender 4.5: -- source-directory canonical-output-directory
 The source hashes and individual CC BY notices are recorded in open-model-sources.json.
 """
 import bpy,sys,os,json,math
+import numpy as np
 from mathutils import Matrix,Vector
 src,out=sys.argv[sys.argv.index('--')+1:][:2]
 os.makedirs(out,exist_ok=True)
@@ -10,8 +11,19 @@ entries=json.load(open(os.path.join(os.path.dirname(__file__),'open-model-source
 wheel_names=['WHEEL_LF','WHEEL_RF','WHEEL_LR','WHEEL_RR']
 def bounds(objects):
     bpy.context.view_layer.update()
-    pts=[o.matrix_world@Vector(v) for o in objects for v in o.bound_box]
-    return Vector([min(v[i] for v in pts) for i in range(3)]),Vector([max(v[i] for v in pts) for i in range(3)])
+    lows=[];highs=[]
+    for obj in objects:
+        # Imported primitives and separated meshes can retain unused accessor vertices.
+        # Only indexed face vertices contribute to the rendered wheel and its axis.
+        used=np.unique(np.fromiter((v for p in obj.data.polygons for v in p.vertices),dtype=np.int32))
+        if not len(used):continue
+        coords=np.empty(len(obj.data.vertices)*3,dtype=np.float32)
+        obj.data.vertices.foreach_get('co',coords);coords=coords.reshape((-1,3))[used]
+        world=np.array(obj.matrix_world)
+        coords=coords@world[:3,:3].T+world[:3,3]
+        lows.append(coords.min(axis=0));highs.append(coords.max(axis=0))
+    if not lows:raise RuntimeError('No indexed geometry for bounds')
+    return Vector(np.min(lows,axis=0)),Vector(np.max(highs,axis=0))
 def components(mesh):
     parent=list(range(len(mesh.vertices)))
     def find(a):
@@ -142,7 +154,9 @@ for entry in entries:
         if not objects:raise RuntimeError('Missing actual wheel mesh: '+type_id+' '+name)
         a,b=bounds(objects);pivot=(a+b)/2
         print('OPEN_WHEEL',json.dumps({'type':type_id,'wheel':name,'center':list(pivot),'size':list(b-a),'objects':[o.name for o in objects]}),flush=True)
-        if abs(pivot.x)<.6 or (b-a).x>.7:raise RuntimeError('Wheel assembly spans both sides: '+type_id+' '+name)
+        if abs(pivot.x)<.6 or (b-a).x>.7:
+            print('WHEEL_DIAGNOSTIC',json.dumps([{'object':o.name,'bounds':[list(v) for v in bounds([o])],'matrix':[list(v) for v in o.matrix_world],'materials':[(m.name,m.get('openAssembly')) for m in o.data.materials]} for o in objects]),flush=True)
+            raise RuntimeError('Wheel assembly spans both sides: '+type_id+' '+name)
         group=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(group);group.parent=rig;group.location=pivot
         for obj in objects:obj.parent=group;obj.matrix_parent_inverse=Matrix.Translation(-pivot)
         wheels[name]=list(pivot)
