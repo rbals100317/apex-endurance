@@ -64,6 +64,7 @@ export function finishReferenceModel(model,type,c){
   }
   if(a.scoop){part(p.roof,loft([[rr-.15,.095,H-.045,.046],[rf-.25,.125,H+.016,.037],[rf-.05,.11,H+.015,.032]],steps,div),paint);oval(p.roof,m.dark,[0,H+.016,rf-.035],[.09,.023,.009]);}
   if(a.fin)grid(p.engineCover,paint,24,2,(u,v)=>{const z=lerp(-L+.20,rr-.04,u);return[0,lerp(S.top(0,z)-.01,H-.01,v),z];});
+  if(!a.wingless){
   const [span,chord,wy]=a.wing,wz=-L+chord*.48+.015;
   for(const side of [-1,1]){
    tube(p.rearWing,m.carbon,a.swan?[[side*.48,S.top(side*.48,wz+.20)-.015,S.surfaceZ(side*.48,wz+.20)],[side*.48,wy+.07,wz+.25],[side*.48,wy+.08,wz-.03],[side*.48,wy-.01,wz-.06]]:[[side*.48,S.top(side*.48,wz+.17)-.015,S.surfaceZ(side*.48,wz+.17)],[side*.48,wy-.04,wz+.06]],.024,detail);
@@ -71,6 +72,7 @@ export function finishReferenceModel(model,type,c){
   }
   wing(p.rearWing,m.carbon,{span,chord,y:wy-.035,z:wz,angle:.025,sweep:.015,detail});
   if(a.evo){wing(p.rearFlap,m.carbon,{span:span*.97,chord:.21,y:wy+.012,z:wz-.16,angle:.02,detail});for(const side of [-1,1])panel(p['floor'+(side>0?'Left':'Right')],m.carbon,[[side*(W-.04),.14,-L+.1],[side*(W-.04),.14,L-.10],[side*(W-.04),.25,L-.18],[side*(W-.04),.25,-L+.2]]);}
+  }
   wing(p.frontWing,m.carbon,{span:W*1.94,chord:a.evo?.39:.20,y:.19,z:L-.11,angle:.008,sweep:.02,detail});
   buildFascias(p,a,d,S,m,paint,detail,type);
   buildPhotoLights(p,a,d,S,m,detail);

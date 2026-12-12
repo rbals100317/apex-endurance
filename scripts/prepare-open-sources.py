@@ -90,6 +90,10 @@ for entry in entries:
         chain=[];p=obj
         while p:chain.append(p.name);p=p.parent
         label=' '.join(chain)
+        if ((type_id=='alfa33' and 'Seats' in chain) or
+            (type_id=='toyota7' and any(k in chain for k in ['Cube.004','Cube.005'])) or
+            (type_id=='dome_rl80' and ('Plane001' in chain or 'seat_zbrush' in label))):
+            bpy.data.objects.remove(obj,do_unlink=True);continue
         # Reviewed seat meshes in the two additional sources; no driver/seat props.
         if type_id=='audi_r8_lmp' and 'Cube.008' in chain:
             bpy.data.objects.remove(obj,do_unlink=True);continue
@@ -112,6 +116,16 @@ for entry in entries:
     if entry.get('rotationZ'):
         transform=Matrix.Rotation(math.radians(entry['rotationZ']),4,'Z')
         for obj in meshes:obj.data.transform(transform)
+    if type_id=='toyotagtone':
+        # The second mirror is displaced. Reflect the complete first assembly
+        # across the body centre before computing the vehicle bounding box.
+        for obj in meshes:
+            if 'Retrovisor 2' not in obj['sourceLabel']:continue
+            match=next(o for o in meshes if o.name==obj.name.replace('Retrovisor 2','Retrovisor 1'))
+            obj.data=match.data.copy()
+            centre=sum(v.x for v in bounds([next(o for o in meshes if o.name=='Carroceria_0')]))/2
+            obj.data.transform(Matrix.Translation((2*centre,0,0))@Matrix.Diagonal((-1,1,1,1)))
+            obj.data.flip_normals()
     lo,hi=bounds(meshes)
     if entry.get('targetLength'):
         transform=Matrix.Scale(entry['targetLength']/(hi.y-lo.y),4)
@@ -121,6 +135,38 @@ for entry in entries:
     offset=Vector((-(lo.x+hi.x)/2,-(lo.y+hi.y)/2,-lo.z))
     for obj in meshes:
         obj.data.transform(Matrix.Translation(offset));obj.data.update()
+    if type_id=='toyotagtone':
+        # Scale the original stylised profile to match the TS020 silhouette.
+        for obj in meshes:
+            # Keep the wheels circular around their own axles.
+            wheel=obj.name.startswith(('Rueda ','Rin ','Disco de Frenos ','Freno '))
+            axle=-1.439 if obj.data.vertices[0].co.y<0 else 1.362
+            transform=Matrix.Diagonal((.94,.785 if wheel else 1,.785,1))
+            if wheel:transform=Matrix.Translation((0,axle*(1-.785),0))@transform
+            obj.data.transform(transform)
+            for face in obj.data.polygons:face.use_smooth=True
+            obj.data.set_sharp_from_angle(angle=math.radians(34))
+    if type_id=='peugeot9x8':
+        # 9X8no Sponsor is a shell. Reuse the four complete CC BY R18
+        # assemblies. Match each wheel to the measured arch, retain its UVs.
+        for obj in meshes:obj.data.transform(Matrix.Translation((0,0,.055)))
+        bpy.ops.import_scene.gltf(filepath=os.path.join(out,'audi_r18-decoded.glb'))
+        bpy.context.view_layer.update()
+        imported=[o for o in bpy.context.scene.objects if o not in meshes]
+        for obj in imported:
+            if obj.type!='MESH':continue
+            node=obj.parent
+            while node and node.name not in wheel_names:node=node.parent
+            if not node:continue
+            original=node.matrix_world.translation
+            x=.822 if node.name[6]=='L' else -.822
+            y=-1.455 if node.name[-1]=='F' else 1.585
+            m=Matrix.Translation((x,y,.34))@Matrix.Translation(-original)@obj.matrix_world
+            obj.data=obj.data.copy();obj.data.transform(m);obj.parent=None
+            obj.matrix_world=Matrix.Identity(4);obj['wheelGroup']=node.name
+            obj['sourceLabel']='Godheim R18 wheel';meshes.append(obj)
+        for obj in imported:
+            if obj not in meshes:bpy.data.objects.remove(obj,do_unlink=True)
     style_model(type_id,meshes)
     if type_id in ['audi_r8_lmp','lambo_rsv','ferrari458gt2']:
         for mat in bpy.data.materials:
@@ -135,7 +181,7 @@ for entry in entries:
                     mat.name='R8_silver_paint'
 
     # Reduce the 4-million-triangle 919 before assembly splitting. Small trim stays intact.
-    if type_id in ['porsche919','porsche919evo']:
+    if type_id in ['porsche919','porsche919evo','mclaren650','toyota7']:
         total=sum(len(o.data.polygons) for o in meshes)
         ratio=min(1,190000/total)
         for obj in meshes:
@@ -169,7 +215,24 @@ for entry in entries:
         words=label.split()
         for word,key in known.items():
             if word in words:bucket=key;break
-        labels=[bucket]*len(obj.data.polygons)
+        if type_id=='mclaren650':
+            for kind,corner in [('Ft.L','LF'),('Ft.R','RF'),('Bk.L','LR'),('Bk.R','RR')]:
+                if 'Wheel_'+kind in label:bucket='WHEEL_'+corner
+        if type_id=='alfa33':
+            for corner in ('FL','FR','RL','RR'):
+                if 'Tire_'+corner in label or 'Wheels_'+corner in label:bucket='WHEEL_'+corner[::-1]
+        if type_id=='toyotagtone' and obj.name.startswith(('Rueda ','Rin ','Disco de Frenos ','Freno ')):
+            a,b=bounds([obj]);center=(a+b)/2
+            bucket='WHEEL_'+('L' if center.x>0 else 'R')+('F' if center.y<0 else 'R')
+        labels=[obj.get('wheelGroup',bucket)]*len(obj.data.polygons)
+        if ((type_id=='mazda_rx7' and label.startswith(('aaWheels_','aaTyres_'))) or
+            (type_id=='toyota7' and label.startswith(('0Front Wheels','0Back Wheels'))) or
+            (type_id=='dome_rl80' and 'dome_RUEDAS' in label)):
+            for face in obj.data.polygons:
+                # These two models include non-rotating shafts in the wheel mesh.
+                if any(abs(obj.data.vertices[i].co.x)<.455 for i in face.vertices):continue
+                c=face.center
+                labels[face.index]='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
         if type_id in ['porsche919','porsche919evo'] and any(w in label for w in ['Tyre','Wheel Front','Wheel Back']):
             for p in obj.data.polygons:
                 c=sum((obj.data.vertices[i].co for i in p.vertices),Vector())/len(p.vertices)

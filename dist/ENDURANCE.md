@@ -1,13 +1,14 @@
-# APEX Endurance — Edition 9
+# APEX Endurance — Edition 10
 
 APEX Circuit Studio를 기반으로 만든 3D 멀티클래스 내구 레이스 팬 게임입니다. 원본의 서킷 생성, 차량 모델, 운전 물리, AI, 충돌·파손, 피트, 엔진 사운드를 재사용하고 내구 레이스 시스템과 독립 로비를 추가했습니다.
 
-## 클래스와 차량 — 9개 클래스 / 32대
+## 클래스와 차량 — 10개 클래스 / 38대
 
-- **HYPERCAR:** Ferrari 499P, Toyota GR010 HYBRID, Porsche 963, Cadillac V-Series.R, BMW M Hybrid V8
+- **HYPERCAR:** Ferrari 499P, Toyota GR010 HYBRID, Porsche 963, Cadillac V-Series.R, BMW M Hybrid V8, Peugeot 9X8
 - **LMP2:** Oreca 07 Gibson
-- **GT3:** Porsche 911 GT3 R, Ferrari 296 GT3, Mercedes-AMG GT3, Aston Martin Vantage GT3, McLaren 720S GT3 Evo, BMW M4 GT3 EVO, Lamborghini Huracan GT3 EVO2, Audi R8 LMS GT3, Ford Mustang GT3
-- **GTE / GT2:** Ferrari 458 Italia GT2
+- **GT3:** Porsche 911 GT3 R, Ferrari 296 GT3, Mercedes-AMG GT3, Aston Martin Vantage GT3, McLaren 720S GT3 Evo, McLaren 650S GT3, BMW M4 GT3 EVO, Lamborghini Huracan GT3 EVO2, Audi R8 LMS GT3, Ford Mustang GT3
+- **ENDURANCE GT** · Ferrari 458 Italia GT2, Mazda RX-7 IMSA GTO
+- **CLASSIC** · Toyota 7, Alfa Romeo 33 TT 12, Dome Zero RL80
 - **GT4:** Porsche 718 Cayman GT4 RS, Mercedes-AMG GT4
 - **GROUP C:** Mazda 787B, Porsche 962 C, Sauber-Mercedes C9, Jaguar XJR-9, Nissan R92CP
 - **GT1 / LMGTP:** Mercedes-Benz CLR, Toyota GT-One TS020, Porsche 911 GT1-98, McLaren F1 GTR Longtail, Lamborghini Murciélago R-SV GT1
@@ -42,7 +43,7 @@ GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다
 
 ## 모델과 출처
 
-32대 중 14대는 출처와 라이선스를 확인한 외부 제작 모델을 사용하고, 나머지 18대는 사진 참조 모델을 사용합니다. 919 Evo는 2017년형 919 외형을 바탕으로 공력 부품을 수정한 게임용 모델입니다. 자세한 출처와 각색 범위는 [모델 크레딧](MODEL_CREDITS.md)을 참고하세요. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
+38대 중 21대는 출처와 라이선스를 확인한 외부 제작 모델을 사용하고, 나머지 17대는 사진 참조 모델을 사용합니다. 919 Evo는 2017년형 919 외형을 바탕으로 공력 부품을 수정한 게임용 모델입니다. 자세한 출처와 각색 범위는 [모델 크레딧](MODEL_CREDITS.md)을 참고하세요. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
 
 - 원본: https://github.com/rbals100317/apex-circuit-studio
 - Mazda 787B: https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/
@@ -60,6 +61,10 @@ GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다
 ## Edition 02
 
 Curved heritage bodywork, supported aero hardware and three distance LODs. Engine temperature, coolant/oil leaks, brake fade, warnings and thermal power reduction are simulated in elapsed seconds. Persistent overheating or major powertrain/wheel damage can cause DNF. Full pit service restores cooling and fluids; tyre-only service does not repair leaks. These are game balance values, not real vehicle operating guidance. H opens vehicle status; pit strategy and optional standings/map remain collapsed by default.
+
+## Edition 10
+
+[3D 모델 자료실](https://rbals100317.github.io/apex-endurance/models.html)에서 공개 GLB와 편집용 Blender 파일을 받을 수 있습니다. 9X8에는 Audi R18의 휠을 장착했고, Toyota GT-One의 외형은 저폴리곤 TS020 원본을 다듬어 교체했습니다. 6종을 새로 추가하고, 플레이어와 AI의 기본 그립을 9판보다 8% 올렸습니다. ENDURANCE GT와 CLASSIC은 시대가 다른 자동차를 함께 달리게 한 게임용 분류입니다.
 
 ## Edition 9
 

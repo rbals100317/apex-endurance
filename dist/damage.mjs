@@ -1,5 +1,5 @@
 import {bodyConfig} from './vehicle-types.mjs';
-import {detailedComponentKeys,damageDetailedParts} from './vehicle-parts.mjs';
+import {detailedComponentKeys,damageDetailedParts,partsFor} from './vehicle-parts.mjs';
 import {tyreGrip,wheelKeys} from './conditions.mjs';
 import {clamp} from './track.mjs';
 export const freshDamage=()=>({front:0,rear:0,left:0,right:0,engine:0,tyres:0,body:0});
@@ -20,7 +20,7 @@ export function damageImpact(v,speed,side,front=true){
  if(speed<4)return [];const d=v.damage,a=Math.min(1,clamp(Math.pow((speed-3)/43,1.25),.015,.92)*1.2),old={...v.detached},lateral=side!==0;
  d.body=clamp(d.body+a*.56,0,1);if(lateral){const key=side>0?'right':'left';d[key]=clamp(d[key]+a*.96,0,1);d.tyres=clamp(d.tyres+a*.38,0,1);d[front?'front':'rear']=clamp(d[front?'front':'rear']+a*.35,0,1);}else d[front?'front':'rear']=clamp(d[front?'front':'rear']+a*1.15,0,1);
  d.engine=clamp(d.engine+a*((bodyConfig(v.type)?.engineZ>0)?(front?.47:.18):(front?.18:.47)),0,1);
- if(d.front>.57)v.detached.frontWing=true;if(d.rear>.63)v.detached.rearWing=true;
+ if(d.front>.57)v.detached.frontWing=true;if(d.rear>.63&&partsFor(v.type).some(part=>part.key==='rearWing'))v.detached.rearWing=true;
  if(d.left>.86){v.detached[front?'wheelFL':'wheelRL']=true;d.tyres=Math.max(d.tyres,.75);}if(d.right>.86){v.detached[front?'wheelFR':'wheelRR']=true;d.tyres=Math.max(d.tyres,.75);}
  if((d.front>.75))v.detached.hood=true;
  if(d.left>.5)v.detached.panelLeft=true;if(d.right>.5)v.detached.panelRight=true;

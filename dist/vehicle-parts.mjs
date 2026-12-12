@@ -49,6 +49,7 @@ const catalogs=Object.fromEntries(['hypercar','gt3'].map(type=>[type,defs.filter
 catalogs.gt3=catalogs.gt3.map(d=>({...d,position:[...d.position]}));
 for(const type of Object.keys(vehicleSpecs)){if(catalogs[type])continue;const base=isGT3(type)?'gt3':('hypercar');catalogs[type]=catalogs[base].map(d=>({...d,types:[type],position:[...d.position]}));}
 delete catalogs.hypercar;
+catalogs.peugeot9x8=catalogs.peugeot9x8.filter(p=>p.key!=='rearWing'&&p.parent!=='rearWing');
 for(const [type,c] of Object.entries(gt3Models)){for(const d of catalogs[type])if(d.key==='engine'){d.name=c.engine;d.position=[0,c.engineZ];}else if(d.key==='hood'&&type==='gt3_bmw')d.name='보닛 · 프런트 엔진 커버';}
 for(const [type,catalog] of Object.entries(catalogs)){const dim=modelDimensions[type];for(const part of catalog){if(/^(wheel|suspension|brake|fender)[FR][LR]$/.test(part.key)){const axle=part.key.slice(-2,-1);part.position=[part.position[0],axle==='F'?dim.front:dim.rear];}if(part.key==='frontBumper')part.position=[0,dim.length/2];if(part.key.startsWith('lightRear'))part.position=[part.position[0],-dim.length/2];}}
 export const partsFor=type=>catalogs[type]||[];

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 모델 자료실 · APEX Endurance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111416;color:#f4f5f5;font:15px/1.6 Arial,sans-serif;word-break:keep-all}
+main{max-width:1320px;padding:28px clamp(18px,4vw,60px) 80px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #344045;padding-bottom:20px}
+header a:first-child{color:#e8ff83;font-style:italic;letter-spacing:-.5px}a{color:inherit;text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+h1{margin:38px 0 8px;letter-spacing:-2px;font-size:clamp(30px,5vw,52px);line-height:1.15}
+p{margin:8px 0 24px;color:#bac6c9;max-width:800px}
+#cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+article{background:#1d2327;display:flex;flex-direction:column;overflow:hidden;border-radius:10px;border:1px solid #2c3437}
+img{width:100%;aspect-ratio:2/1;object-fit:cover}
+section{padding:18px;display:flex;flex-direction:column;flex:1}
+h2{font-size:21px;line-height:1.2;margin:6px 0 10px;letter-spacing:-.55px}
+small{font-size:12px;font-weight:bold;letter-spacing:.7px;color:#e8ff83}
+article p{margin:0 0 16px;font-size:13px;overflow-wrap:anywhere}
+nav{display:flex;gap:8px;margin-top:auto}
+nav a{flex:1;padding:11px 3px;text-align:center;border-radius:5px;background:#344249;font-size:13px}
+nav a:last-child{background:#e8ff83;color:#111416}
+details{margin-top:26px;color:#ced5d7}summary{cursor:pointer;font-weight:bold}#missing{line-height:1.9}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./">← APEX / ENDURANCE</a><a href="MODEL_CREDITS.md">제작자 및 라이선스 ↗</a></header>
+<h1>3D 모델 자료실</h1>
+<p>원본 GLB는 제작자나 공개 아카이브에서 제공한 파일입니다. Blender ZIP에는 게임에 맞게 손본 편집용 .blend 파일과 출처, 라이선스 안내가 들어 있습니다. 각 모델의 이용 조건을 확인해 주세요.</p>
+<div id="cards" aria-live="polite">목록을 불러오는 중…</div>
+<details><summary id="count">사진을 참고해 만든 차량</summary><p id="missing"></p></details>
+</main>
+<script type="module">
+import {catalog,classes,debutCars} from './endurance-catalog.mjs';
+import {vehicleSpecs} from './vehicle-types.mjs';
+import {studioCatalog} from './studio-assets.mjs';
+const cards=document.querySelector('#cards');
+const note={
+ peugeot9x8:'원본은 차체만 포함합니다. 게임용 파일에는 Godheim의 Audi R18 휠을 장착했습니다.',
+ toyotagtone:'저폴리곤 원본의 미러와 휠을 정렬하고 차체 비율을 조정했습니다.',
+ porsche919evo:'2017년형 919 Hybrid를 바탕으로 게임용 공력 부품을 변경했습니다.',
+ gt4_cayman:'718 Cayman GT4 RS 원본을 바탕으로 게임용 도색을 적용했습니다.',
+ mazda787b:'원본 무도색 차체에 게임용 리버리를 입혔습니다.'
+};
+try{
+ const files=await (await fetch('./assets/sources/index.json')).json();
+ const order=[...new Set([...debutCars,'toyotagtone',...Object.keys(studioCatalog)])];
+ cards.replaceChildren();
+ for(const key of order){
+  const c=catalog[key],s=studioCatalog[key],file=files[key],art=document.createElement('article');
+  art.id=key;
+  art.innerHTML='<img loading="lazy" alt=""><section><small></small><h2></h2><p></p><nav><a target="_blank" rel="noopener">원본 GLB ↗</a><a download></a></nav></section>';
+  art.querySelector('img').src='./assets/studio/'+key+'-front.jpg';
+  art.querySelector('small').textContent=classes[c.cls].name+' / '+c.year;
+  art.querySelector('h2').textContent=vehicleSpecs[key].name;
+  art.querySelector('p').textContent=s.author+' · '+s.license+(note[key]?' — '+note[key]:'');
+  const [glb,zip]=art.querySelectorAll('a');
+  glb.href=file.url;
+  zip.href='./assets/sources/'+key+'.zip';
+  zip.textContent='Blender · '+(file.size/1048576).toFixed(1)+' MB';
+  cards.append(art);
+ }
+ const rest=Object.keys(catalog).filter(k=>!studioCatalog[k]);
+ document.getElementById('count').textContent='사진을 참고해 만든 차량 '+rest.length+'대';
+ document.getElementById('missing').textContent='아래 차종은 내려받을 외부 원본을 확보하지 못했습니다. '+rest.map(k=>vehicleSpecs[k].name).join(', ');
+ if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}catch{cards.textContent='모델 목록을 불러오지 못했습니다. 새로고침해 주세요.';}
+</script>
+</body>
+</html>

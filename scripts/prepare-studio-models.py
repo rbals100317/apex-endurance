@@ -29,7 +29,10 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
         # Authored interior shells must not cover the live first-person cockpit.
         # They stay intact and visible from all exterior cameras.
-        canopy={'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1),'ferrari458gt2':(.88,.75,-.95,1.45)}.get(source)
+        canopy={'toyotagtone':(.68,.70,-1.20,1.3),'peugeot9x8':(.54,.60,-1.15,1.55),
+                'mclaren650':(.83,.75,-1.25,1.4),'mazda_rx7':(.84,.71,-1.2,1.5),
+                'alfa33':(.64,.57,-.8,1.2),'dome_rl80':(.53,.60,-1.2,1.6),
+                'toyota7':(.62,.58,-.88,1.05),'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1),'ferrari458gt2':(.88,.75,-.95,1.45)}.get(source)
         if canopy and abs(x)<canopy[0] and y>canopy[1] and canopy[2]<z<canopy[3]:return 'windscreen'
         # These two atlas-textured prototypes have opaque painted glazing.
         # Keep their canopy faces as a separate, hidden-in-cockpit assembly.
@@ -40,7 +43,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         if 'brake' in name or 'caliper' in name:return 'brake'+('F' if z>0 else 'R')+corner
         if 'light' in name:return ('light' if z>0 else 'lightRear')+side
         if abs(x)>.95 and y>.8 and -.3<z<.8:return 'mirror'+side
-        if z<ra+.15 and y>(.85 if source in ['lmdh','audi_r18','porsche919','porsche919evo','porschegt1'] else 1.03):return 'rearWing'
+        if source!='peugeot9x8' and z<ra+.15 and y>(.85 if source in ['lmdh','audi_r18','porsche919','porsche919evo','porschegt1'] else 1.03):return 'rearWing'
         if y<.23:return 'diffuser' if z<ra else 'floor'+side
         if z>fa+.48 and y<.64:return 'frontBumper'
         if z<ra-.38 and y<.65:return 'rearBumper'
@@ -116,6 +119,53 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         obj.data.materials.clear()
         for m in mats:obj.data.materials.append(m)
         for p,i in zip(obj.data.polygons,indices):p.material_index=i
+    # Fit each wheel independently. Samples on the sidewall avoid using a
+    # protruding spoke, or an inboard brake disc, as the outer tyre plane.
+    def alloy(name,colour,metal):
+        mat=bpy.data.materials.new(name);mat.use_nodes=True
+        bsdf=mat.node_tree.nodes.get('Principled BSDF')
+        bsdf.inputs['Base Color'].default_value=(*colour,1)
+        bsdf.inputs['Metallic'].default_value=metal;bsdf.inputs['Roughness'].default_value=.32
+        return mat
+    hardwares=[alloy('Machined aluminium',(.35,.39,.43),.84),alloy('Recess',(.014,.018,.023),.6),
+               alloy('Anodised left',(.52,.024,.012),.55),alloy('Anodised right',(.025,.12,.48),.55),
+               alloy('Tyre chalk',(.77,.75,.64),.02)]
+    for name,centre in wheels.items():
+        hub=bpy.data.objects[name];sign=1 if centre[0]>0 else -1
+        samples=[]
+        for obj in bpy.context.scene.objects:
+            if obj.type!='MESH' or owner(obj)!=name:continue
+            for v in obj.data.vertices:
+                x,y,z=obj.matrix_world@v.co-Vector(centre)
+                samples.append((math.hypot(y,z),sign*x))
+        radius=max(r for r,x in samples)
+        wall=max(x for r,x in samples if r>.76*radius)
+        lock=max([x for r,x in samples if r<.19*radius]+[wall-.047])
+        vertices=[];faces=[];materials=[]
+        def strip(profile,n,colour,start=0,arc=2*math.pi):
+            j=len(vertices)
+            for i in range(n+1):
+                a=sign*(start+arc*i/n)
+                for r,x in profile:
+                    point=Vector(centre)+Vector((sign*x,r*math.cos(a),r*math.sin(a)))
+                    vertices.append(hub.matrix_world.inverted()@point)
+                if i:
+                    for k in range(len(profile)-1):
+                        u=j+(i-1)*len(profile)+k
+                        faces.append((u,u+1,u+1+len(profile),u+len(profile)));materials.append(colour)
+        strip([(.014,lock+.003),(.061,lock+.003),(.066,lock),(.066,lock-.024)],36,1)
+        strip([(.020,lock+.005),(.054,lock+.005),(.058,lock+.003)],36,0)
+        strip([(.022,lock+.004),(.022,lock+.015),(.027,lock+.019),(.045,lock+.019),(.051,lock+.014),(.051,lock+.004)],6,2 if sign>0 else 3)
+        strip([(.001,lock+.006),(.021,lock+.006)],24,1)
+        for angle in (.36,math.pi+.36):
+            for i,w in enumerate([.19,.063,.033]):
+                strip([(.835*radius,wall+.001),(.858*radius,wall+.001)],8,4,angle,w)
+                angle+=w+.028
+        mesh=bpy.data.meshes.new(name+'_hardware');mesh.from_pydata(vertices,[],faces)
+        for mat in hardwares:mesh.materials.append(mat)
+        for poly,index in zip(mesh.polygons,materials):poly.material_index=index
+        detail=bpy.data.objects.new(name+'_hardware',mesh);detail.parent=hub
+        detail['apexPart']='wheel'+name[-1]+name[-2];bpy.context.collection.objects.link(detail)
     # Clamp oversized maps; all original UVs and colour artwork remain attached.
     for img in bpy.data.images:
         if img.size[0]>2048 or img.size[1]>2048:

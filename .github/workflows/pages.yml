@@ -30,7 +30,7 @@ jobs:
           path: |
             dist/assets/studio
             model-sources
-          key: studio-v9-${{ runner.os }}-${{ hashFiles('scripts/open-model-sources.json', 'scripts/prepare-open-sources.py', 'scripts/style_additional_models.py', 'scripts/prepare-studio-models.py', 'scripts/fetch-studio-sources.mjs', 'scripts/decode-models.mjs', 'scripts/pack-studio-models.mjs', 'scripts/studio-assets-manifest.mjs', 'dist/MODEL_CREDITS.md') }}
+          key: studio-v10-${{ runner.os }}-${{ hashFiles('scripts/open-model-sources.json', 'scripts/prepare-open-sources.py', 'scripts/style_additional_models.py', 'scripts/prepare-studio-models.py', 'scripts/fetch-studio-sources.mjs', 'scripts/decode-models.mjs', 'scripts/pack-studio-models.mjs', 'scripts/studio-assets-manifest.mjs', 'dist/MODEL_CREDITS.md') }}
       - name: Build licensed studio models with Blender
         if: steps.model-cache.outputs.cache-hit != 'true'
         run: |
@@ -46,6 +46,8 @@ jobs:
           mkdir -p model-sources
           cp ../work/studio-built/*.blend model-sources/
           cp dist/MODEL_CREDITS.md model-sources/
+          cp scripts/open-model-sources.json model-sources/
+          test $(find model-sources -name '*.blend' | wc -l) -eq 21
       - name: Preserve completed model build
         if: steps.model-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -54,6 +56,8 @@ jobs:
             dist/assets/studio
             model-sources
           key: ${{ steps.model-cache.outputs.cache-primary-key }}
+      - name: Package editable models with credits
+        run: python3 scripts/package-models.py
       - run: npm run check
       - run: npm test
       - run: npm install --no-save --package-lock=false playwright
@@ -76,7 +80,6 @@ jobs:
           JS
       - name: Review imported cockpit sightlines
         env:
-          STUDIO_TYPES: gt3_bmw,gt3_amg,wec_porsche,gt3,gt3_audi,audi_r18,porschegt1,porsche919,gt4_cayman,mazda787b,audi_r8_lmp,lambo_rsv,ferrari458gt2,porsche919evo
           MODEL_VIEWS: cockpit
           MODEL_OUTPUT: ../work/cockpit-review
         run: node scripts/studio-review.mjs

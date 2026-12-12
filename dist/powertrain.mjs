@@ -27,6 +27,13 @@ engineProfiles.audi_r8_lmp={...engineProfiles.wec_porsche,redline:8000,gears:[.2
 engineProfiles.ferrari458gt2={...engineProfiles.wec_porsche,redline:9000,turbo:0,gears:[.26,.43,.60,.76,.90,1]};
 engineProfiles.lambo_rsv={...engineProfiles.v12,redline:8200};
 // Every catalog car supplies the same complete profile to physics, HUD and audio.
+engineProfiles.peugeot9x8={...engineProfiles.wec_toyota,redline:8700};
+engineProfiles.mclaren650={...engineProfiles.gt3_mclaren};
+engineProfiles.mazda_rx7={...engineProfiles.mazda787b,redline:9300};
+const classicRatios=[.28,.46,.64,.82,1];
+engineProfiles.alfa33={...engineProfiles.v12,redline:11000,gears:classicRatios};
+engineProfiles.dome_rl80={...engineProfiles.wec_cadillac,redline:10000,gears:classicRatios};
+engineProfiles.toyota7={...engineProfiles.wec_cadillac,redline:8000,gears:classicRatios};
 engineProfiles.oreca07={...engineProfiles.wec_cadillac,redline:9300,sampleTimbre:1.12};
 engineProfiles.porsche962={...engineProfiles.gt3_bmw,redline:8500,turbo:.58};
 engineProfiles.nissanr92cp={...engineProfiles.wec_porsche,redline:8500,turbo:.62};

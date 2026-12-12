@@ -6,6 +6,13 @@ import {createCockpit} from './cockpit.mjs';
 import {referenceDimensions} from './reference-data.mjs';
 
 export const studioCatalog=Object.freeze({
+ toyotagtone:{name:"Low Poly Toyota Gt One TS020",author:"The_Nuke_Remolacha",license:'CC BY 4.0'},
+ peugeot9x8:{name:"9X8no Sponsor",author:"Vif-Argent",license:'CC BY 4.0'},
+ mclaren650:{name:"Mc Laren 650S GT3",author:"bukhtawer.durrani",license:'CC BY 4.0'},
+ mazda_rx7:{name:"1991 Mazda RX-7 IMSA GTO",author:"nathanc213",license:'CC BY 4.0'},
+ alfa33:{name:"Alfa Romeo - Tipo 33 TT 12",author:"mrDiG",license:'CC BY 4.0'},
+ dome_rl80:{name:"Dome Zero RL80 - 童夢-零 Dōmu Zero",author:"danyelon",license:'CC BY 4.0'},
+ toyota7:{name:"1969 Toyota 7 Race Car",author:"andrew1234645",license:'CC BY 4.0'},
  ferrari458gt2:{name:'Ferrari 458 Italia GT2',author:'Steven B',license:'CC BY-SA 4.0 (adaptation)'},
  porsche919evo:{name:'Porsche 919 Hybrid Evo · adapted aero',author:'mudkipz321 / APEX adaptation',license:'CC BY 4.0'},
  audi_r8_lmp:{name:'Audi R8 LMP',author:'andrew1234645',license:'CC BY 4.0'},
@@ -88,6 +95,6 @@ export function makeStudioCar(type,id,{preview=false,lowSpec=false}={}){
  const cockpit=id===0?createCockpit(type):null;if(cockpit){levels[0].add(cockpit.root);cockpit.root.visible=false;hidden.push(...(cockpit.hidden||[]));}
  const dimensions={...referenceDimensions(type)};
  if(wheels.length){dimensions.front=wheels.find(w=>w.userData.front).position.z;dimensions.rear=wheels.find(w=>!w.userData.front).position.z;}
- lod.name=studioCatalog[type].name;lod.userData={type,studioEdition:6,modelEdition:2,referenceEdition:3,photoEdition:5,dimensions,paint,trim:paint,brake,baseColor:paint.color.clone(),parts,wheels,animatedWheels,deformables,damageRevision:-1,high:levels[0],mid:levels[1],far:levels.at(-1),lowSpec,cockpit,hideInCockpit:hidden,cockpitActive:false,assetCredit:studioCatalog[type]};
+ lod.name=studioCatalog[type].name;lod.userData={type,studioEdition:10,modelEdition:2,referenceEdition:3,photoEdition:5,dimensions,paint,trim:paint,brake,baseColor:paint.color.clone(),parts,wheels,animatedWheels,deformables,damageRevision:-1,high:levels[0],mid:levels[1],far:levels.at(-1),lowSpec,cockpit,hideInCockpit:hidden,cockpitActive:false,assetCredit:studioCatalog[type]};
  return lod;
 }

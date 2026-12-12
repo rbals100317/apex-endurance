@@ -27,14 +27,14 @@ test('all 14 circuits supports repeated AI laps and pit servicing',()=>{
  }
 });
 
-test('15 percent grip increase over Edition 8 raises controllable cornering without changing power or removing slip',()=>{
- const spec={...vehicleSpecs.gt4_cayman,steering:1,pull:0},before={...spec,grip:spec.grip/1.15};
+test('8 percent grip increase over Edition 9 raises controllable cornering without changing power or removing slip',()=>{
+ const spec={...vehicleSpecs.gt4_cayman,steering:1,pull:0},before={...spec,grip:13*1.242};
  const state=s=>({speed:45,steering:1,type:'gt4_cayman',spec:s});
  const oldYaw=steerPlayer(state(before),1/60,{left:true},before,before.grip,'easy');
  const newYaw=steerPlayer(state(spec),1/60,{left:true},spec,spec.grip,'easy');
- assert.ok(newYaw>oldYaw*1.149&&newYaw<oldYaw*1.151);
+ assert.ok(newYaw>oldYaw*1.079&&newYaw<oldYaw*1.081);
  const radius=70,t={scalarAt:(s,key)=>key==='curvature'?1/radius:0};
  const oldTarget=cornerSpeed(t,0,before),newTarget=cornerSpeed(t,0,spec);
- assert.ok(newTarget>oldTarget&&newTarget/oldTarget>1.07&&newTarget/oldTarget<1.073);
+ assert.ok(newTarget>oldTarget&&newTarget/oldTarget>1.039&&newTarget/oldTarget<1.040);
  const offroadYaw=steerPlayer(state(spec),1/60,{left:true},spec,spec.grip*.44,'easy');assert.ok(offroadYaw<newYaw*.5);
 });

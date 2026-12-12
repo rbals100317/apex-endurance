@@ -10,7 +10,7 @@ fs.mkdirSync('dist/assets/studio',{recursive:true});
 const types=process.argv.slice(2);if(!types.length)types.push('gt3_bmw','gt3_amg','wec_porsche',...JSON.parse(fs.readFileSync('scripts/open-model-sources.json','utf8')).map(e=>e.type));
 for(const type of types)for(const lod of ['high','mid','far']){
  const file=type+'-'+lod+'.glb',doc=await io.read('../work/studio-built/'+file);
- doc.getRoot().setExtras({...doc.getRoot().getExtras(),apexEdition:6,credits:'MODEL_CREDITS.md'});
+ doc.getRoot().setExtras({...doc.getRoot().getExtras(),apexEdition:10,credits:'MODEL_CREDITS.md'});
  await doc.transform(dedup(),prune(),meshopt({encoder:MeshoptEncoder,level:'medium'}));
  await io.write('dist/assets/studio/'+file,doc);console.log(file,fs.statSync('dist/assets/studio/'+file).size);
 }

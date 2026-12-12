@@ -2,6 +2,8 @@
 node_modules/
 dist/assets/studio/*.glb
 dist/assets/studio/manifest.json
+dist/assets/studio/*-front.jpg
+dist/assets/sources/
 model-sources/
 *.log
 

@@ -75,9 +75,9 @@ Object.assign(vehicleSpecs,{
 for(const [type,c] of Object.entries(additions)){vehicleSpecs[type]={...vehicleSpecs[c.base],name:c.name,label:c.cls.toUpperCase()+' · '+c.name,color:c.color,max:c.top/3.6,accel:c.accel,grip:c.grip,brake:c.cls==='unlimited'?39:c.cls==='groupc'?24:vehicleSpecs[c.base].brake};modelDimensions[type]={...modelDimensions[c.base],length:c.length||modelDimensions[c.base].length};const cfg={...bodyConfig(c.base),name:c.name,short:c.name,color:c.color};if(c.cls==='gt4'||c.base.startsWith('gt3')){gt3Models[type]=cfg;gt3Types.push(type);}else{prototypeModels[type]=cfg;wecTypes.push(type);}}
 for(const type of Object.keys(referenceProfiles)){modelDimensions[type]=referenceDimensions(type);const a=referenceProfiles[type],cfg=bodyConfig(type);Object.assign(cfg,{top:a.size[2],roofW:a.roof[0],frontRoof:a.roof[1],rearRoof:a.roof[2],glassBase:a.roof[3]});}
 for(const [type,d] of Object.entries(modelDimensions)){vehicleSpecs[type].wheelbase=d.front-d.rear;}
-// A shared tyre-grip increase of 15% over Edition 8 (1.08 × 1.15) preserves the class ratios. Both the player
+// An 8% tyre-grip increase over Edition 9 preserves the class ratios. Both the player
 // physics and AI corner-speed planner read the same specification.
-export const enduranceGripMultiplier=1.242;
+export const enduranceGripMultiplier=1.242*1.08;
 for(const [type,spec] of Object.entries(vehicleSpecs)){if(type.startsWith('wec_'))spec.max=338/3.6;if(type.startsWith('gt3'))spec.max=302/3.6;spec.grip*=enduranceGripMultiplier;}
 export function gridTypes(grid,selected,mixed=false){selected=catalog[selected]?selected:'gt3';if(grid==='same'&&!mixed)return [selected];if(grid==='gt3')return Object.keys(catalog).filter(t=>catalog[t].cls==='gt3');if(grid==='wec')return Object.keys(catalog).filter(t=>catalog[t].cls==='hypercar');return enduranceGrid(grid==='category'?'class':mixed?'legends':grid,selected);}
 

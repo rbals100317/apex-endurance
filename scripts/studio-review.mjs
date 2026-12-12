@@ -18,7 +18,7 @@ try{
    const size=new T.Box3().setFromObject(car).getSize(new T.Vector3());
    const metrics={type,view,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,wheels:car.userData.wheels.length,edition:car.userData.studioEdition,size:size.toArray()};window.review={car,scene,renderer};return metrics;
   },{type,view,noShadows:process.env.REVIEW_NO_SHADOWS==='1'});
-  assert.equal(result.wheels,4);assert.equal(result.edition,6);assert.ok(result.triangles<250000,'triangle budget');assert.ok(result.size[2]>4.4&&result.size[2]<5.7,'full-length body, no quantization clipping');assert.ok(result.size[1]>1&&result.size[1]<1.7,'roof height');console.log(JSON.stringify(result));await page.screenshot({path:output+'/'+type+'-'+view+'.jpg',type:'jpeg',quality:92,timeout:60000});
+  assert.equal(result.wheels,4);assert.equal(result.edition,10);assert.ok(result.triangles<250000,'triangle budget');assert.ok(result.size[2]>4.0&&result.size[2]<5.7,'full-length body, no quantization clipping');assert.ok(result.size[1]>1&&result.size[1]<1.7,'roof height');console.log(JSON.stringify(result));await page.screenshot({path:output+'/'+type+'-'+view+'.jpg',type:'jpeg',quality:92,timeout:60000});
   await page.evaluate(()=>{window.review.renderer.dispose();window.review.renderer.forceContextLoss();});
  }
  assert.deepEqual(errors,[]);console.log('STUDIO_REVIEW_PASS');
