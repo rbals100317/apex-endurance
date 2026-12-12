@@ -13,7 +13,7 @@ try{
  assert.equal(await page.locator('#endGraphicsError').isVisible(),false);
  const lobby=await page.locator('#enduranceLobby').boundingBox();assert.ok(lobby.width>=1279&&lobby.height===800);
  assert.equal(await page.locator('[data-choice]').count(),38);assert.equal(await page.locator('[data-car="formula"], [data-car="indycar"], #customControls, #aetherAttack').count(),0);await shot(page,'LOBBY');
- for(const [filter,count] of [['new',6],['studio',21],['all',38]]){
+ for(const [filter,count] of [['new',6],['studio',22],['all',38]]){
   await page.locator('#endFilters [data-class="'+filter+'"]').click();assert.equal(await page.locator('[data-choice]').count(),count);
  }
  const selected=process.env.TEST_CAR||'peugeot9x8';await page.locator('[data-choice="'+selected+'"]').click();await page.waitForFunction(type=>{const c=document.getElementById('endShowroom');return c.dataset.modelType===type&&c.dataset.modelState==='ready';},selected,{timeout:60000});await page.locator('#enduranceLobby').evaluate(el=>el.scrollTop=0);await shot(page,'SELECTED_CAR');

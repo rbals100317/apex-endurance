@@ -3,7 +3,7 @@ const entries=JSON.parse(fs.readFileSync(new URL('./open-model-sources.json',imp
 fs.mkdirSync('../work/open-models',{recursive:true});
 const sourceCache=new Map();
 for(const e of entries){
- const url='https://huggingface.co/datasets/allenai/objaverse/resolve/main/'+e.path;
+ const url=e.url??'https://huggingface.co/datasets/allenai/objaverse/resolve/main/'+e.path;
  let bytes=sourceCache.get(e.sha256);
  for(let attempt=0;!bytes&&attempt<3;attempt++){
   try{

@@ -6,6 +6,7 @@ import {createCockpit} from './cockpit.mjs';
 import {referenceDimensions} from './reference-data.mjs';
 
 export const studioCatalog=Object.freeze({
+ gt3_mustang:{name:'Mustang GT3-77',author:'toddeppe / MattDoesBlender',license:'CC BY 4.0'},
  toyotagtone:{name:"Low Poly Toyota Gt One TS020",author:"The_Nuke_Remolacha",license:'CC BY 4.0'},
  peugeot9x8:{name:"9X8no Sponsor",author:"Vif-Argent",license:'CC BY 4.0'},
  mclaren650:{name:"Mc Laren 650S GT3",author:"bukhtawer.durrani",license:'CC BY 4.0'},

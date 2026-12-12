@@ -29,7 +29,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
         # Authored interior shells must not cover the live first-person cockpit.
         # They stay intact and visible from all exterior cameras.
-        canopy={'toyotagtone':(.68,.70,-1.20,1.3),'peugeot9x8':(.54,.60,-1.15,1.55),
+        canopy={'gt3_mustang':(.79,.81,-1.28,1.40),'toyotagtone':(.68,.70,-1.20,1.3),'peugeot9x8':(.54,.60,-1.15,1.55),
                 'mclaren650':(.83,.75,-1.25,1.4),'mazda_rx7':(.84,.71,-1.2,1.5),
                 'alfa33':(.64,.57,-.8,1.2),'dome_rl80':(.53,.60,-1.2,1.6),
                 'toyota7':(.62,.58,-.88,1.05),'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1),'ferrari458gt2':(.88,.75,-.95,1.45)}.get(source)

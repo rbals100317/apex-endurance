@@ -43,7 +43,7 @@ GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다
 
 ## 모델과 출처
 
-38대 중 21대는 출처와 라이선스를 확인한 외부 제작 모델을 사용하고, 나머지 17대는 사진 참조 모델을 사용합니다. 919 Evo는 2017년형 919 외형을 바탕으로 공력 부품을 수정한 게임용 모델입니다. 자세한 출처와 각색 범위는 [모델 크레딧](MODEL_CREDITS.md)을 참고하세요. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
+38대 중 22대는 출처와 라이선스를 확인한 외부 제작 모델을 사용하고, 나머지 16대는 사진 참조 모델을 사용합니다. 919 Evo는 2017년형 919 외형을 바탕으로 공력 부품을 수정한 게임용 모델입니다. 자세한 출처와 각색 범위는 [모델 크레딧](MODEL_CREDITS.md)을 참고하세요. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
 
 - 원본: https://github.com/rbals100317/apex-circuit-studio
 - Mazda 787B: https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/
@@ -64,7 +64,7 @@ Curved heritage bodywork, supported aero hardware and three distance LODs. Engin
 
 ## Edition 10
 
-[3D 모델 자료실](https://rbals100317.github.io/apex-endurance/models.html)에서 공개 GLB와 편집용 Blender 파일을 받을 수 있습니다. 9X8에는 Audi R18의 휠을 장착했고, Toyota GT-One의 외형은 저폴리곤 TS020 원본을 다듬어 교체했습니다. 6종을 새로 추가하고, 플레이어와 AI의 기본 그립을 9판보다 8% 올렸습니다. ENDURANCE GT와 CLASSIC은 시대가 다른 자동차를 함께 달리게 한 게임용 분류입니다.
+[3D 모델 자료실](https://rbals100317.github.io/apex-endurance/models.html)에서 공개 GLB와 편집용 Blender 파일을 받을 수 있습니다. 9X8에는 Audi R18의 휠을 장착했고, Ford Mustang GT3에는 77번 모델을 적용했습니다. Toyota GT-One의 외형은 저폴리곤 TS020 원본을 다듬어 교체했습니다. 6종을 새로 추가하고, 플레이어와 AI의 기본 그립을 9판보다 8% 올렸습니다. ENDURANCE GT와 CLASSIC은 시대가 다른 자동차를 함께 달리게 한 게임용 분류입니다.
 
 ## Edition 9
 

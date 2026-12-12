@@ -227,5 +227,17 @@
     "rotationZ": 0,
     "targetLength": 4.15,
     "wheelSource": "Toyota7"
+  },
+  {
+    "type": "gt3_mustang",
+    "name": "Mustang GT3-77",
+    "uid": "00d3930b7f384859bef0ec32eacd74fe",
+    "author": "toddeppe",
+    "authorUrl": "https://sketchfab.com/toddeppe",
+    "license": "by",
+    "url": "https://raw.githubusercontent.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js/932dbe99bf14aea7582e5dae27426565bbd38743/models/MustangGT3-77.glb",
+    "sha256": "39cc56731ca78e90a9edb343cc56bf692fa5964c80efa6241e259232505125d6",
+    "bytes": 95469240,
+    "targetLength": 5.04
   }
 ]

@@ -14,7 +14,7 @@ originals = {
     'gt3_amg':'https://librecorsa.org/cars/amg-gt3-evo/model/amg-gt3-evo.glb'
 }
 for entry in json.loads(Path('scripts/open-model-sources.json').read_text()):
-    originals[entry['type']] = 'https://huggingface.co/datasets/allenai/objaverse/resolve/main/'+entry['path']
+    originals[entry['type']] = entry.get('url') or 'https://huggingface.co/datasets/allenai/objaverse/resolve/main/'+entry['path']
 assert set(originals)==set(manifest['types'])
 items = {}
 for name, url in originals.items():

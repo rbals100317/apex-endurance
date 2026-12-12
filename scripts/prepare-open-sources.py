@@ -90,7 +90,8 @@ for entry in entries:
         chain=[];p=obj
         while p:chain.append(p.name);p=p.parent
         label=' '.join(chain)
-        if ((type_id=='alfa33' and 'Seats' in chain) or
+        if ((type_id=='gt3_mustang' and 'Cockpit-Seat' in chain) or
+            (type_id=='alfa33' and 'Seats' in chain) or
             (type_id=='toyota7' and any(k in chain for k in ['Cube.004','Cube.005'])) or
             (type_id=='dome_rl80' and ('Plane001' in chain or 'seat_zbrush' in label))):
             bpy.data.objects.remove(obj,do_unlink=True);continue
@@ -167,6 +168,16 @@ for entry in entries:
             obj['sourceLabel']='Godheim R18 wheel';meshes.append(obj)
         for obj in imported:
             if obj not in meshes:bpy.data.objects.remove(obj,do_unlink=True)
+    if type_id=='gt3_mustang':
+        # The source encodes additional channels in the paint texture's alpha.
+        # Only actual glass should be translucent.
+        for mat in bpy.data.materials:
+            if not mat.use_nodes or mat.name=='Glass':continue
+            for node in mat.node_tree.nodes:
+                if node.type!='BSDF_PRINCIPLED':continue
+                alpha=node.inputs['Alpha']
+                for link in list(alpha.links):mat.node_tree.links.remove(link)
+                alpha.default_value=1
     style_model(type_id,meshes)
     if type_id in ['audi_r8_lmp','lambo_rsv','ferrari458gt2']:
         for mat in bpy.data.materials:
@@ -215,6 +226,9 @@ for entry in entries:
         words=label.split()
         for word,key in known.items():
             if word in words:bucket=key;break
+        if type_id=='gt3_mustang':
+            for group,corner in [('Wheel-LF','LF'),('Wheel-RF','RF'),('Wheel-L','LR'),('Wheel-R','RR')]:
+                if group in words:bucket='WHEEL_'+corner
         if type_id=='mclaren650':
             for kind,corner in [('Ft.L','LF'),('Ft.R','RF'),('Bk.L','LR'),('Bk.R','RR')]:
                 if 'Wheel_'+kind in label:bucket='WHEEL_'+corner

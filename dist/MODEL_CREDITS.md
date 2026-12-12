@@ -1,11 +1,12 @@
 # APEX Endurance — authored vehicle models, edition 10
 
-The following **21 cars** use externally authored, individually licensed 3D assets. The other 17 cars retain the edition 5 photo-reference meshes. This is not a claim that every car has been replaced or that a numerical visual-quality score has been achieved.
+The following **22 cars** use externally authored, individually licensed 3D assets. The other 16 cars retain the edition 5 photo-reference meshes. This is not a claim that every car has been replaced or that a numerical visual-quality score has been achieved.
 
 ## Credits and licences
 
 | In-game vehicle | Original work and authors | Asset licence |
 | --- | --- | --- |
+| Ford Mustang GT3 | [Mustang GT3-77](https://sketchfab.com/3d-models/00d3930b7f384859bef0ec32eacd74fe) by **toddeppe**, based on [MattDoesBlender](https://sketchfab.com/MattDoesBlender). [GLB distribution by Sebastián Vásquez](https://raw.githubusercontent.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js/932dbe99bf14aea7582e5dae27426565bbd38743/models/MustangGT3-77.glb) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Toyota GT-One TS020 | [Low Poly Toyota Gt One TS020](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-066/1b3a670d8ed44f10a521d6ea9aea5ec7.glb) by [The_Nuke_Remolacha](https://sketchfab.com/The_Nuke_Remolacha) · [record](https://sketchfab.com/3d-models/1b3a670d8ed44f10a521d6ea9aea5ec7) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Peugeot 9X8 | [9X8no Sponsor](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-078/545ddf136f6447368a29b8fdf8ac3060.glb) by [Vif-Argent](https://sketchfab.com/bendodu) · [record](https://sketchfab.com/3d-models/545ddf136f6447368a29b8fdf8ac3060) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | McLaren 650S GT3 | [Mc Laren 650S GT3](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-019/2d0dcf63909f40b0b4546726606414e7.glb) by [bukhtawer.durrani](https://sketchfab.com/bukhtawer.durrani) · [record](https://sketchfab.com/3d-models/2d0dcf63909f40b0b4546726606414e7) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -51,9 +52,11 @@ APEX modifications: imported into **Blender 4.5.9 LTS**, separated body triangle
 
 [Model downloads](https://rbals100317.github.io/apex-endurance/models.html) pair the public GLB sources with editable APEX adaptations. The source links point to public archive or LibreCorsa distributions. The Blender files were assembled by APEX, and inherit the individual licences above. The credited artists retain their rights.
 
-The seven new CC BY 4.0 adaptations preserve the artists' vehicle meshes and artwork. APEX normalized orientation and scale, removed presentation objects and selected seat meshes, separated wheel assemblies and damage surfaces, and produced driving LODs. The Toyota GT-One uses The_Nuke_Remolacha's stylized TS020 with corrected proportions, mirrored wing mirrors and circular wheels. Vif-Argent's wingless 9X8 body did not include wheels. The complete wheels come from **Godheim's [AUDI R18](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-032/3a5f4938e662429b8633120aa62805a4.glb)**, also CC BY 4.0. The 650S uses the artist's GT3 interpretation. No manufacturer CAD or precise homologation is implied.
+The Mustang GT3 uses the source artist’s No. 77 body, with the driver seat removed and material transparency corrected. It shares the orientation, rigging, damage and LOD work described below.
 
-All 21 adapted cars have additional fitted hub details and tyre markings. The 919 Hybrid and Evo share one source body. The 17 remaining entries retain their previous photo-reference models and are listed separately in the downloads page.
+The seven new Objaverse CC BY 4.0 adaptations preserve the artists' vehicle meshes and artwork. APEX normalized orientation and scale, removed presentation objects and selected seat meshes, separated wheel assemblies and damage surfaces, and produced driving LODs. The Toyota GT-One uses The_Nuke_Remolacha's stylized TS020 with corrected proportions, mirrored wing mirrors and circular wheels. Vif-Argent's wingless 9X8 body did not include wheels. The complete wheels come from **Godheim's [AUDI R18](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-032/3a5f4938e662429b8633120aa62805a4.glb)**, also CC BY 4.0. The 650S uses the artist's GT3 interpretation. No manufacturer CAD or precise homologation is implied.
+
+All 22 adapted cars have additional fitted hub details and tyre markings. The 919 Hybrid and Evo share one source body. The 16 remaining entries retain their previous photo-reference models and are listed separately in the downloads page.
 
 ## Rebuilding
 

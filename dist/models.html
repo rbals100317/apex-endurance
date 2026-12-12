@@ -46,7 +46,7 @@ const note={
 };
 try{
  const files=await (await fetch('./assets/sources/index.json')).json();
- const order=[...new Set([...debutCars,'toyotagtone',...Object.keys(studioCatalog)])];
+ const order=[...new Set([...debutCars,'toyotagtone','gt3_mustang',...Object.keys(studioCatalog)])];
  cards.replaceChildren();
  for(const key of order){
   const c=catalog[key],s=studioCatalog[key],file=files[key],art=document.createElement('article');

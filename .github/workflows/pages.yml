@@ -34,7 +34,7 @@ jobs:
       - name: Build licensed studio models with Blender
         if: steps.model-cache.outputs.cache-hit != 'true'
         run: |
-          npm install --prefix ../work/model-tools --no-save --package-lock=false three@0.170.0 meshoptimizer@1.3.0 @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1
+          npm install --prefix ../work/model-tools --no-save --package-lock=false three@0.170.0 meshoptimizer@1.3.0 sharp@0.35.6 @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1
           node scripts/fetch-studio-sources.mjs
           node scripts/decode-models.mjs
           node scripts/fetch-open-sources.mjs
@@ -47,7 +47,7 @@ jobs:
           cp ../work/studio-built/*.blend model-sources/
           cp dist/MODEL_CREDITS.md model-sources/
           cp scripts/open-model-sources.json model-sources/
-          test $(find model-sources -name '*.blend' | wc -l) -eq 21
+          test $(find model-sources -name '*.blend' | wc -l) -eq 22
       - name: Preserve completed model build
         if: steps.model-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
