@@ -21,7 +21,7 @@ Multiclass endurance racing built on APEX Circuit Studio: 38 cars across 10 clas
 - Shared base tyre grip raised by 8% over Edition 9; wet tyres, wear, off-road grip and vehicle class differences still apply.
 - Fuel, tyre wear, driver fatigue and driver changes during pit service.
 - Progressive engine overheating, coolant/oil leaks, brake fade and recoverable pit repairs.
-- 38-car catalogue with 22 licensed model adaptations. The other 16 retain the photo-reference shells. [Exact model credits and adaptation limits](dist/MODEL_CREDITS.md).
+- 38-car catalogue with 32 Blender model adaptations, including a 2020 McLaren 720S GT3 adapted for the Evo. The other six retain the photo-reference shells. [Exact model credits and adaptation limits](dist/MODEL_CREDITS.md).
 - Motorworks-inspired rounded shoulders, integrated window frames, recessed ducts and clear lamp covers.
 - 39 distinct J-pop singer names for AI competitors, shared by standings and results.
 - Published Mazda/Nissan/ORECA/919 dimensions, curved panel returns, original livery geometry and reduced distant detail.

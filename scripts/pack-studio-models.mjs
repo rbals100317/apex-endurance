@@ -14,9 +14,9 @@ for(const type of types)for(const lod of ['high','mid','far']){
  const file=type+'-'+lod+'.glb',doc=await io.read('../work/studio-built/'+file);
  doc.getRoot().setExtras({...doc.getRoot().getExtras(),apexEdition:10,credits:'MODEL_CREDITS.md'});
  await doc.transform(dedup(),prune(),meshopt({encoder:MeshoptEncoder,level:'medium'}));
- // Retain the original paint maps in the Blender package. On the track,
- // use smaller texture sets for the two more distant versions of the No. 77.
- if(type==='gt3_mustang'){
+ // Keep original packed paint in Blender. Use a consistent on-track texture
+ // budget at each viewing distance, including newly UV-mapped bodywork.
+ if(doc.getRoot().listTextures().length){
   const edge={high:2048,mid:1024,far:512}[lod];
   await doc.transform(textureCompress({encoder:sharp,targetFormat:'webp',resize:[edge,edge],quality:lod==='high'?92:82}));
  }

@@ -28,5 +28,20 @@ try{
  console.log('STUDIO_MODEL_CHECKS',JSON.stringify(checks));
  assert.deepEqual(checks.map(c=>c.type).sort(),openTypes.sort());
  for(const c of checks){assert.equal(c.edition,10);assert.ok(c.cockpitSightline.clear,c.type+' cockpit forward visibility: '+c.cockpitSightline.mesh);assert.equal(c.wheels,4);for(const w of c.wheelGeometry){assert.ok(Math.abs(w.hub[0])>.6&&Math.abs(w.hub[2])>.7,c.type+' wheel placement');assert.ok(w.size[0]>.1&&w.size[0]<.7&&w.size[1]>.4&&w.size[1]<.9&&w.size[2]>.4&&w.size[2]<.9,c.type+' wheel dimensions');assert.ok(w.offset<.12,c.type+' wheel rotation centre');}assert.ok(c.spin&&c.finite&&c.independent&&c.detached&&c.cockpit&&c.cockpitVisibility,c.type);assert.ok(c.size[2]>4.0&&c.size[2]<5.7,c.type+' scale');assert.ok(c.size[1]>1&&c.size[1]<1.7,c.type+' height');assert.ok(c.triangles[0]<250000&&c.triangles[0]>c.triangles[1]*1.5&&c.triangles[1]>c.triangles[2]*1.5,c.type+' LOD budgets');}
- assert.deepEqual(errors,[]);console.log('STUDIO_CHECK_PASS');
+ // The public catalogue must offer the exact input mesh and editable project
+ // for every playable Blender model, including the explicitly labelled variants.
+ await page.goto('http://127.0.0.1:4173/models.html');
+ await page.waitForFunction(()=>document.querySelectorAll('#cards article').length>0);
+ const links=await page.locator('#cards article').evaluateAll(cards=>cards.map(card=>{
+  const [source,zip]=card.querySelectorAll('a');
+  return {id:card.id,source:source.href,zip:zip.getAttribute('href')};
+ }));
+ const files=JSON.parse(fs.readFileSync('dist/assets/sources/index.json','utf8'));
+ assert.deepEqual(links.map(v=>v.id).sort(),openTypes.sort());
+ for(const {id,source,zip} of links){
+  assert.equal(source,files[id].url,id+' source');
+  assert.equal(zip,'./assets/sources/'+id+'.zip');
+  assert.equal(fs.statSync('dist/'+zip).size,files[id].size,id+' ZIP');
+ }
+ assert.deepEqual(errors,[]);console.log('STUDIO_CHECK_PASS',links.length,'models and downloads');
 }finally{await browser?.close();server.kill();clearTimeout(watchdog);}

@@ -43,7 +43,7 @@ GT1 / LMGTP는 여러 역사적 규정을 합친 게임용 카테고리입니다
 
 ## 모델과 출처
 
-38대 중 22대는 출처와 라이선스를 확인한 외부 제작 모델을 사용하고, 나머지 16대는 사진 참조 모델을 사용합니다. 919 Evo는 2017년형 919 외형을 바탕으로 공력 부품을 수정한 게임용 모델입니다. 자세한 출처와 각색 범위는 [모델 크레딧](MODEL_CREDITS.md)을 참고하세요. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
+38대 중 32대는 출처와 라이선스를 확인한 외부 제작 모델을 사용하고, 나머지 6대는 사진 참조 모델을 사용합니다. McLaren 720S GT3 Evo는 2020년형 GT3 원본의 앞 범퍼 하단과 스플리터를 수정했습니다. 919 Evo는 2017년형 919 외형을 바탕으로 공력 부품을 수정한 게임용 모델입니다. 자세한 출처와 각색 범위는 [모델 크레딧](MODEL_CREDITS.md)을 참고하세요. 고유 엔진 계열을 반영하지만 각 차종의 실제 전용 녹음은 아닙니다. 기존 녹음 라이선스는 [CREDITS-R2.md](./audio/CREDITS-R2.md) 및 [CREDITS.md](./audio/CREDITS.md)를 따릅니다.
 
 - 원본: https://github.com/rbals100317/apex-circuit-studio
 - Mazda 787B: https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/
@@ -68,7 +68,7 @@ Curved heritage bodywork, supported aero hardware and three distance LODs. Engin
 
 ## Edition 9
 
-32대 중 14대에 외부 제작 3D 모델을 사용합니다. 나머지 18대는 사진 참조 모델입니다. F1·인디카·포뮬러 E·AETHER·커스텀 제작기의 이전 코드와 숨겨진 선택 화면을 제거했습니다. 919 Evo는 그대로 유지합니다.
+에디션 9 출시 당시에는 32대 중 14대에 외부 제작 3D 모델을 사용했습니다. F1·인디카·포뮬러 E·AETHER·커스텀 제작기의 이전 코드와 숨겨진 선택 화면을 제거했습니다. 919 Evo는 그대로 유지합니다.
 
 Audi R8 LMP, Lamborghini Murciélago R-SV GT1, Ferrari 458 Italia GT2를 추가하고 919 Evo의 외형을 교체했습니다. 기본 타이어 그립은 이전 배포본보다 15% 높였으며 비·마모·잔디의 영향은 유지합니다.
 

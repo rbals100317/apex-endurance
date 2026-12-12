@@ -6,6 +6,16 @@ import {createCockpit} from './cockpit.mjs';
 import {referenceDimensions} from './reference-data.mjs';
 
 export const studioCatalog=Object.freeze({
+ wec_ferrari:{name:'Ferrari 499P',author:'vecarz / MattDoesBlender',license:'CC BY 4.0'},
+ porsche962:{name:'Porsche 962C',author:'vecarz / JUST GAME',license:'CC BY 4.0'},
+ gt3_lambo:{name:'Lamborghini Huracán GT3 EVO2',author:'Dave Love SketchFab',license:'CC BY 4.0'},
+ gt3_mclaren:{name:'McLaren 720S GT3 · Evo adaptation',author:'Dave Love SketchFab / APEX',license:'CC BY 4.0'},
+ wec_bmw:{name:'BMW M Hybrid V8',author:'vecarz / JUST GAME',license:'CC BY 4.0'},
+ wec_cadillac:{name:'Cadillac V-Series.R',author:'cesco123',license:'CC BY 4.0'},
+ gt3_ferrari:{name:'Ferrari 296 GT3',author:'Dave Love SketchFab',license:'CC BY 4.0'},
+ gt3_aston:{name:'Aston Martin Vantage GT3',author:'Design Studio Poland',license:'CC BY 4.0'},
+ gt4_amg:{name:'Mercedes-AMG GT4',author:'vecarz / MattDoesBlender',license:'CC BY-NC-SA 4.0'},
+ mercedesclr:{name:'Mercedes-Benz CLR',author:'Dave Love SketchFab / Carreras',license:'CC BY 4.0'},
  gt3_mustang:{name:'Mustang GT3-77',author:'toddeppe / MattDoesBlender',license:'CC BY 4.0'},
  toyotagtone:{name:"Low Poly Toyota Gt One TS020",author:"The_Nuke_Remolacha",license:'CC BY 4.0'},
  peugeot9x8:{name:"9X8no Sponsor",author:"Vif-Argent",license:'CC BY 4.0'},

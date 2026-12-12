@@ -28,16 +28,17 @@ details{margin-top:26px;color:#ced5d7}summary{cursor:pointer;font-weight:bold}#m
 <main>
 <header><a href="./">← APEX / ENDURANCE</a><a href="MODEL_CREDITS.md">제작자 및 라이선스 ↗</a></header>
 <h1>3D 모델 자료실</h1>
-<p>원본 GLB는 제작자나 공개 아카이브에서 제공한 파일입니다. Blender ZIP에는 게임에 맞게 손본 편집용 .blend 파일과 출처, 라이선스 안내가 들어 있습니다. 각 모델의 이용 조건을 확인해 주세요.</p>
+<p>38대 중 32대의 모델을 내려받을 수 있습니다. 원본 GLB는 제작자나 공개 아카이브에서 제공한 파일입니다. Blender ZIP에는 게임에 맞게 손본 편집용 .blend 파일과 출처, 라이선스 안내가 들어 있습니다. 각 모델의 이용 조건을 확인해 주세요.</p>
 <div id="cards" aria-live="polite">목록을 불러오는 중…</div>
 <details><summary id="count">사진을 참고해 만든 차량</summary><p id="missing"></p></details>
 </main>
 <script type="module">
-import {catalog,classes,debutCars} from './endurance-catalog.mjs';
+import {catalog,classes} from './endurance-catalog.mjs';
 import {vehicleSpecs} from './vehicle-types.mjs';
 import {studioCatalog} from './studio-assets.mjs';
 const cards=document.querySelector('#cards');
 const note={
+ gt3_mclaren:'원본은 2020년형 720S GT3입니다. 게임에서는 Evo를 참고해 앞 범퍼 하단과 스플리터를 수정했습니다.',
  peugeot9x8:'원본은 차체만 포함합니다. 게임용 파일에는 Godheim의 Audi R18 휠을 장착했습니다.',
  toyotagtone:'저폴리곤 원본의 미러와 휠을 정렬하고 차체 비율을 조정했습니다.',
  porsche919evo:'2017년형 919 Hybrid를 바탕으로 게임용 공력 부품을 변경했습니다.',
@@ -46,12 +47,13 @@ const note={
 };
 try{
  const files=await (await fetch('./assets/sources/index.json')).json();
- const order=[...new Set([...debutCars,'toyotagtone','gt3_mustang',...Object.keys(studioCatalog)])];
+ const order=Object.keys(studioCatalog);
  cards.replaceChildren();
  for(const key of order){
   const c=catalog[key],s=studioCatalog[key],file=files[key],art=document.createElement('article');
   art.id=key;
   art.innerHTML='<img loading="lazy" alt=""><section><small></small><h2></h2><p></p><nav><a target="_blank" rel="noopener">원본 GLB ↗</a><a download></a></nav></section>';
+  art.querySelector('img').alt=vehicleSpecs[key].name;
   art.querySelector('img').src='./assets/studio/'+key+'-front.jpg';
   art.querySelector('small').textContent=classes[c.cls].name+' / '+c.year;
   art.querySelector('h2').textContent=vehicleSpecs[key].name;

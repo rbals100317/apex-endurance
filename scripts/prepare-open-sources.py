@@ -1,6 +1,6 @@
-"""Normalize individually licensed Objaverse meshes and preserve their actual wheel geometry.
+"""Normalize individually licensed GLB meshes and preserve their actual wheel geometry.
 Blender 4.5: -- source-directory canonical-output-directory
-The source hashes and individual CC BY notices are recorded in open-model-sources.json.
+The source hashes and individual licence identifiers are recorded in open-model-sources.json.
 """
 import bpy,sys,os,json,math
 import numpy as np
@@ -82,7 +82,7 @@ for entry in entries:
     # Imports otherwise rename materials against orphaned prior-car datablocks.
     # That silently defeats the reviewed source material / glazing identities.
     bpy.data.orphans_purge(do_recursive=True)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(src,type_id+'.glb'))
+    bpy.ops.import_scene.gltf(filepath=os.path.join(src,type_id+('-decoded.glb' if entry.get('meshopt') or entry.get('draco') else '.glb')))
     bpy.context.view_layer.update()
     meshes=[]
     for obj in list(bpy.context.scene.objects):
@@ -90,6 +90,24 @@ for entry in entries:
         chain=[];p=obj
         while p:chain.append(p.name);p=p.parent
         label=' '.join(chain)
+        # Source-specific display rigs, duplicate blur proxies and seats.
+        mats={m.name for m in obj.data.materials if m}
+        if type_id in ('gt3_lambo','gt3_mclaren') and ('Rim_Blurred' in label or
+                any(m.split('.')[0] in ('SEAT_ALCANTARA','Seat','seat_back','EXT_RIM_BLUR') for m in mats)):
+            bpy.data.objects.remove(obj,do_unlink=True);continue
+        if ((type_id in ('wec_ferrari','wec_bmw') and
+             ('RIM_BLUR' in label or mats.intersection({'seats','seats_carbon'}) or
+              (type_id=='wec_bmw' and 'RIM_RR1_002' in label))) or
+            (type_id=='gt3_aston' and ('_Seat_85' in label or obj.name=='Icosphere')) or
+            (type_id=='gt4_amg' and ('INT_SEAT_ALCANTARA' in mats or 'NUMBERPLATE' in label))):
+            bpy.data.objects.remove(obj,do_unlink=True);continue
+        if type_id=='gt3_ferrari':
+            # Remove the actual seat and harness from the combined source primitive.
+            import bmesh
+            mesh=obj.data;bm=bmesh.new();bm.from_mesh(mesh)
+            slots={i for i,m in enumerate(mesh.materials) if m and 'SEAT' in m.name}
+            bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index in slots],context='FACES')
+            bm.to_mesh(mesh);bm.free();mesh.update()
         if ((type_id=='gt3_mustang' and 'Cockpit-Seat' in chain) or
             (type_id=='alfa33' and 'Seats' in chain) or
             (type_id=='toyota7' and any(k in chain for k in ['Cube.004','Cube.005'])) or
@@ -226,6 +244,9 @@ for entry in entries:
         words=label.split()
         for word,key in known.items():
             if word in words:bucket=key;break
+        if type_id=='porsche962':
+            for wheel in wheel_names:
+                if wheel in words:bucket=wheel
         if type_id=='gt3_mustang':
             for group,corner in [('Wheel-LF','LF'),('Wheel-RF','RF'),('Wheel-L','LR'),('Wheel-R','RR')]:
                 if group in words:bucket='WHEEL_'+corner
@@ -239,6 +260,18 @@ for entry in entries:
             a,b=bounds([obj]);center=(a+b)/2
             bucket='WHEEL_'+('L' if center.x>0 else 'R')+('F' if center.y<0 else 'R')
         labels=[obj.get('wheelGroup',bucket)]*len(obj.data.polygons)
+        # Some exports merge the four tyres into one primitive, others duplicate
+        # their rig names. Use the indexed material and the actual axle quadrant.
+        if type_id in ('wec_ferrari','wec_cadillac','wec_bmw','gt3_aston','gt3_ferrari','gt4_amg','mercedesclr','gt3_lambo','gt3_mclaren'):
+            rotating={'EXT_RIM','EXT_Tyres','RIMS','brake_disk','EXT_Tyre','MI_Tyre_Flex_Dry_L','EXT_Disc','Tyre'}
+            slots={i for i,m in enumerate(obj.data.materials) if m and
+                   (m.name.split('.')[0] in rotating or m.name.endswith(('_Tyre_Inst','_Rim_Inst','_Brake_Disc_Inst')))}
+            whole=type_id=='mercedesclr' and obj.name.startswith('WHEEL_')
+            if slots or whole:
+                for face in obj.data.polygons:
+                    if not whole and face.material_index not in slots:continue
+                    c=face.center
+                    labels[face.index]='WHEEL_'+('L' if c.x>0 else 'R')+('F' if c.y<0 else 'R')
         if ((type_id=='mazda_rx7' and label.startswith(('aaWheels_','aaTyres_'))) or
             (type_id=='toyota7' and label.startswith(('0Front Wheels','0Back Wheels'))) or
             (type_id=='dome_rl80' and 'dome_RUEDAS' in label)):

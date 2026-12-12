@@ -4,6 +4,8 @@ The input assets keep their individual Creative Commons licences; see MODEL_CRED
 """
 import bpy, bmesh, sys, os, json, math
 from mathutils import Vector
+sys.path.insert(0,os.path.dirname(__file__))
+import studio_finish
 
 args=sys.argv[sys.argv.index('--')+1:]
 src,out=args[:2]
@@ -15,6 +17,7 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
     bpy.data.orphans_purge(do_recursive=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(src,source+'-decoded.glb'))
     bpy.ops.object.select_all(action='DESELECT')
+    studio_finish.surfaces(source)
     root=bpy.data.objects.get('CAR')
     # Keep exact wheel pivots and steering-wheel axes from the credited rig.
     wheels={n:list(bpy.data.objects[n].matrix_world.translation) for n in ['WHEEL_LF','WHEEL_RF','WHEEL_LR','WHEEL_RR']}
@@ -29,7 +32,10 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
         side='Left' if x>0 else 'Right';corner='L' if x>0 else 'R'
         # Authored interior shells must not cover the live first-person cockpit.
         # They stay intact and visible from all exterior cameras.
-        canopy={'gt3_mustang':(.79,.81,-1.28,1.40),'toyotagtone':(.68,.70,-1.20,1.3),'peugeot9x8':(.54,.60,-1.15,1.55),
+        canopy={'gt3_lambo':(.81,.69,-1.4,1.4),'gt3_mclaren':(.79,.71,-1.35,1.35),'porsche962':(.62,.57,-1.12,1.50),'wec_ferrari':(.57,.62,-1.1,1.25),'wec_bmw':(.57,.62,-1.15,1.25),
+                'wec_cadillac':(.57,.60,-1.12,1.3),'mercedesclr':(.66,.62,-1.25,1.25),
+                'gt3_ferrari':(.85,.70,-1.45,1.45),'gt3_aston':(.84,.70,-1.30,1.23),
+                'gt4_amg':(.80,.72,-1.35,1.27),'gt3_mustang':(.79,.81,-1.28,1.40),'toyotagtone':(.68,.70,-1.20,1.3),'peugeot9x8':(.54,.60,-1.15,1.55),
                 'mclaren650':(.83,.75,-1.25,1.4),'mazda_rx7':(.84,.71,-1.2,1.5),
                 'alfa33':(.64,.57,-.8,1.2),'dome_rl80':(.53,.60,-1.2,1.6),
                 'toyota7':(.62,.58,-.88,1.05),'amg':(.62,.78,-.85,1.3),'lmdh':(.56,.70,-.75,1.3),'mazda787b':(.56,.70,-.90,1.4),'lambo_rsv':(.58,.85,-.90,1.4),'audi_r8_lmp':(.50,.72,-.50,1.1),'ferrari458gt2':(.88,.75,-.95,1.45)}.get(source)
@@ -82,6 +88,8 @@ for source,type_id in [('bmw','gt3_bmw'),('amg','gt3_amg'),('lmdh','wec_porsche'
                     distances=[obj.data.vertices[v].co[axis]-value for v in poly.vertices]
                     if min(distances)<-1e-5 and max(distances)>1e-5:
                         raise RuntimeError('458 cockpit boundary still crosses a face')
+        studio_finish.refine(source,obj)
+        studio_finish.wrap(source,obj.data,os.path.join(out,"..","studio-paint"))
         mesh=obj.data;old=list(mesh.materials);slots={};assigned=[]
         for poly in mesh.polygons:
             co=poly.center;x,y,z=co.x,co.z,-co.y
